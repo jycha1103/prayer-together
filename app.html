@@ -2314,7 +2314,9 @@ body.is-closet .mnote2 { margin-top: 6px; }
   }
   function myChurchName() {
     var pf = (C && C.profile) || S.profile || {};
-    return pf.church && pf.church[0] ? pf.church[0] : (!SB ? DEMO_CHURCH.name : '');
+    if (pf.church && pf.church[0]) return pf.church[0];
+    var mc = (typeof allChurches === 'function' ? allChurches() : CHURCHES).find(function (x) { return x.mine && !x.pending; });
+    return mc ? mc.name : (!SB ? DEMO_CHURCH.name : '');
   }
   var CHURCHES = [
     { id: 'c1', name: '세상의빛 교회', place: '', pastor: '', logo: 'church-logo0.webp', mine: true, owner: true, links: {} }];
