@@ -1489,6 +1489,16 @@ body.is-closet .mnote2 { margin-top: 6px; }
 .rmc-more{display:none;border-top:1px solid rgba(27,41,69,.06);padding:2px 0 4px}.rmc.open .rmc-more{display:block}.rmc-more button{display:flex;align-items:center;gap:8px;width:100%;padding:9px 46px 9px 16px;border:0;background:none;text-align:left;font:inherit;min-height:0}.rmc-more .rmc-t{flex:1}.rmc-more .rmc-t em{font-size:14.5px}
 /*RMLIST*/
 /*ROOMV2*/
+/*RMC3*/.rmc3 .rm-pill{font-family:var(--font-body)!important}.rmc3-nm{padding:4px 9px!important;font-size:13.5px!important}.rmc3-main{gap:7px!important;padding-left:10px!important}.rmc3 .rmc-cnt{gap:7px!important}.rmc3-tm{padding-left:7px!important}.rmc3-main em,.rmc3-more em{font-family:"Gowun Batang","MaruBuri",serif!important;font-size:15.5px!important;letter-spacing:-.4px!important}.rmc3{border-radius:16px;background:#fff;box-shadow:0 2px 10px rgba(80,60,40,.07),0 0 0 1px rgba(120,100,70,.05);overflow:hidden}
+.rmc3-row{display:flex;align-items:center;gap:6px;padding-right:8px}.rmc3-main{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:11px 4px 11px 11px;border:0;background:none;font:inherit;color:inherit;text-align:left;min-height:0}
+.rmc3-nm{flex:none;padding:4px 11px;border-radius:10px;font-size:14px;font-weight:700;letter-spacing:-.2px;max-width:76px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rmc3-tm{flex:none;padding-left:9px;border-left:1px solid #E6E1D8;font-size:11.5px;color:#9C97A0;white-space:nowrap}
+.rmc3-main em,.rmc3-more em{flex:1;min-width:0;font-style:normal;font-size:14.5px;font-weight:700;color:#1E2A55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.3px}
+.rmc3 .rm-pill{margin-right:5px;vertical-align:1px;padding:0 7px!important;font-size:11px!important;line-height:18px}
+.rmc3 .rmc-cnt{gap:9px!important}.rmc3 .rm-c{font-size:13px!important;color:#2B3252!important;gap:3px!important}.rmc3 .rm-c svg{width:18px!important;height:18px!important;color:#7A7F98!important}.rmc3 .rm-c.hand svg{color:#E0A030!important}
+.rmc3-go{flex:none;display:flex;align-items:center;gap:1px;height:26px;padding:0 2px;border:0;background:none;color:#1E2A55;min-height:0}.rmc3-go svg{width:16px;height:16px;transition:transform .2s}.rmc3-go small{font-size:11px;font-weight:700;color:#9C97A0}.rmc3.open .rmc3-go.rm-more svg{transform:rotate(90deg)}
+.rmc3-more{display:none;border-top:1px solid #F1EDE6;padding:2px 0}.rmc3.open .rmc3-more{display:block}.rmc3-more button{display:flex;align-items:center;gap:8px;width:100%;padding:9px 38px 9px 14px;border:0;background:none;font:inherit;text-align:left;min-height:0}.rmc3-more .rmc3-tm{border-left:0;padding-left:0;min-width:44px}
+
 /*RMC2*/.rm-pill.ans{background:#E1F1E6!important;color:#2F7A55!important}.rm-pill.urg{background:#FBE3DE!important;color:#C24D3A!important}.rmc-list{gap:8px!important}.rmc{border-radius:16px!important;background:#F7F5F1!important;border:1px solid #EFEBE4}
 .rmc-row{padding:0 10px 0 0!important;gap:4px!important}.rmc-main{padding:10px 4px 10px 15px!important;gap:3px!important}
 .rmc-who b{font-size:14.5px!important;color:#1E2A55!important}.rmc-who i{font-size:12px!important;color:#9C97A0!important}
@@ -2554,19 +2564,20 @@ body.is-room .sec-head h2{color:#22284A}
   }
   var PRAYI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.2 3.6c-.9.9-1.6 2.3-1.6 4.2v5.6l-3.9 3.9M12.8 3.6c.9.9 1.6 2.3 1.6 4.2v5.6l3.9 3.9M11.2 3.6c.4-.4 1.2-.4 1.6 0M12 4v12.2"/><path d="M5.7 17.3 3.4 20M18.3 17.3l2.3 2.7M9.6 9.6 7.4 12M14.4 9.6l2.2 2.4"/></svg>';
   var CMTI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 16h-8l-4.5 3.5V16H5a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 5 5z"/></svg>';
-  function rmTag(p) { return p.answered ? '<b class="rm-pill ans">응답</b>' : p.urgent ? '<b class="rm-pill urg">긴급</b>' : p.tag ? '<b class="rm-pill">' + esc(p.tag) + '</b>' : ''; }
-  function rmCnt(p) { return '<span class="rm-c">' + PRAYI + (p.prayers || 0) + '</span><span class="rm-c">' + CMTI + ((p.comments || []).length) + '</span>'; }
+  function rmTag(p) { return p.answered ? '<b class="rm-pill ans">응답</b>' : p.urgent ? '<b class="rm-pill urg">긴급</b>' : ''; }
+  function rmCnt(p) { return '<span class="rm-c hand">' + PRAYI + (p.prayers || 0) + '</span><span class="rm-c">' + CMTI + ((p.comments || []).length) + '</span>'; }
+  var NAME_C = [['#ECEBFA', '#3B3F8C'], ['#EAF2E3', '#3F6B35'], ['#FDEBDD', '#9A5A2A'], ['#E3EEF6', '#2F5C7E'], ['#F8E6EE', '#8C3F62'], ['#F6F0DC', '#7A6224']];
   function roomByMember(list) {
     var order = [], by = {}, last = {};
     list.forEach(function (p) { if (!by[p.author]) { by[p.author] = []; order.push(p.author); last[p.author] = 0; } by[p.author].push(p); last[p.author] = Math.max(last[p.author], p.created || 0); });
     order.sort(function (a, b) { return last[b] - last[a]; });
-    var CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg>';
+    var CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg>';
+    var colOf = function (n) { var h = 0; for (var k = 0; k < n.length; k++) h = (h * 31 + n.charCodeAt(k)) >>> 0; return NAME_C[h % NAME_C.length]; };
     return '<div class="rmc-list">' + order.map(function (n) {
-      var ps = by[n].slice().sort(function (a, b) { return (b.created || 0) - (a.created || 0); }), p0 = ps[0], more = ps.length > 1;
-      return '<div class="rmc' + (more ? ' has-more' : '') + '"><div class="rmc-row"><button class="rmc-main" data-open="' + p0.id + '"><span class="rmc-who"><b>' + esc(n) + '</b>' + '<i>· ' + ago(last[n]) + (more ? ' · ' + ps.length + '개' : '') + '</i></span>' +
-        '<span class="rmc-t">' + rmTag(p0) + '<em>' + esc(p0.title) + '</em></span></button><span class="rmc-cnt">' + rmCnt(p0) + '</span>' +
-        (more ? '<button class="rmc-go rm-more" data-rmmore="1" aria-label="' + (ps.length - 1) + '개 더 보기">' + CHEV + '</button>' : '<button class="rmc-go" data-open="' + p0.id + '" aria-label="열기">' + CHEV + '</button>') + '</div>' +
-        (more ? '<div class="rmc-more">' + ps.slice(1).map(function (p) { return '<button data-open="' + p.id + '"><span class="rmc-t">' + rmTag(p) + '<em>' + esc(p.title) + '</em></span><span class="rmc-cnt">' + rmCnt(p) + '</span></button>'; }).join('') + '</div>' : '') +
+      var ps = by[n].slice().sort(function (a, b) { return (b.created || 0) - (a.created || 0); }), p0 = ps[0], more = ps.length > 1, c = colOf(n);
+      return '<div class="rmc3' + (more ? ' has-more' : '') + '"><div class="rmc3-row"><button class="rmc3-main" data-open="' + p0.id + '"><span class="rmc3-nm" style="background:' + c[0] + ';color:' + c[1] + '">' + esc(n) + '</span><span class="rmc3-tm">' + ago(p0.created) + '</span><em>' + rmTag(p0) + esc(p0.title) + '</em></button><span class="rmc-cnt">' + rmCnt(p0) + '</span>' +
+        (more ? '<button class="rmc3-go rm-more" data-rmmore="1" aria-label="' + (ps.length - 1) + '개 더 보기">' + CHEV + '</button>' : '<button class="rmc3-go" data-open="' + p0.id + '" aria-label="열기">' + CHEV + '</button>') + '</div>' +
+        (more ? '<div class="rmc3-more">' + ps.slice(1).map(function (p) { return '<button data-open="' + p.id + '"><span class="rmc3-tm">' + ago(p.created) + '</span><em>' + rmTag(p) + esc(p.title) + '</em><span class="rmc-cnt">' + rmCnt(p) + '</span></button>'; }).join('') + '</div>' : '') +
         '</div>';
     }).join('') + '</div>';
   }
@@ -4473,7 +4484,7 @@ body.is-room .sec-head h2{color:#22284A}
     if (d.croom) return churchRoomSheet(d.croom);
     if (d.chshare) { var sp = postById(d.chshare); if (!sp) return; if (sp.church) { sp.church = ''; toast('교회 공유를 취소했어요'); } else { sp.church = myChurchName(); var srm = roomById(sp.roomId); if (srm) sp.cat = srm.name; toast(sp.church + ' 성도들과 공유했어요'); } save(); openPost(sp.id); render(); return; }
     if (d.chinfo) return churchInfo(d.chinfo);
-    if (d.rmmore) { var mm = b.closest('.rmc') || b.closest('.rm-mem2'); if (mm) { var op = mm.classList.toggle('open'); b.setAttribute('aria-label', op ? '접기' : '더 보기'); } return; }
+    if (d.rmmore) { var mm = b.closest('.rmc3') || b.closest('.rmc') || b.closest('.rm-mem2'); if (mm) { var op = mm.classList.toggle('open'); b.setAttribute('aria-label', op ? '접기' : '더 보기'); } return; }
     if (d.topray) { var tp = postById(d.topray); if (!tp) return; closeSheet(); return writePost('pray', { title: tp.title, body: tp.body, fromPost: tp.id }); }
     if (d.cfpray) { S.chPrayed = S.chPrayed || {}; S.chPrayed[d.cfpray] = !S.chPrayed[d.cfpray]; save(); render(); return; }
     if (d.church !== undefined) { var cc = allChurches().find(function (x) { return x.id === d.church; }); if (d.church && (!cc || !cc.mine)) return churchSheet(d.church); churchSel = d.church; render(); window.scrollTo(0, 0); return; }
