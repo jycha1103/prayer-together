@@ -1514,6 +1514,7 @@ body.is-closet .mnote2 { margin-top: 6px; }
 /*HELPONCE*/.help-once{display:flex;align-items:center;gap:4px;margin:-2px 0 10px;padding:7px 8px 7px 12px;border-radius:12px;background:rgba(255,255,255,.7);font-size:13px}.help-once button{border:0;background:none;font:inherit;color:#5b5868;min-height:0;padding:0;text-align:left}.help-once b{color:#2E3C70}.help-once .ho-x{margin-left:auto;width:26px;height:26px;font-size:17px;color:#9C97A0;text-align:center}
 /*PSEG4*/.pseg[aria-label="게시판"]{gap:0}.pseg[aria-label="게시판"] button{flex:1 1 0!important;min-width:0;height:42px;padding:0!important;margin:0 3px;font-size:14.5px}.pseg[aria-label="게시판"] button[aria-pressed="true"]{font-size:14.5px;font-weight:700;border-radius:15px}
 /*DRFOOT*/.dr-foot{display:flex;flex-wrap:wrap;gap:6px 0;margin-top:22px}.dr-foot button{border:0;background:none;font:inherit;font-size:12.5px;color:#8a8696;padding:2px 0;margin-right:16px;min-height:0;position:relative}
+.srv-card b{font-size:15.5px;color:#2f7a45}.srv-card.busy{background:#FFF6E5}.srv-card.busy b{color:#b8392e}
 /*MYTOOLS*/.mytools{display:flex;margin:14px 0 6px;padding:4px;border-radius:16px;background:#F6F4EF}.mytools button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border:0;border-radius:12px;background:none;font:inherit;font-size:11.5px;font-weight:600;color:#5b5868;min-height:0;white-space:nowrap}.mytools button svg{width:19px;height:19px}.mytools button.on{background:#fff;color:#2E3C70;box-shadow:0 1px 4px rgba(40,40,80,.08)}.mytools button.on svg{color:#b8892e}.my-n{color:#b8892e;font-weight:600}
 /*TICK*/.rm-tick{display:flex;align-items:center;gap:8px;width:100%;margin:14px 0 2px;padding:10px 14px;border:0;border-radius:14px;background:#F4F1EA;font:inherit;color:#3d3a48;text-align:left;min-height:0;cursor:pointer}.rm-tick>svg{width:17px;height:17px;flex:none;color:#b8892e}.rm-tick b{flex:none;font-size:13px;color:#b8892e}.rm-tick .tk-win{flex:1;min-width:0;overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}.rm-tick .tk-run{display:inline-flex;animation:tkrun 14s linear infinite}.rm-tick .tk-run span{padding-right:48px;font-size:14px}.rm-tick i{flex:none;font-style:normal;font-size:18px;color:#b9b3a8}.rm-tick.empty{color:#3b4a8c;font-weight:600;font-size:14px}@keyframes tkrun{from{transform:translateX(0)}to{transform:translateX(-50%)}}@media (prefers-reduced-motion:reduce){.rm-tick .tk-run{animation:none}}
 .nt-add{display:grid;gap:8px;margin-bottom:14px}.nt-list{list-style:none;margin:0;padding:0}.nt-list li{position:relative;padding:12px 2px;border-top:1px solid #EFEBE4}.nt-list li:first-child{border-top:0}.nt-list small{font-size:12px;color:#9C97A0}.nt-list li.new small{color:#b8892e;font-weight:700}.nt-list p{margin:4px 0 0;font-size:15px;line-height:1.55;white-space:pre-wrap}.nt-list .linkbtn{position:absolute;top:8px;right:0;font-size:12.5px}
@@ -3449,7 +3450,7 @@ body.is-room .sec-head h2{color:#22284A}
     var A = SB ? cloudStats() : ADM_STATS, wk = A.weeks, mx = Math.max.apply(null, wk.concat([1]));
     var g = A.gender;
     return '<button class="back" data-atab="dash">‹ 현황</button>' + (SB ? '' : '<div class="note">아래 숫자는 모두 예시예요. 서버를 연결하면 가입 정보로 자동 계산돼요.</div>') +
-      '<section class="sec"><div class="sec-head"><h2>누적</h2></div><div class="stats adm-stats">' + A.total.map(function (t) { return '<div class="stat"><b>' + t[1] + '</b><span>' + t[0] + '</span></div>'; }).join('') + '</div></section>' +
+      (SB ? srvCard() : '') + '<section class="sec"><div class="sec-head"><h2>누적</h2></div><div class="stats adm-stats">' + A.total.map(function (t) { return '<div class="stat"><b>' + t[1] + '</b><span>' + t[0] + '</span></div>'; }).join('') + '</div></section>' +
       '<section class="sec"><div class="sec-head"><h2>주간 가입자</h2><span class="date">최근 8주</span></div><div class="card"><div class="vbars">' + wk.map(function (n, i) {
         return '<div class="vb" title="' + (8 - i) + '주 전 ' + n + '명">' + (i === wk.length - 1 ? '<em>' + n + '명</em>' : '') + '<b style="height:' + Math.round(n / mx * 100) + '%"></b><span>' + (i === wk.length - 1 ? '이번 주' : (wk.length - 1 - i) + '주 전') + '</span></div>'; }).join('') + '</div></div></section>' +
       '<section class="sec"><div class="sec-head"><h2>성별</h2></div><div class="card"><div class="split"><b style="width:' + g[0][1] + '%"></b><b class="g2" style="width:' + g[1][1] + '%"></b></div><div class="row between small" style="margin-top:8px"><span><i class="sw"></i>' + g[0][0] + ' ' + g[0][1] + '%</span><span><i class="sw g2"></i>' + g[1][0] + ' ' + g[1][1] + '%</span></div></div></section>' +
@@ -3489,9 +3490,19 @@ body.is-room .sec-head h2{color:#22284A}
   function admTodo(label, n, to, sub) {
     return '<button class="row-item line" data-atab="' + to + '"><h3>' + label + (sub ? '<div class="small muted" style="font-weight:400">' + sub + '</div>' : '') + '</h3><span class="room-on">' + n + '</span></button>';
   }
+  // 서버 여유 점검: 회원 300명 또는 글 3,000개가 넘으면 "바뀐 것만 받기" 작업을 할 때예요
+  var SRV_LIMIT = { members: 300, posts: 3000 };
+  function srvBusy() { var t = C.stats || {}; return SB && ((t.members || 0) >= SRV_LIMIT.members || (t.posts || 0) >= SRV_LIMIT.posts); }
+  function srvCard() {
+    var t = C.stats || {}, busy = srvBusy();
+    return '<section class="sec"><div class="sec-head"><h2>서버 여유</h2></div><div class="card stack srv-card' + (busy ? ' busy' : '') + '"><b>' + (busy ? '서버 점검을 할 때가 됐어요' : '아직 여유 있어요') + '</b>' +
+      '<div class="small muted">회원 ' + (t.members || 0).toLocaleString('ko-KR') + ' / ' + SRV_LIMIT.members + '명 · 글 ' + (t.posts || 0).toLocaleString('ko-KR') + ' / ' + SRV_LIMIT.posts.toLocaleString('ko-KR') + '개</div>' +
+      '<div class="small muted">' + (busy ? 'Claude에게 "서버 점검해줘"라고 말해 주세요. 바뀐 글만 받아 오도록 바꿔서 서버 부담을 줄여요.' : '회원 ' + SRV_LIMIT.members + '명이나 글 ' + SRV_LIMIT.posts.toLocaleString('ko-KR') + '개가 넘으면 여기와 오늘 할 일에 알려 드려요.') + '</div></div></section>';
+  }
   function admDash() {
     var todo = [[admCrisis().length, '위기 단어가 들어간 사연', 'safe', '가장 먼저 확인해 주세요'], [admFeedback().filter(function (f) { return !f.done; }).length, '새로 들어온 회원 의견', 'voice', '읽고 짧게 답해 주세요'], [admReported().length, '신고된 글', 'safe', '3번 쌓이면 자동으로 숨겨져요'], [admWaiting().length, '목회자 · 상담사 인증 대기', 'member', ''], [admNoVerse(), '오늘의 말씀 미편성 (7일 중)', 'content', '편성하지 않은 날은 기본 말씀이 나가요']]
       .filter(function (x) { return x[0]; });
+    if (srvBusy()) todo.push([1, '서버 점검이 필요해요', 'stats', 'Claude에게 "서버 점검해줘"라고 말해 주세요']);
     var T = admToday(), nn = function (x) { return x == null ? '-' : x; }, bd = T.boards || {};
     var newTotal = T.items == null ? null : NEW_KINDS.reduce(function (a, k) { return a + (bd[k[0]] || 0); }, T.items);
     var tiles = [[T.visits.all ? T.visits.all[6] : null, '오늘 들어온 사람', ''], [T.prayed, '오늘 기도한 사람', 'prayed', 1], [T.checked, '기도 완료<br>누른 사람', 'prayed'],
@@ -4974,15 +4985,18 @@ body.is-room .sec-head h2{color:#22284A}
   }
   function cloud(fn, args) {
     if (!SB || !C.user) return Promise.resolve(null);
+    if (fn === 'adm_guide' || fn === 'adm_verse') C.slowAt = 0;
     if (args && Object.keys(args).some(function (k) { return typeof args[k] === 'string' && args[k].indexOf('ex_') === 0; })) return Promise.resolve(null); // 예시 모임방은 서버에 안 올려요
     return SB.rpc(fn, args || {}).then(function (r) { pullSoon(); if (r.error) { cloudErr(r.error); return null; } return r.data === null ? true : r.data; }, function (e) { cloudErr(e); return null; });
   }
   function pullSoon() { clearTimeout(C.timer); C.timer = setTimeout(pull, 350); }
   function qv(view, mod) { var b = SB.from(view).select('*'); return Promise.resolve(mod ? mod(b) : b).then(function (r) { if (r.error) throw r.error; return r.data || []; }); }
+  // 말씀 구절과 기도 노하우는 자주 안 바뀌어서 10분에 한 번만 받아요
   function pull() {
     if (!SB || !C.user) return Promise.resolve();
-    return Promise.all([qv('v_me'), qv('v_posts', function (b) { return b.order('created_at', { ascending: false }).limit(400); }), qv('v_chats'), qv('v_rooms'), qv('v_relays'), qv('v_verses'),
-      qv('v_guides', function (b) { return b.order('created_at', { ascending: false }); }), qv('v_my_state').catch(function () { return null; }), qv('v_post_pics').catch(function () { return []; }), qv('v_open_rooms').catch(function () { return []; }), qv('v_post_extras').catch(function () { return []; })])
+    var slowQ = !C.slowAt || Date.now() - C.slowAt > 600000; if (slowQ) C.slowAt = Date.now();
+    return Promise.all([qv('v_me'), qv('v_posts', function (b) { return b.order('created_at', { ascending: false }).limit(200); }), qv('v_chats'), qv('v_rooms'), qv('v_relays'), slowQ ? qv('v_verses') : null,
+      slowQ ? qv('v_guides', function (b) { return b.order('created_at', { ascending: false }); }) : null, qv('v_my_state').catch(function () { return null; }), qv('v_post_pics').catch(function () { return []; }), qv('v_open_rooms').catch(function () { return []; }), qv('v_post_extras').catch(function () { return []; })])
       .then(function (r) { applyPull(r); if (C.joined && r[7]) pApply(r[7][0] ? r[7][0].data : null); C.ready = true; return C.staff ? pullAdmin() : null; })
       .then(function () {
         save();
@@ -5078,9 +5092,9 @@ body.is-room .sec-head h2{color:#22284A}
     S.openRooms = (r[9] || []).map(function (x) { return { id: x.id, name: x.name, intro: x.intro, leader: x.leader, count: x.members, requested: !!x.requested }; });
     var keepRl = (S.relays || []).filter(function (x) { return x.local; });
     S.relays = r[4].map(function (x) { return { id: x.id, roomId: x.room_id || undefined, by: x.by_name, title: x.title, desc: x.descr, start: x.start_day, days: x.days, slots: x.slots || {} }; }).concat(keepRl);
-    S.cloudVerses = {}; r[5].forEach(function (v) { S.cloudVerses[v.day] = { t: v.text, ref: v.ref }; });
+    if (r[5]) { S.cloudVerses = {}; r[5].forEach(function (v) { S.cloudVerses[v.day] = { t: v.text, ref: v.ref }; }); }
     exRoomEnsure();
-    S.guides = r[6].map(function (g) { return { id: g.id, kind: g.kind, title: g.title, body: g.body, images: (g.images && g.images.length ? g.images : C.pendPics && C.pendPics[g.id]) || [], mine: true, at: Date.parse(g.created_at) }; });
+    if (r[6]) S.guides = r[6].map(function (g) { return { id: g.id, kind: g.kind, title: g.title, body: g.body, images: (g.images && g.images.length ? g.images : C.pendPics && C.pendPics[g.id]) || [], mine: true, at: Date.parse(g.created_at) }; });
   }
   function staffCan(area) { return !SB || (ADM_ROLES[C.staff] || []).indexOf(area) >= 0; }
   function pullAdmin() {
