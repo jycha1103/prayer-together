@@ -1461,6 +1461,11 @@ body.is-closet .mnote2 { margin-top: 6px; }
 .rl-mini{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;width:100%;padding:11px 16px;border:0;border-radius:18px;background:#fff;box-shadow:0 2px 10px rgba(40,40,80,.06);text-align:left;font:inherit;color:inherit;cursor:pointer}.rl-mini small{grid-column:1;font-size:12px;color:var(--muted,#8a8478)}.rl-mini small em{font-style:normal;font-weight:700;color:#b8892e}.rl-mini b{grid-column:1;font-size:15.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rl-mini i{grid-column:2;grid-row:1/3;font-style:normal;font-size:22px;color:#b9b3a8}
 .rm-who .rm-n{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;margin-left:-2px;border-radius:99px;background:#2B2F45;color:#fff;font-size:11.5px;font-weight:700;text-decoration:none;line-height:1}
 .lead-tools{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}.lead-tools:empty{display:none}.lead-tools button{display:inline-flex;align-items:center;gap:4px;padding:6px 11px;border:1px solid #e6dcc6;border-radius:99px;background:#fffaf0;color:#7a5a1e;font:inherit;font-size:12.5px;font-weight:600;min-height:0;cursor:pointer}.lead-tools svg{width:14px;height:14px}
+.ntags{display:flex;flex-wrap:wrap;gap:7px}.ntag{display:inline-flex;align-items:center;gap:5px;padding:7px 12px 7px 8px;border-radius:99px;background:#fff;border:1px solid #ebe5da;font:inherit;font-size:14px;font-weight:600;color:#3a3f58;min-height:0;cursor:default}.ntag i{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1.5px solid #d6cfc2;color:transparent}.ntag i svg{width:11px;height:11px}.ntag small{font-size:11px;font-weight:600;color:#a39d92;margin-left:1px}.ntag.on{background:#fbf3e1;border-color:#ecd7a6;color:#7a5a1e}.ntag.on i{background:#d9a840;border-color:#d9a840;color:#fff}.ntag.on small{color:#b8892e}.ntag.me{cursor:pointer;border-style:dashed;border-color:#cfc3a8}.ntag.me.on{border-style:solid}.ntag-wk{margin-top:9px;font-size:12.5px;color:var(--muted,#8a8478)}.ntag-wk b{color:#3a3f58;margin-left:4px}
+.lead-tools button.sent{background:#f2f3fa;border-color:#d8dbee;color:#3b4a8c}
+.ask-pop{text-align:center;padding:6px 0 16px}.ask-pop svg{width:38px;height:38px;color:#d9a840}.ask-pop p{margin:8px 0 6px;font-size:14px;color:var(--muted,#8a8478)}.ask-pop h3{margin:0;font-size:20px;line-height:1.4}
+.my-rq{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}.my-rq-i{padding:11px 13px;border-radius:14px;background:#fff;border:1px solid #ebe5da}.my-rq-i b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.my-rq-i b em{font-style:normal;font-size:10.5px;padding:0 5px;border-radius:5px;background:#EEF0F8;color:#3B4A8C;margin-right:4px;vertical-align:1px}.my-rq-i.ans b{color:#9a958c;text-decoration:line-through}.my-rq-i span{display:flex;gap:6px;margin-top:8px}.my-rq-i span button{flex:1;padding:6px 0;border-radius:10px;border:1px solid #e3ddd1;background:#faf8f4;font:inherit;font-size:13px;min-height:0;color:#3a3f58}.my-rq-i span button.del{color:#c24d3a}
+.my-rq-add{display:flex;align-items:center;justify-content:center;gap:6px}.my-rq-add svg{width:18px;height:18px;flex:none}
 /*RMLIST*/ .rm-mem2 { margin: 0 0 8px; padding: 10px 14px 6px; border-radius: 16px; background: rgba(255, 255, 255, .85); box-shadow: 0 3px 10px rgba(60, 50, 90, .05); }
 .rm-mem2 .rm-who { display: flex; align-items: center; gap: 7px; margin: 0 0 2px; }
 .rm-mem2 .rm-who i { width: 24px; height: 24px; font-size: 11.5px; }
@@ -2278,7 +2283,7 @@ body.is-closet .mnote2 { margin-top: 6px; }
   function roomById(id) { return S.rooms.find(function (r) { return r.id === id; }); }
   function roomPosts(r) { return S.posts.filter(function (p) { return p.roomId === r.id; }).sort(function (a, b) { return (b.urgent ? 1 : 0) - (a.urgent ? 1 : 0) || b.created - a.created; }); }
   function roomPeople(r) {
-    var t = today(), me = { n: myName(), me: true, on: prayedOn(t), w: sumRange(addDays(t, -6), t) };
+    var t = today(), me = { n: myName(), me: true, on: prayedOn(t) || (S.rpray || {})[r.id] === t, w: sumRange(addDays(t, -6), t) };
     return [me].concat(r.members.map(function (m) { return { n: m.n, on: m.last === t, w: m.w, lead: m.n === r.leader }; }));
   }
   function isLeader(r) { return !!r.mine; }
@@ -2467,17 +2472,37 @@ body.is-closet .mnote2 { margin-top: 6px; }
       '<div class="two"><button class="rh-add" data-act="room-new">' + PLUS + '기도모임방 개설하기</button><button class="rh-add line" data-act="room-join">초대 코드로 들어가기</button></div>' +
       (mine.length ? '<div class="rh-sec"><h3>' + BOOKM + '내 모임방</h3></div><div class="rb-grid">' + mine.map(function (r, i) { return bubble(r.name, i, 'data-room="' + r.id + '"', 0, isLeader(r) ? '방장' : ''); }).join('') + '</div>' : '');
   }
-  // 이번 주 기도 제목 요청: 방장이 누르면 멤버들이 알림을 받고, 아직 안 올린 사람이 보여요
-  function weekAsk(r, ppl, list) {
-    var lead = isLeader(r), at = r.ask || 0, live = at && Date.now() - at < 7 * 864e5;
-    if (!live) return '';
-    var done = {}; list.forEach(function (p) { if ((p.created || 0) >= at) done[p.author] = 1; });
-    var me = myName(), names = ppl.map(function (x) { return x.me ? me : x.n; });
-    var yet = names.filter(function (n) { return !done[n]; }), cnt = names.length - yet.length;
-    return '<div class="wk-ask"><div class="wk-top">' + BELL + '<b>이번 주 기도 제목을 모으고 있어요</b><span>' + cnt + ' / ' + names.length + '명</span></div>' +
-      '<div class="wk-bar"><i style="width:' + Math.round(cnt / Math.max(1, names.length) * 100) + '%"></i></div>' +
-      (yet.length ? '<div class="wk-yet"><small>아직 안 올렸어요</small>' + yet.map(function (n) { return '<em>' + esc(n === me ? '나' : n) + '</em>'; }).join('') + '</div>' : '<div class="wk-yet"><small>모두 올렸어요. 카톡으로 내보내 보세요!</small></div>') +
-      (!done[me] ? '<button class="btn block sm" data-act="room-write">내 기도 제목 올리기</button>' : lead && yet.length ? '<button class="linkbtn blue" data-act="room-ask">아직 안 올린 분들께 다시 알림 보내기</button>' : '') + '</div>';
+  // 이번 주 기도 제목 요청: 방장이 누르면, 멤버가 모임방에 들어올 때 팝업으로 물어봐요
+  function roomPrayToggle(r) {
+    var t = today(); S.rpray = S.rpray || {};
+    if (S.rpray[r.id] === t) { delete S.rpray[r.id]; save(); render(); if (prayedOn(t)) toast('내 기도노트에 오늘 기도한 기록이 있어서 완료로 보여요'); return; }
+    if (prayedOn(t)) return toast('오늘 이미 기도 완료했어요');
+    S.rpray[r.id] = t; save(); render(); toast('오늘 기도 완료! 함께 기도해요');
+  }
+  function askLive(r) { return r && r.ask && Date.now() - r.ask < 7 * 864e5; }
+  function askDone(r, ppl, list) {
+    var done = {}, me = myName(); list.forEach(function (p) { if ((p.created || 0) >= r.ask || (p.edited || 0) >= r.ask) done[p.author] = 1; });
+    if ((S.askOk || {})[r.id] === r.ask) done[me] = 1;
+    return ppl.filter(function (x) { return done[x.me ? me : x.n]; }).length;
+  }
+  function askPop(r) {
+    if (!askLive(r) || isLeader(r)) return;
+    S.askSeen = S.askSeen || {}; if (S.askSeen[r.id] === r.ask) return;
+    S.askSeen[r.id] = r.ask; save();
+    sheet('이번 주 기도 제목', '<div class="ask-pop">' + BELL + '<p><b>' + esc(r.leader) + '</b>님이 이번 주 기도 제목을 모으고 있어요.</p><h3>지난주 기도 제목에서<br>바뀐 게 있나요?</h3></div>' +
+      '<div class="two"><button class="btn line" data-act="ask-same">그대로예요</button><button class="btn" data-act="ask-edit">네, 있어요</button></div>');
+  }
+  function myRoomSheet(r) {
+    var mine = roomPosts(r).filter(function (p) { return p.mine; });
+    sheet('내 기도 제목', '<p class="small muted" style="margin:0 0 10px">' + esc(r.name) + '에 올린 내 기도 제목이에요. 고치거나, 응답받은 건 체크하고, 새 제목을 더해 주세요.</p>' +
+      (mine.length ? '<div class="my-rq">' + mine.map(function (p) {
+        return '<div class="my-rq-i' + (p.answered ? ' ans' : '') + '"><b>' + (p.tag ? '<em>' + esc(p.tag) + '</em>' : '') + esc(p.title) + '</b><span>' +
+          '<button data-act="edit-post" data-id="' + p.id + '">수정</button>' +
+          '<button data-ans-post="' + p.id + '" data-back="my">' + (p.answered ? '응답 취소' : '응답 완료') + '</button>' +
+          '<button data-del-post="' + p.id + '" class="del">삭제</button></span></div>'; }).join('') + '</div>'
+        : '<div class="empty" style="padding:18px 0">아직 올린 기도 제목이 없어요.</div>') +
+      '<button class="btn block my-rq-add" data-act="room-write">' + PLUS + '기도 제목 추가</button>' +
+      '<button class="btn block ghost" data-act="ask-same">다 됐어요</button>');
   }
   function roomByMember(list) {
     var order = [], by = {}, last = {};
@@ -2593,15 +2618,14 @@ body.is-closet .mnote2 { margin-top: 6px; }
     return '' +
       '<div class="page-head"><h1 class="page-title">' + esc(r.name) + '</h1><button class="btn sm ghost" data-act="room-invite">+ 초대</button></div>' +
       '<div class="small muted room-sub">' + [esc(r.intro || ''), '멤버 ' + ppl.length + '명', '방장 ' + esc(isLeader(r) ? '나' : r.leader), r.isOpen ? '오픈' : '초대장으로만'].filter(Boolean).join(' · ') + (isLeader(r) ? ' <button class="linkbtn blue" data-act="room-open-edit">입장 방식 바꾸기</button>' : '') + '</div>' +
-      (isLeader(r) ? '<div class="lead-tools">' + (r.ask && Date.now() - r.ask < 7 * 864e5 ? '' : '<button data-act="room-ask">' + BELL + '이번 주 기도 제목 요청</button>') + (relay ? '' : '<button data-act="room-relay">' + PLUS + '릴레이 기도 열기</button>') + '</div>' : '') + roomRequests(r) +
+      (isLeader(r) ? '<div class="lead-tools">' + (r.ask && Date.now() - r.ask < 7 * 864e5 ? '<button data-act="room-ask" class="sent">' + BELL + '이번 주 요청함 · ' + askDone(r, ppl, list) + '/' + ppl.length + '명 확인</button>' : '<button data-act="room-ask">' + BELL + '이번 주 기도 제목 요청</button>') + (relay ? '' : '<button data-act="room-relay">' + PLUS + '릴레이 기도 열기</button>') + '</div>' : '') + roomRequests(r) +
       (r.notice || isLeader(r) ? '<div class="card notice"><div class="row between"><span class="nt">' + PIN + '방장 한마디</span>' + (isLeader(r) ? '<button class="linkbtn blue" data-act="room-notice">' + (r.notice ? '고치기' : '쓰기') + '</button>' : '') + '</div><p>' + (r.notice ? esc(r.notice) : '<span class="muted">이번 주 말씀이나 모임 공지를 적어 두세요.</span>') + '</p></div>' : '') +
       '<section class="sec"><div class="sec-head"><h2>오늘 함께 기도한 사람</h2><span class="dly-cnt">' + on + ' / ' + ppl.length + '</span></div>' +
-        '<div class="card"><div class="faces-row">' + ppl.map(function (x) { return '<div class="fc">' + face(x) + '<span>' + esc(x.me ? '나' : x.n) + '</span></div>'; }).join('') + '</div>' +
-        '<div class="room-week"><span>이번 주 모임 기도 시간</span><b>' + fmtMin(wk) + '</b></div>' +
-        (ppl[0].on ? '' : '<button class="btn block gold" data-act="attend">나도 오늘 기도 완료하기</button>') + '</div></section>' +
+        '<div class="ntags">' + ppl.map(function (x) { return x.me ? '<button class="ntag me' + (x.on ? ' on' : '') + '" data-act="room-pray"><i>' + CHECK + '</i>나' + (x.on ? '<small>기도 완료</small>' : '<small>눌러서 완료</small>') + '</button>' : '<span class="ntag' + (x.on ? ' on' : '') + '"><i>' + CHECK + '</i>' + esc(x.n) + (x.on ? '<small>기도 완료</small>' : '') + '</span>'; }).join('') + '</div>' +
+        '<div class="ntag-wk">이번 주 모임 기도 시간 <b>' + fmtMin(wk) + '</b></div></section>' +
       (relay ? '<section class="sec"><div class="sec-head"><h2>모임 릴레이 기도</h2></div><button class="rl-mini" data-relay="' + relay.id + '"><small>' + md(relay.start) + (relay.days > 1 ? ' ~ ' + md(relayEnd(relay)) : '') + ' · ' + (relay.days > 1 ? (relay.start > today() ? md(relay.start) + ' 시작' : '<em>' + (diffDays(relay.start, today()) + 1) + '일째</em> / ' + relay.days + '일') : (relay.start > today() ? md(relay.start) + ' 하루' : '<em>오늘 하루</em>')) + '</small><b>' + esc(relay.title) + '</b><i aria-hidden="true">›</i></button></section>'
         : '') +
-      '<section class="sec"><div class="sec-head"><h2>멤버별 기도 제목</h2></div>' + weekAsk(r, ppl, list) +
+      '<section class="sec"><div class="sec-head"><h2>멤버별 기도 제목</h2></div>' +
         (list.length ? roomByMember(list) : '<div class="empty">모임 식구들과 나눌 기도 제목을 올려 보세요.</div>') +
         '<div class="rm-acts"><button class="btn block" data-act="room-write">' + PLUS + '기도 제목 올리기</button><button class="btn block rx-send" data-act="room-export">' + KAKAO + '카톡으로 내보내기</button></div></section>' +
       '<div class="row" style="justify-content:center;gap:14px">' + (isLeader(r) && !r.example ? '<button class="linkbtn blue" data-act="room-move">' + (roomChurch(r) ? '연합 모임방으로 옮기기' : '우리 교회 모임방으로 옮기기') + '</button>' : '') + '<button class="linkbtn" data-act="room-leave">' + (isLeader(r) ? '모임방 없애기' : '모임방 나가기') + '</button></div>';
@@ -4396,7 +4420,7 @@ body.is-closet .mnote2 { margin-top: 6px; }
     if (d.topray) { var tp = postById(d.topray); if (!tp) return; closeSheet(); return writePost('pray', { title: tp.title, body: tp.body, fromPost: tp.id }); }
     if (d.cfpray) { S.chPrayed = S.chPrayed || {}; S.chPrayed[d.cfpray] = !S.chPrayed[d.cfpray]; save(); render(); return; }
     if (d.church !== undefined) { var cc = allChurches().find(function (x) { return x.id === d.church; }); if (d.church && (!cc || !cc.mine)) return churchSheet(d.church); churchSel = d.church; render(); window.scrollTo(0, 0); return; }
-    if (d.room) { roomId = d.room; return go('room'); }
+    if (d.room) { roomId = d.room; go('room'); return askPop(roomById(roomId)); }
     if (d.rrdays) { el('rrDays').querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c === b); }); return; }
     if (d.pub) {
       var pp = postById(d.pub);
@@ -4504,7 +4528,7 @@ body.is-closet .mnote2 { margin-top: 6px; }
       save(); render(); if (d.from === 'sheet') attendSheet(); else if (d.from === 'item') openItem(it.id); return;
     }
     if (d.answer) return answerItem(d.answer);
-    if (d.ansPost) { var ap = postById(d.ansPost); if (!ap) return; var on = !ap.answered; ap.answered = on; if (ap.mine) cloud('set_answered', { p_id: ap.id, p_on: on }); syncAnswered(ap, on); save(); render(); openPost(ap.id); if (on) toast('응답을 기록했어요. 할렐루야!'); return; }
+    if (d.ansPost) { var ap = postById(d.ansPost); if (!ap) return; var on = !ap.answered; ap.answered = on; if (ap.mine) cloud('set_answered', { p_id: ap.id, p_on: on }); syncAnswered(ap, on); save(); render(); if (d.back === 'my' && roomById(ap.roomId)) myRoomSheet(roomById(ap.roomId)); else openPost(ap.id); if (on) toast('응답을 기록했어요. 할렐루야!'); return; }
     if (d.saveAnswer) {
       var it2 = S.items.find(function (x) { return x.id === d.saveAnswer; });
       it2.answered = el('aDone').checked; it2.memo = val('aMemo'); var lp = it2.postId && postById(it2.postId); if (lp) { lp.answered = it2.answered; if (lp.mine) cloud('set_answered', { p_id: lp.id, p_on: lp.answered }); syncAnswered(lp, it2.answered); } save(); closeSheet(); render(); if (it2.answered) toast('응답을 기록했어요. 할렐루야!'); return;
@@ -4601,6 +4625,9 @@ body.is-closet .mnote2 { margin-top: 6px; }
       case 'room-write': return writePost('pray', { roomId: roomId });
       case 'room-relay': return roomRelay(roomById(roomId));
       case 'room-ask': var ra = roomById(roomId); var again = ra.ask && Date.now() - ra.ask < 7 * 864e5; if (!again) ra.ask = Date.now(); save(); render(); toast(again ? '아직 안 올린 분들께 다시 알림을 보냈어요' : '멤버들에게 이번 주 기도 제목을 요청했어요'); return;
+      case 'ask-same': var rq = roomById(roomId); if (rq) { S.askOk = S.askOk || {}; S.askOk[rq.id] = rq.ask; save(); } closeSheet(); render(); return toast('이번 주 기도 제목을 확인했어요');
+      case 'ask-edit': case 'my-room': return myRoomSheet(roomById(roomId));
+      case 'room-pray': return roomPrayToggle(roomById(roomId));
       case 'room-notice':
         var rn = roomById(roomId);
         sheet('방장 한마디', '<textarea class="input" id="rNotice" style="min-height:120px" placeholder="이번 주 말씀이나 모임 공지를 적어 주세요">' + esc(rn.notice) + '</textarea><button class="btn block" data-act="room-notice-save">저장</button>'); return;
