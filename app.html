@@ -1815,6 +1815,22 @@ body.is-room .sec-head h2{color:#22284A}
     [[14, '박사랑'], [15, '이소망'], [18, '한온유'], [20, '최믿음'], [22, '박사랑']].forEach(function (x) { slots[d1][x[0]] = { n: x[1] }; });
     st.relays = (st.relays || []).concat([{ id: 'rr1', roomId: 'room1', example: true, by: '다윗 셀 중보방', title: '정기쁨 집사님 수술 날 릴레이', desc: '수술 날 하루 동안 셀 식구들이 30분씩 이어서 기도해요.', start: d1, days: 1, slots: slots }]);
   }
+  // 우리 교회 모임방 예시: 멤버 입장에서 보이는 화면 (서버에는 안 올라가요)
+  function exRoomEnsure() {
+    if (S.exRoomGone || (S.rooms || []).some(function (r) { return r.id === 'ex_room'; })) return;
+    var t = today(), now = Date.now(), H = 3600000;
+    S.rooms = (S.rooms || []).concat([{ id: 'ex_room', example: true, name: '사랑 소그룹', intro: '', notice: '서로의 짐을 지고 함께 기도하는 사랑 소그룹이에요', leader: '박사랑', code: 'LOVE77', mine: false,
+      members: [{ n: '박사랑', last: t, w: 95 }, { n: '이소망', last: t, w: 60 }, { n: '최믿음', last: addDays(t, -1), w: 25 }, { n: '정기쁨', last: t, w: 40 }],
+      ask: now - 5 * H, notices: [{ id: 'ex_n1', t: '이번 주 금요일 저녁 9시, 각자 자리에서 함께 기도해요!', at: now - 3 * H }, { id: 'ex_n2', t: '기도 제목은 매주 월요일까지 올려 주세요.', at: now - 6 * 864e5 }] }]);
+    var P = function (id, au, title, body, h, n, cm, mine) { return { id: id, example: true, board: 'pray', roomId: 'ex_room', cat: '', scope: [], title: title, body: body, author: mine ? '' : au, mine: !!mine, created: now - h * H, prayers: n, prayed: false, comments: cm || [] }; };
+    S.posts = (S.posts || []).concat([
+      P('ex_q1', '박사랑', '소그룹 식구들의 건강을 위해', '환절기에 감기 걸린 식구들이 많아요. 모두 건강하게 겨울을 나도록 함께 기도해요.', 2, 3),
+      P('ex_q2', '이소망', '이직 면접이 잘 되도록', '다음 주 화요일에 면접이 있어요. 떨지 않고 담대하게, 하나님이 원하시는 길로 인도해 주시도록 기도 부탁해요.', 8, 2, [{ author: '박사랑', text: '소망 자매 위해 기도할게요!', created: now - 6 * H }]),
+      P('ex_q3', '이소망', '부모님의 신앙을 위해', '부모님이 교회에 다시 나오시도록 기도해 주세요.', 30, 4),
+      P('ex_q4', '정기쁨', '무릎 수술 회복', '지난주 수술 잘 마쳤어요. 빠르게 회복되도록 기도해 주세요.', 26, 5),
+      P('ex_q5', '', '새 직장에서 지혜를 구하며', '새 팀에 적응 중이에요. 동료들과 좋은 관계를 맺고 맡은 일을 잘 해내도록 기도해 주세요.', 50, 2, [], true)
+    ]);
+  }
   function joinSampleRoom() {
     var t = today();
     S.rooms.push({ id: 'room2', example: true, name: '열방 중보 기도회', intro: '선교지와 열방을 위해 매주 목요일 함께 기도해요.', leader: '김요셉 선교사', code: 'AMEN77',
@@ -1869,6 +1885,7 @@ body.is-room .sec-head h2{color:#22284A}
     S.alarm = defAlarm(); S.daily = null; S.v = 5; save();
   }
   if (S.v < 6) { seedRooms(S); S.v = 6; save(); } // 기도모임방이 생긴 버전
+  exRoomEnsure();
   if (S.v < 8) { // 말못할 사연 답글을 1:1 대화로 옮겨요
     S.posts.forEach(function (p) {
       if (p.board !== 'concern' || !p.comments.length) return;
@@ -2409,6 +2426,7 @@ body.is-room .sec-head h2{color:#22284A}
   // 교회/연합 구분 기능 전에 교회에서 만든 방 (차졍 님 요청으로 교회 방으로 옮김)
   var OLD_CHURCH_ROOMS = ['최민경소그룹', '예배중보기도팀'];
   function roomChurch(r) {
+    if (r.id === 'ex_room') { var mc = allChurches().find(function (x) { return x.mine && !x.pending; }); return mc ? mc.id : 'c1'; }
     if (r.example) return 'c1';
     var m = S.roomScope || {};
     if (r.id in m) return m[r.id] || '';
@@ -2456,7 +2474,7 @@ body.is-room .sec-head h2{color:#22284A}
       (rs.length ? '<div class="ch-rl">' + rs.map(relayMini).join('') + '</div>' : '<div class="rh-none"><p>성도들이 30분씩 이어서 기도하는 릴레이를 열어 보세요.</p></div>');
   }
   function vChurchHome(c) {
-    var mine = S.rooms.filter(function (r) { return !r.example && roomChurch(r) === c.id; });
+    var mine = S.rooms.filter(function (r) { return (!r.example || r.id === 'ex_room') && roomChurch(r) === c.id; });
     var feed = S.posts.filter(function (p) { return p.church === c.name && !p.chDemo; }).sort(function (a, b) { return b.created - a.created; });
     return '<button class="rh-back" data-church="">' + BACKS + '교회 목록</button>' +
       '<div class="rh-church">' + '<div class="rh-cinfo" role="button" tabindex="0" data-chinfo="' + c.id + '">' + churchLogo(c, 0) + '<div class="rh-cmid"><span class="rh-tags"><span>우리 교회</span>' + (c.owner ? '<span class="rh-edit">' + PEN + '정보 수정</span>' : '') + '</span><h2>' + esc(c.name) + '</h2>' +
@@ -2683,7 +2701,7 @@ body.is-room .sec-head h2{color:#22284A}
     return lines.join('\n');
   }
   function churchWeekText(c) {
-    var rooms = S.rooms.filter(function (r) { return roomChurch(r) === c.id; }).map(function (r) { return r.id; });
+    var rooms = S.rooms.filter(function (r) { return r.id !== 'ex_room' && roomChurch(r) === c.id; }).map(function (r) { return r.id; });
     var list = exLive(S.posts.filter(function (p) { return !p.chDemo && !p.example && (p.church === c.name || (p.roomId && rooms.indexOf(p.roomId) >= 0)); }));
     var by = {}, order = [];
     list.forEach(function (p) { var rm = p.roomId && roomById(p.roomId); var g = rm ? rm.name : (p.cat || '기타'); if (!by[g]) { by[g] = []; order.push(g); } by[g].push(p); });
@@ -4813,6 +4831,7 @@ body.is-room .sec-head h2{color:#22284A}
       case 'room-leave':
         var rl = roomById(roomId); if (!arm(b, isLeader(rl) ? '모임방과 글이 모두 지워져요. 한 번 더 누르세요' : '한 번 더 누르면 나가요')) return;
         cloud('room_leave', { p_id: rl.id });
+        if (rl.id === 'ex_room') S.exRoomGone = 1;
         S.rooms = S.rooms.filter(function (x) { return x.id !== rl.id; });
         S.posts = S.posts.filter(function (x) { return x.roomId !== rl.id; }); S.relays = S.relays.filter(function (x) { return x.roomId !== rl.id; });
         save(); ptab = 'rooms'; go('pray'); toast(isLeader(rl) ? '모임방을 없앴어요' : '모임방에서 나왔어요'); return;
@@ -4948,6 +4967,7 @@ body.is-room .sec-head h2{color:#22284A}
   }
   function cloud(fn, args) {
     if (!SB || !C.user) return Promise.resolve(null);
+    if (args && Object.keys(args).some(function (k) { return typeof args[k] === 'string' && args[k].indexOf('ex_') === 0; })) return Promise.resolve(null); // 예시 모임방은 서버에 안 올려요
     return SB.rpc(fn, args || {}).then(function (r) { pullSoon(); if (r.error) { cloudErr(r.error); return null; } return r.data === null ? true : r.data; }, function (e) { cloudErr(e); return null; });
   }
   function pullSoon() { clearTimeout(C.timer); C.timer = setTimeout(pull, 350); }
@@ -5038,7 +5058,7 @@ body.is-room .sec-head h2{color:#22284A}
     });
     var pics = {}; (r[8] || []).forEach(function (x) { pics[x.id] = x.images || []; });
     var ext = {}; (r[10] || []).forEach(function (x) { ext[x.id] = x; });
-    var oldP = {}, keepLocal = (S.posts || []).filter(function (p) { oldP[p.id] = p; return p.churchOnly && p.mine; });
+    var oldP = {}, keepLocal = (S.posts || []).filter(function (p) { oldP[p.id] = p; return (p.churchOnly && p.mine) || p.roomId === 'ex_room'; });
     S.posts = r[1].map(function (p) {
       var ch = chats[p.id] || { chats: {}, roles: {} }, ex = ext[p.id] || {};
       return { id: p.id, board: p.board, cat: p.cat, roomId: p.room_id || undefined, title: p.title, body: p.body, urgent: p.urgent, scope: p.scope || [], hideAfter: p.hide_after || undefined,
@@ -5052,6 +5072,7 @@ body.is-room .sec-head h2{color:#22284A}
     var keepRl = (S.relays || []).filter(function (x) { return x.local; });
     S.relays = r[4].map(function (x) { return { id: x.id, roomId: x.room_id || undefined, by: x.by_name, title: x.title, desc: x.descr, start: x.start_day, days: x.days, slots: x.slots || {} }; }).concat(keepRl);
     S.cloudVerses = {}; r[5].forEach(function (v) { S.cloudVerses[v.day] = { t: v.text, ref: v.ref }; });
+    exRoomEnsure();
     S.guides = r[6].map(function (g) { return { id: g.id, kind: g.kind, title: g.title, body: g.body, images: (g.images && g.images.length ? g.images : C.pendPics && C.pendPics[g.id]) || [], mine: true, at: Date.parse(g.created_at) }; });
   }
   function staffCan(area) { return !SB || (ADM_ROLES[C.staff] || []).indexOf(area) >= 0; }
