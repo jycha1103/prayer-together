@@ -3107,7 +3107,8 @@ body.is-room .sec-head h2{color:#22284A}
       '<button class="btn" data-act="save-me">저장</button></div>' + meTail();
   }
   function meTail() {
-    return '<div class="card stack" style="gap:8px"><h2 style="font-size:17px">준비 중인 메뉴</h2>' +
+    return '<div class="card stack" style="gap:8px"><h2 style="font-size:17px">설정</h2><button class="btn line" data-act="alarm">기도 알림</button><button class="btn line" data-act="widget">홈 화면 위젯</button></div>' +
+      '<div class="card stack" style="gap:8px"><h2 style="font-size:17px">준비 중인 메뉴</h2>' +
       '<div class="row"><span class="tag">라이브 중보기도 방송</span></div></div>' +
       (SB ? '<div class="card stack" style="gap:8px"><h2 style="font-size:17px">계정</h2><div class="small muted">' + esc((C.user && C.user.email) || '') + ' 으로 로그인했어요. 글과 기록은 서버에 안전하게 저장돼요.</div>' +
         '<button class="btn line" data-act="c-logout">로그아웃</button></div>' :
@@ -3995,9 +3996,9 @@ body.is-room .sec-head h2{color:#22284A}
 
   // ---------- drawer ----------
   function openDrawer() {
-    var SUB = { pray: [['pray-all', '전체'], ['pray-rooms', '기도 모임방']],
-      diary: [['diary-add', '내 기도 제목'], ['diary-time', '기도 시간'], ['diary-letter', '기도 편지'], ['diary-scrap', '스크랩'], ['calendar', '캘린더'], ['widget', '위젯']] };
-    var M = [['pray', '중보기도'], ['diary', '🔒 내 기도 노트'], ['closet', '골방 기도'], ['story', '간증']];
+    var SUB = {
+      diary: [['diary-add', '내 기도 제목'], ['diary-time', '기도 시간'], ['diary-letter', '기도 편지'], ['diary-scrap', '스크랩'], ['calendar', '캘린더']] };
+    var M = [['pray', '중보기도'], ['rooms', '기도 모임방'], ['diary', '🔒 내 기도 노트'], ['closet', '골방 기도'], ['story', '간증']];
     el('drawerRoot').innerHTML = '<div class="drawer-back" data-dclose="1"><nav class="drawer" aria-label="전체 메뉴">' +
       '<div class="drawer-brand">합력하여 선을 이루는 기도</div><div class="srow"><input class="search" id="dq" type="search" placeholder="Search..." aria-label="전체 글 검색"><button class="icon-btn" data-tab="me" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>' +
       '<ul class="menu">' + M.map(function (m) { return '<li><button data-tab="' + m[0] + '">' + m[1] + '</button>' + (SUB[m[0]] ? '<ul class="menu sub">' + SUB[m[0]].map(function (x) { return '<li><button data-dm="' + x[0] + '">' + x[1] + '</button></li>'; }).join('') + '</ul>' : '') + '</li>'; }).join('') +
