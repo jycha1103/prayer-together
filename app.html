@@ -1489,6 +1489,9 @@ body.is-closet .mnote2 { margin-top: 6px; }
 .rmc-more{display:none;border-top:1px solid rgba(27,41,69,.06);padding:2px 0 4px}.rmc.open .rmc-more{display:block}.rmc-more button{display:flex;align-items:center;gap:8px;width:100%;padding:9px 46px 9px 16px;border:0;background:none;text-align:left;font:inherit;min-height:0}.rmc-more .rmc-t{flex:1}.rmc-more .rmc-t em{font-size:14.5px}
 /*RMLIST*/
 /*ROOMV2*/
+/*TICK*/.rm-tick{display:flex;align-items:center;gap:8px;width:100%;margin:14px 0 2px;padding:10px 14px;border:0;border-radius:14px;background:#F4F1EA;font:inherit;color:#3d3a48;text-align:left;min-height:0;cursor:pointer}.rm-tick>svg{width:17px;height:17px;flex:none;color:#b8892e}.rm-tick b{flex:none;font-size:13px;color:#b8892e}.rm-tick .tk-win{flex:1;min-width:0;overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}.rm-tick .tk-run{display:inline-flex;animation:tkrun 14s linear infinite}.rm-tick .tk-run span{padding-right:48px;font-size:14px}.rm-tick i{flex:none;font-style:normal;font-size:18px;color:#b9b3a8}.rm-tick.empty{color:#3b4a8c;font-weight:600;font-size:14px}@keyframes tkrun{from{transform:translateX(0)}to{transform:translateX(-50%)}}@media (prefers-reduced-motion:reduce){.rm-tick .tk-run{animation:none}}
+.nt-add{display:grid;gap:8px;margin-bottom:14px}.nt-list{list-style:none;margin:0;padding:0}.nt-list li{position:relative;padding:12px 2px;border-top:1px solid #EFEBE4}.nt-list li:first-child{border-top:0}.nt-list small{font-size:12px;color:#9C97A0}.nt-list li.new small{color:#b8892e;font-weight:700}.nt-list p{margin:4px 0 0;font-size:15px;line-height:1.55;white-space:pre-wrap}.nt-list .linkbtn{position:absolute;top:8px;right:0;font-size:12.5px}
+.rh-sec{display:flex;align-items:center;justify-content:space-between}.rh-sec-btn{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border:1px solid #DAD5CB;border-radius:99px;background:#fff;font:inherit;font-size:12.5px;color:#3b4a8c;min-height:0}.rh-sec-btn svg{width:14px;height:14px}.rh-sec h3 svg{width:18px;height:18px}.ch-rl{display:grid;gap:8px;margin-bottom:6px}
 /*RMC3*/.rmc3 .rm-pill{font-family:var(--font-body)!important}.rmc3-nm{padding:4px 9px!important;font-size:13.5px!important}.rmc3-main{gap:7px!important;padding-left:10px!important}.rmc3 .rmc-cnt{gap:7px!important}.rmc3-tm{padding-left:7px!important}.rmc3-main em,.rmc3-more em{font-family:"Gowun Batang","MaruBuri",serif!important;font-size:15.5px!important;letter-spacing:-.4px!important}.rmc3{border-radius:16px;background:#fff;box-shadow:0 2px 10px rgba(80,60,40,.07),0 0 0 1px rgba(120,100,70,.05);overflow:hidden}
 .rmc3-row{display:flex;align-items:center;gap:6px;padding-right:8px}.rmc3-main{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:11px 4px 11px 11px;border:0;background:none;font:inherit;color:inherit;text-align:left;min-height:0}
 .rmc3-nm{flex:none;padding:4px 11px;border-radius:10px;font-size:14px;font-weight:700;letter-spacing:-.2px;max-width:76px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2426,6 +2429,15 @@ body.is-room .sec-head h2{color:#22284A}
       S.posts.push({ id: f.id, chDemo: true, example: true, church: c.name, roomId: 'chfeed', board: 'pray', cat: f.room, tag: ['진로', '건강', '신앙'][i], title: f.title, body: f.body, author: f.by, created: now - mins[i] * 60000, prayers: f.n, prayed: false, comments: [] });
     });
   }
+  function relayMini(x) {
+    return '<button class="rl-mini" data-relay="' + x.id + '"><small>' + md(x.start) + (x.days > 1 ? ' ~ ' + md(relayEnd(x)) : '') + ' · ' + (x.days > 1 ? (x.start > today() ? md(x.start) + ' 시작' : '<em>' + (diffDays(x.start, today()) + 1) + '일째</em> / ' + x.days + '일') : (x.start > today() ? md(x.start) + ' 하루' : '<em>오늘 하루</em>')) + '</small><b>' + esc(x.title) + '</b><i aria-hidden="true">›</i></button>';
+  }
+  function chRelay(c) {
+    var rs = (S.relays || []).filter(function (x) { return x.roomId === 'ch:' + c.id && relayEnd(x) >= today(); });
+    if (!rs.length && !c.owner) return '';
+    return '<div class="rh-sec"><h3>' + CLOCKI + '교회 릴레이 기도</h3>' + (c.owner ? '<button class="rh-sec-btn" data-act="ch-relay" data-cid="' + c.id + '">' + PLUS + '열기</button>' : '') + '</div>' +
+      (rs.length ? '<div class="ch-rl">' + rs.map(relayMini).join('') + '</div>' : '<div class="rh-none"><p>성도들이 30분씩 이어서 기도하는 릴레이를 열어 보세요.</p></div>');
+  }
   function vChurchHome(c) {
     var mine = S.rooms.filter(function (r) { return !r.example && roomChurch(r) === c.id; });
     var feed = S.posts.filter(function (p) { return p.church === c.name && !p.chDemo; }).sort(function (a, b) { return b.created - a.created; });
@@ -2435,6 +2447,7 @@ body.is-room .sec-head h2{color:#22284A}
         '<button class="rh-cadd" data-act="room-new">' + PLUS + '모임방<br>개설하기</button></div>' +
       '<div class="rh-sec"><h3>' + BOOKM + '내 모임방</h3></div>' + (mine.length ? mine.map(roomCard).join('') :
         '<div class="rh-none"><p>아직 참여한 모임방이 없어요.<br>관심 있는 기도모임에 참여해 보세요.</p></div>') +
+      chRelay(c) +
       '<div class="rh-sec"><h3>' + RICONS[4] + '성도들의 중보 기도 제목</h3></div>' +
       '<button class="btn block rx-send ch-export" data-act="church-export" data-cid="' + c.id + '">' + KAKAO + '교회 전체 기도 제목 카톡으로 보내기</button>' +
       (feed.length ? feed.map(postCard).join('') : '<div class="empty">아직 교회에 나눈 기도 제목이 없어요.</div>');
@@ -2575,9 +2588,9 @@ body.is-room .sec-head h2{color:#22284A}
     var colOf = function (n) { var h = 0; for (var k = 0; k < n.length; k++) h = (h * 31 + n.charCodeAt(k)) >>> 0; return NAME_C[h % NAME_C.length]; };
     return '<div class="rmc-list">' + order.map(function (n) {
       var ps = by[n].slice().sort(function (a, b) { return (b.created || 0) - (a.created || 0); }), p0 = ps[0], more = ps.length > 1, c = colOf(n);
-      return '<div class="rmc3' + (more ? ' has-more' : '') + '"><div class="rmc3-row"><button class="rmc3-main" data-open="' + p0.id + '"><span class="rmc3-nm" style="background:' + c[0] + ';color:' + c[1] + '">' + esc(n) + '</span><span class="rmc3-tm">' + ago(p0.created) + '</span><em>' + rmTag(p0) + esc(p0.title) + '</em></button><span class="rmc-cnt">' + rmCnt(p0) + '</span>' +
+      return '<div class="rmc3' + (more ? ' has-more' : '') + '"><div class="rmc3-row"><button class="rmc3-main" data-open="' + p0.id + '"><span class="rmc3-nm" style="background:' + c[0] + ';color:' + c[1] + '">' + esc(n) + '</span><em>' + rmTag(p0) + esc(p0.title) + '</em></button><span class="rmc-cnt">' + rmCnt(p0) + '</span>' +
         (more ? '<button class="rmc3-go rm-more" data-rmmore="1" aria-label="' + (ps.length - 1) + '개 더 보기">' + CHEV + '</button>' : '<button class="rmc3-go" data-open="' + p0.id + '" aria-label="열기">' + CHEV + '</button>') + '</div>' +
-        (more ? '<div class="rmc3-more">' + ps.slice(1).map(function (p) { return '<button data-open="' + p.id + '"><span class="rmc3-tm">' + ago(p.created) + '</span><em>' + rmTag(p) + esc(p.title) + '</em><span class="rmc-cnt">' + rmCnt(p) + '</span></button>'; }).join('') + '</div>' : '') +
+        (more ? '<div class="rmc3-more">' + ps.slice(1).map(function (p) { return '<button data-open="' + p.id + '"><em>' + rmTag(p) + esc(p.title) + '</em><span class="rmc-cnt">' + rmCnt(p) + '</span></button>'; }).join('') + '</div>' : '') +
         '</div>';
     }).join('') + '</div>';
   }
@@ -2679,19 +2692,17 @@ body.is-room .sec-head h2{color:#22284A}
   function vRoom() {
     var r = roomById(roomId); if (!r) { tab = 'pray'; ptab = 'rooms'; return vPray(); }
     var ppl = roomPeople(r), on = ppl.filter(function (x) { return x.on; }).length, wk = ppl.reduce(function (a, x) { return a + x.w; }, 0);
-    var relay = (S.relays || []).find(function (x) { return x.roomId === r.id && relayEnd(x) >= today(); });
     var list = roomPosts(r);
     return '' +
       '<div class="rm-hero">' +
       '<div class="page-head"><h1 class="page-title">' + esc(r.name) + '</h1></div>' +
       ((r.notice || r.intro) ? (isLeader(r) ? '<button class="rh-intro" data-act="room-notice">' + esc(r.notice || r.intro) + '</button>' : '<p class="rh-intro">' + esc(r.notice || r.intro) + '</p>') : isLeader(r) ? '<button class="rh-intro empty" data-act="room-notice">+ 모임 소개 한 줄 쓰기</button>' : '') +
       '<div class="rh-meta"><button data-act="room-members">' + USERS + '멤버 ' + ppl.length + '명</button><span>' + USER1 + '방장 ' + esc(isLeader(r) ? '나' : r.leader) + '</span><button class="rh-inv" data-act="room-invite">' + LINKI + '초대하기</button></div>' +
-      (isLeader(r) ? '<div class="lead-tools">' + (r.ask && Date.now() - r.ask < 7 * 864e5 ? '<button data-act="room-ask" class="sent">' + BELL + '이번 주 요청함 · ' + askDone(r, ppl, list) + '/' + ppl.length + '명 확인</button>' : '<button data-act="room-ask">' + BELL + '이번 주 기도 제목 요청</button>') + (relay ? '' : '<button data-act="room-relay">' + PLUS + '릴레이 기도 열기</button>') + '<button data-act="room-open-edit">' + (r.isOpen ? '오픈 방' : '초대로만 입장') + ' · 바꾸기</button></div>' : '') +
+      (isLeader(r) ? '<div class="lead-tools">' + (r.ask && Date.now() - r.ask < 7 * 864e5 ? '<button data-act="room-ask" class="sent">' + BELL + '이번 주 요청함 · ' + askDone(r, ppl, list) + '/' + ppl.length + '명 확인</button>' : '<button data-act="room-ask">' + BELL + '이번 주 기도 제목 요청</button>') + '<button data-act="room-open-edit">' + (r.isOpen ? '오픈 방' : '초대로만 입장') + ' · 바꾸기</button></div>' : '') +
       '<div class="rh-card"><div class="rh-title">오늘 함께 기도한 멤버</div><div class="rh-body">' + donut(on, ppl.length) +
         '<div class="ntags">' + ppl.map(function (x) { return x.me ? '<button class="ntag me' + (x.on ? ' on' : '') + '" data-act="room-pray"><i>' + CHECK + '</i>나' + (x.on ? '' : '<small>눌러서 체크</small>') + '</button>' : '<span class="ntag' + (x.on ? ' on' : '') + '"><i>' + CHECK + '</i>' + esc(x.n) + '</span>'; }).join('') + '</div>' +
       '</div><div class="rh-wk">' + CLOCKI + '이번 주 소그룹 총 기도 시간 <b>' + fmtMin(wk) + '</b></div></div></div>' + roomRequests(r) +
-      (relay ? '<section class="sec"><div class="sec-head"><h2>모임 릴레이 기도</h2></div><button class="rl-mini" data-relay="' + relay.id + '"><small>' + md(relay.start) + (relay.days > 1 ? ' ~ ' + md(relayEnd(relay)) : '') + ' · ' + (relay.days > 1 ? (relay.start > today() ? md(relay.start) + ' 시작' : '<em>' + (diffDays(relay.start, today()) + 1) + '일째</em> / ' + relay.days + '일') : (relay.start > today() ? md(relay.start) + ' 하루' : '<em>오늘 하루</em>')) + '</small><b>' + esc(relay.title) + '</b><i aria-hidden="true">›</i></button></section>'
-        : '') +
+      roomTicker(r) +
       '<section class="sec"><div class="sec-head"><h2>멤버별 기도 제목</h2></div>' +
         (list.length ? roomByMember(list) : '<div class="empty">모임 식구들과 나눌 기도 제목을 올려 보세요.</div>') +
         '<div class="rm-acts' + (isLeader(r) ? '' : ' one') + '"><button class="btn block" data-act="room-write">' + PLUS + '기도 제목 올리기</button>' + (isLeader(r) ? '<button class="btn block rx-send" data-act="room-export">' + KAKAO + '카톡으로 내보내기</button>' : '') + '</div></section>' +
@@ -2762,13 +2773,27 @@ body.is-room .sec-head h2{color:#22284A}
       '<div class="small muted">체험해 보시려면 예시 코드 <b>AMEN77</b>을 넣어 보세요.</div>' +
       '<button class="btn block" data-act="room-join-go">들어가기</button>');
   }
-  function roomRelay(r) {
-    sheet('모임 릴레이 기도 열기',
+  function roomNotices(r) { return (r.notices || []).slice().sort(function (a, b) { return b.at - a.at; }); }
+  function roomTicker(r) {
+    var ns = roomNotices(r);
+    if (!ns.length) return isLeader(r) ? '<button class="rm-tick empty" data-act="room-notes">' + BELL + '<span>+ 모임 공지 쓰기</span></button>' : '';
+    var t = esc(ns[0].t);
+    return '<button class="rm-tick" data-act="room-notes" aria-label="모임 공지 보기">' + BELL + '<b>공지</b><span class="tk-win"><span class="tk-run"><span>' + t + '</span><span aria-hidden="true">' + t + '</span></span></span><i aria-hidden="true">›</i></button>';
+  }
+  function roomNotesSheet(r) {
+    var ns = roomNotices(r), ld = isLeader(r);
+    sheet('모임 공지',
+      (ld ? '<div class="nt-add"><textarea class="input" id="rNote" maxlength="200" rows="2" placeholder="모임 식구들에게 알릴 내용을 적어 주세요"></textarea><button class="btn block" data-act="room-note-add">공지 올리기</button></div>' : '') +
+      (ns.length ? '<ul class="nt-list">' + ns.map(function (n, i) { return '<li' + (i === 0 ? ' class="new"' : '') + '><small>' + md(new Date(n.at).toISOString().slice(0, 10)) + (i === 0 ? ' · 최신' : '') + '</small><p>' + esc(n.t) + '</p>' + (ld ? '<button class="linkbtn" data-act="room-note-del" data-nid="' + n.id + '">삭제</button>' : '') + '</li>'; }).join('') + '</ul>'
+        : '<div class="empty">아직 공지가 없어요.</div>'));
+  }
+  function roomRelay(r, ch) {
+    sheet(ch ? '교회 릴레이 기도 열기' : '모임 릴레이 기도 열기',
       '<label class="field"><span>주제</span><input class="input" id="rrTitle" maxlength="40" placeholder="예: 수술 날 하루 릴레이"></label>' +
       '<label class="field"><span>시작일</span><input class="input" type="date" id="rrStart" value="' + today() + '"></label>' +
       '<div class="field"><span>기간</span><div class="chips" id="rrDays">' + [1, 3, 7, 21].map(function (n) { return '<button class="chip" type="button" data-rrdays="' + n + '" aria-pressed="' + (n === 1) + '">' + n + '일</button>'; }).join('') + '</div></div>' +
-      '<div class="small muted">하루를 30분씩 48개 시간대로 나눠서, 모임 식구들이 원하는 시간을 예약하고 이어서 기도해요.</div>' +
-      '<button class="btn block" data-act="room-relay-go">열기</button>');
+      '<div class="small muted">하루를 30분씩 48개 시간대로 나눠서, ' + (ch ? '성도들이' : '모임 식구들이') + ' 원하는 시간을 예약하고 이어서 기도해요.</div>' +
+      '<button class="btn block" data-act="' + (ch ? 'ch-relay-go" data-cid="' + ch : 'room-relay-go') + '">열기</button>');
   }
 
   function vStory() {
@@ -4503,7 +4528,7 @@ body.is-room .sec-head h2{color:#22284A}
       var rg = el('relayGrid'), rr = S.relays.find(function (x) { return x.id === rg.dataset.rid; });
       var mp = rr.slots[rDay] = rr.slots[rDay] || {}, sk = +d.slot;
       if (mp[sk] && !mp[sk].me) return toast('이미 다른 분이 예약한 시간이에요');
-      cloud('relay_slot_toggle', { p_id: rr.id, p_day: rDay, p_slot: sk });
+      if (!rr.local) cloud('relay_slot_toggle', { p_id: rr.id, p_day: rDay, p_slot: sk });
       if (mp[sk] && mp[sk].me) { delete mp[sk]; toast('예약을 취소했어요'); }
       else if (!mp[sk]) { mp[sk] = { n: myName(), me: true }; toast((rDay === today() ? '오늘' : md(rDay)) + ' ' + slotRange(sk) + ' 기도 시간을 예약했어요'); }
       save(); openRelay(rr.id); render(); return;
@@ -4743,6 +4768,21 @@ body.is-room .sec-head h2{color:#22284A}
         if (!arm(b, '한 번 더 누르면 삭제돼요')) return;
         cloud('relay_delete', { p_id: d.relid }); S.relays = S.relays.filter(function (x) { return x.id !== d.relid; });
         save(); closeSheet(); render(); toast('릴레이 기도를 삭제했어요'); return;
+      case 'room-notes': return roomNotesSheet(roomById(roomId));
+      case 'room-note-add':
+        var rnr = roomById(roomId), ntx = (el('rNote').value || '').trim(); if (!ntx) return toast('공지 내용을 적어 주세요');
+        rnr.notices = (rnr.notices || []).concat([{ id: uid(), t: ntx, at: Date.now() }]);
+        save(); render(); roomNotesSheet(rnr); toast('공지를 올렸어요'); return;
+      case 'room-note-del':
+        var rdr = roomById(roomId); if (!arm(b, '한 번 더 누르면 지워져요')) return;
+        rdr.notices = (rdr.notices || []).filter(function (x) { return x.id !== d.nid; });
+        save(); render(); roomNotesSheet(rdr); toast('공지를 지웠어요'); return;
+      case 'ch-relay': return roomRelay(null, d.cid);
+      case 'ch-relay-go':
+        var crc = allChurches().find(function (x) { return x.id === d.cid; }), crt = val('rrTitle'); if (!crt) return toast('주제를 적어 주세요');
+        var cdch = el('rrDays').querySelector('[aria-pressed="true"]');
+        S.relays.push({ id: uid(), roomId: 'ch:' + d.cid, local: true, by: crc ? crc.name : '우리 교회', title: crt, desc: '성도들이 30분씩 이어서 기도해요.', start: val('rrStart') || today(), days: cdch ? +cdch.dataset.rrdays : 1, slots: {} });
+        save(); closeSheet(); render(); toast('교회 릴레이 기도를 열었어요'); return;
       case 'room-relay-go':
         var rr0 = roomById(roomId), rt = val('rrTitle'); if (!rt) return toast('주제를 적어 주세요');
         var dch = el('rrDays').querySelector('[aria-pressed="true"]');
@@ -4985,9 +5025,11 @@ body.is-room .sec-head h2{color:#22284A}
         reviewed: p.reviewed, crisisSeen: p.crisis_seen, chats: ch.chats, chatRoles: ch.roles, images: pics[p.id] || (C.pendPics && C.pendPics[p.id]) || [], tag: ex.tag || '', reacts: ex.reacts || {}, myReacts: ex.my || [],
         comments: (p.comments || []).map(function (c) { return { author: c.author, role: c.role, text: c.text, created: Date.parse(c.created) }; }) };
     }).map(function (np) { var op = oldP[np.id]; if (op) ['church', 'toPray', 'edited'].forEach(function (k) { if (op[k] && !np[k]) np[k] = op[k]; }); return np; }).concat(keepLocal);
-    S.rooms = r[3].map(function (x) { return { id: x.id, name: x.name, intro: x.intro, code: x.code, notice: x.notice, leader: x.leader, mine: x.mine, members: x.members || [], isOpen: !!x.is_open, requests: x.requests || [] }; });
+    var oldR = {}; (S.rooms || []).forEach(function (x) { oldR[x.id] = x; });
+    S.rooms = r[3].map(function (x) { var o = oldR[x.id] || {}, n = { id: x.id, name: x.name, intro: x.intro, code: x.code, notice: x.notice, leader: x.leader, mine: x.mine, members: x.members || [], isOpen: !!x.is_open, requests: x.requests || [] }; Object.keys(o).forEach(function (k) { if (!(k in n)) n[k] = o[k]; }); return n; });
     S.openRooms = (r[9] || []).map(function (x) { return { id: x.id, name: x.name, intro: x.intro, leader: x.leader, count: x.members, requested: !!x.requested }; });
-    S.relays = r[4].map(function (x) { return { id: x.id, roomId: x.room_id || undefined, by: x.by_name, title: x.title, desc: x.descr, start: x.start_day, days: x.days, slots: x.slots || {} }; });
+    var keepRl = (S.relays || []).filter(function (x) { return x.local; });
+    S.relays = r[4].map(function (x) { return { id: x.id, roomId: x.room_id || undefined, by: x.by_name, title: x.title, desc: x.descr, start: x.start_day, days: x.days, slots: x.slots || {} }; }).concat(keepRl);
     S.cloudVerses = {}; r[5].forEach(function (v) { S.cloudVerses[v.day] = { t: v.text, ref: v.ref }; });
     S.guides = r[6].map(function (g) { return { id: g.id, kind: g.kind, title: g.title, body: g.body, images: (g.images && g.images.length ? g.images : C.pendPics && C.pendPics[g.id]) || [], mine: true, at: Date.parse(g.created_at) }; });
   }
