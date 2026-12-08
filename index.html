@@ -3805,7 +3805,7 @@ body.is-room .sec-head h2{color:#22284A}
   var HELP_ORDER = ['home', 'pray', 'rooms', 'diary', 'closet', 'concern', 'story', 'guide', 'notice', 'me'];
   function helpKey() {
     if (tab === 'pray') return ptab === 'rooms' ? 'rooms' : 'pray';
-    if (tab === 'room') return 'rooms';
+    if (tab === 'room') return '';
     return HELP[tab] ? tab : '';
   }
   function helpBody(k) { var x = HELP[k]; return '<p class="help-p">' + esc(x[1]) + '</p><ol class="help-ol">' + x[2].map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>'; }
