@@ -2671,7 +2671,7 @@ body.is-room .sec-head h2{color:#22284A}
   function exDate() { var d = new Date(); return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 주 기준'; }
   function exMembers(list) {
     var since = Date.now() - 7 * 864e5, by = {}, order = [], out = [];
-    list.forEach(function (p) { if (!by[p.author]) { by[p.author] = []; order.push(p.author); } by[p.author].push(p); });
+    list.forEach(function (p) { var au = rmAuthor(p); if (!by[au]) { by[au] = []; order.push(au); } by[au].push(p); });
     var last = function (n) { return Math.max.apply(null, by[n].map(function (p) { return Math.max(p.created || 0, p.edited || 0); })); };
     order.sort(function (a, b) { return last(b) - last(a); });
     order.forEach(function (n, i) {
