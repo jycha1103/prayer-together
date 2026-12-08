@@ -2271,8 +2271,8 @@ body.is-room .sec-head h2{color:#22284A}
   function pageHead(title, act, label) { return '<div class="page-head"><h1 class="page-title">' + title + '</h1><button class="btn sm ghost" data-act="' + act + '">+ ' + label + '</button></div>'; }
 
   function prayHead() {
-    var LB = { '릴레이 기도': '릴레이' };
-    return '<h1 class="page-title">중보기도</h1><div class="pseg" role="group" aria-label="게시판">' + ['전체', '선교·열방', '릴레이 기도'].map(function (c) {
+    var LB = { '개인 중보': '개인 기도', '릴레이 기도': '릴레이' };
+    return '<h1 class="page-title">중보기도</h1><div class="pseg" role="group" aria-label="게시판">' + ['전체', '개인 중보', '선교·열방', '릴레이 기도'].map(function (c) {
       return '<button data-cat="' + esc(c) + '" aria-pressed="' + (cat === c) + '">' + esc(LB[c] || c) + '</button>'; }).join('') + '</div>' + dailySec();
   }
   function slotLabel(k) { var h = Math.floor(k / 2), m = k % 2 ? '30' : '00'; return pad(h) + ':' + m; }
