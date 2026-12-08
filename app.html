@@ -828,8 +828,8 @@ body.is-home { --fab-home: 160px; }
 .hx:active::before { background: rgba(255, 255, 255, .6); }
 .hx-bg path { fill: none; stroke: rgba(255, 255, 255, .9); stroke-width: 1.7; vector-effect: non-scaling-stroke; }
 /*PHV*/.hx-ph { position: absolute; inset: 0; background: var(--ph) var(--php, 100% 100%) / var(--phs, 92%) auto no-repeat; opacity: var(--pho, .85); -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20216%20250%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M89.6%2010.6Q108.0%200.0%20126.4%2010.6L197.6%2051.9Q216.0%2062.5%20216.0%2083.8L216.0%20166.2Q216.0%20187.5%20197.6%20198.1L126.4%20239.4Q108.0%20250.0%2089.6%20239.4L18.4%20198.1Q0.0%20187.5%200.0%20166.2L0.0%2083.8Q0.0%2062.5%2018.4%2051.9Z%22/%3E%3C/svg%3E") center / 100% 100% no-repeat, radial-gradient(ellipse var(--prx, 92%) var(--pry, 82%) at 100% 100%, #000 0, rgba(0,0,0,.9) 45%, rgba(0,0,0,.5) 75%, transparent 100%), linear-gradient(var(--pha, 135deg), transparent 0, transparent var(--pf1, 26%), #000 var(--pf2, 70%)); -webkit-mask-composite: source-in, source-in; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20216%20250%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M89.6%2010.6Q108.0%200.0%20126.4%2010.6L197.6%2051.9Q216.0%2062.5%20216.0%2083.8L216.0%20166.2Q216.0%20187.5%20197.6%20198.1L126.4%20239.4Q108.0%20250.0%2089.6%20239.4L18.4%20198.1Q0.0%20187.5%200.0%20166.2L0.0%2083.8Q0.0%2062.5%2018.4%2051.9Z%22/%3E%3C/svg%3E") center / 100% 100% no-repeat, radial-gradient(ellipse var(--prx, 92%) var(--pry, 82%) at 100% 100%, #000 0, rgba(0,0,0,.9) 45%, rgba(0,0,0,.5) 75%, transparent 100%), linear-gradient(var(--pha, 135deg), transparent 0, transparent var(--pf1, 26%), #000 var(--pf2, 70%)); mask-composite: intersect, intersect; }
-.hx.h1 { --ph: url("home-h1.png"); --phs: 52%; --php: 100% 96%; --prx: 900%; --pry: 900%; --pf1: -20%; --pf2: -10%; --pho: 1; }
-.hx.h2 { --ph: url("home-h2.png"); --phs: 64%; --php: 100% 86%; --prx: 900%; --pry: 900%; --pf1: -20%; --pf2: -10%; --pho: 1; }
+.hx.h1 { --ph: url("home-h1.webp"); --phs: 52%; --php: 100% 96%; --prx: 900%; --pry: 900%; --pf1: -20%; --pf2: -10%; --pho: 1; }
+.hx.h2 { --ph: url("home-h2.webp"); --phs: 64%; --php: 100% 86%; --prx: 900%; --pry: 900%; --pf1: -20%; --pf2: -10%; --pho: 1; }
 .hhex .hx.h1 .hx-in, .hhex .hx.h2 .hx-in, .hhex .hx.h3 .hx-in { align-items: flex-start; text-align: left; padding-left: 15%; }
 .hx.h3 { --ph: url("home-w3.jpg"); --php: 100% 100%; }/*/PHV*/
 .hx-bg { overflow: visible; }
@@ -1065,7 +1065,7 @@ body.is-diary::before { content: ""; position: fixed; inset: 0; z-index: -1; bac
 .page-head .cal-ic.on { background: linear-gradient(160deg, #F6D58A, #DDA845); border-color: transparent; } .page-head .cal-ic.on b { background: #1B2945; color: #FFFFFF; }
 .page-head .cal-ic { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, .9); background: rgba(255, 255, 255, .7); color: #1B2945; box-shadow: 0 2px 8px rgba(20, 30, 60, .08); }
 .page-head .cal-ic svg { width: 18px; height: 18px; }
-/*CLIC*/body:not(.is-home) .fab.closet { width: 70px; height: 85px; padding: 0; border-radius: 17px; display: block; background: #12205A url(closet-ic.png) center / cover no-repeat; box-shadow: 0 8px 20px rgba(14, 24, 70, .35), 0 0 0 1px rgba(246, 213, 138, .35); bottom: calc(98px + env(safe-area-inset-bottom, 0px)); }
+/*CLIC*/body:not(.is-home) .fab.closet { width: 70px; height: 85px; padding: 0; border-radius: 17px; display: block; background: #12205A url(closet-ic.webp) center / cover no-repeat; box-shadow: 0 8px 20px rgba(14, 24, 70, .35), 0 0 0 1px rgba(246, 213, 138, .35); bottom: calc(98px + env(safe-area-inset-bottom, 0px)); }
 .fab.closet .cl-t { position: absolute; left: 0; right: 0; bottom: 9px; text-align: center; font-family: var(--font-display); font-size: 11.5px; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; background: linear-gradient(180deg, #FCE7B0, #E3AF4C); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .45)); }
 /*TSP*/body:not(.is-home) .page-title { margin-top: 18px; margin-bottom: 6px; } body:not(.is-home) .page-head .page-title { margin-bottom: 0; } body:not(.is-home) .page-head { margin-top: 18px; margin-bottom: 6px; } body:not(.is-home) .page-head .page-title { margin-top: 0; } body:not(.is-home) .pseg { margin: 14px 0 20px; }
 .page-title .lock-i { flex: none; width: auto; height: 27px; margin-right: 2px; filter: drop-shadow(0 2px 3px rgba(138,101,22,.22)); }
@@ -1507,6 +1507,7 @@ body.is-closet .mnote2 { margin-top: 6px; }
 /*RPTOP2*/#sheet:has(.rp-head) .sheet-head{margin-bottom:0!important;padding-block:12px 0!important;background:var(--surface)!important;pointer-events:auto!important}#sheet:has(.rp-head) .sheet-head .x{width:32px;height:32px}#sheet:has(.rp-head) .rp-head{padding-right:0!important;align-items:flex-start!important}.rp-urg{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:7px;background:#FDE8E6;color:#C4453A;font-family:var(--font-body);font-size:12px;font-weight:700;vertical-align:3px}
 /*HELPONCE*/.help-once{display:flex;align-items:center;gap:4px;margin:-2px 0 10px;padding:7px 8px 7px 12px;border-radius:12px;background:rgba(255,255,255,.7);font-size:13px}.help-once button{border:0;background:none;font:inherit;color:#5b5868;min-height:0;padding:0;text-align:left}.help-once b{color:#2E3C70}.help-once .ho-x{margin-left:auto;width:26px;height:26px;font-size:17px;color:#9C97A0;text-align:center}
 /*PSEG4*/.pseg[aria-label="게시판"]{gap:0}.pseg[aria-label="게시판"] button{flex:1 1 0!important;min-width:0;height:42px;padding:0!important;margin:0 3px;font-size:14.5px}.pseg[aria-label="게시판"] button[aria-pressed="true"]{font-size:14.5px;font-weight:700;border-radius:15px}
+/*DRFOOT*/.dr-foot{display:flex;flex-wrap:wrap;gap:6px 0;margin-top:22px}.dr-foot button{border:0;background:none;font:inherit;font-size:12.5px;color:#8a8696;padding:2px 0;margin-right:16px;min-height:0;position:relative}
 /*MYTOOLS*/.mytools{display:flex;margin:14px 0 6px;padding:4px;border-radius:16px;background:#F6F4EF}.mytools button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border:0;border-radius:12px;background:none;font:inherit;font-size:11.5px;font-weight:600;color:#5b5868;min-height:0;white-space:nowrap}.mytools button svg{width:19px;height:19px}.mytools button.on{background:#fff;color:#2E3C70;box-shadow:0 1px 4px rgba(40,40,80,.08)}.mytools button.on svg{color:#b8892e}.my-n{color:#b8892e;font-weight:600}
 /*TICK*/.rm-tick{display:flex;align-items:center;gap:8px;width:100%;margin:14px 0 2px;padding:10px 14px;border:0;border-radius:14px;background:#F4F1EA;font:inherit;color:#3d3a48;text-align:left;min-height:0;cursor:pointer}.rm-tick>svg{width:17px;height:17px;flex:none;color:#b8892e}.rm-tick b{flex:none;font-size:13px;color:#b8892e}.rm-tick .tk-win{flex:1;min-width:0;overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}.rm-tick .tk-run{display:inline-flex;animation:tkrun 14s linear infinite}.rm-tick .tk-run span{padding-right:48px;font-size:14px}.rm-tick i{flex:none;font-style:normal;font-size:18px;color:#b9b3a8}.rm-tick.empty{color:#3b4a8c;font-weight:600;font-size:14px}@keyframes tkrun{from{transform:translateX(0)}to{transform:translateX(-50%)}}@media (prefers-reduced-motion:reduce){.rm-tick .tk-run{animation:none}}
 .nt-add{display:grid;gap:8px;margin-bottom:14px}.nt-list{list-style:none;margin:0;padding:0}.nt-list li{position:relative;padding:12px 2px;border-top:1px solid #EFEBE4}.nt-list li:first-child{border-top:0}.nt-list small{font-size:12px;color:#9C97A0}.nt-list li.new small{color:#b8892e;font-weight:700}.nt-list p{margin:4px 0 0;font-size:15px;line-height:1.55;white-space:pre-wrap}.nt-list .linkbtn{position:absolute;top:8px;right:0;font-size:12.5px}
@@ -2150,9 +2151,9 @@ body.is-room .sec-head h2{color:#22284A}
   addEventListener('resize', function () { if (document.body.classList.contains('wvh')) wvFab(); });
   function vHomeWave() {
     var t = today(), mon = t.slice(0, 8) + '01';
-    return '<div class="hmin hwv"><img class="wv-leaf" src="home-leaf.png" alt="" aria-hidden="true">' +
+    return '<div class="hmin hwv"><img class="wv-leaf" src="home-leaf.webp" alt="" aria-hidden="true">' +
       '<div class="wv-tag"><p>함께 기도할 때,<br>하나님은 <em>선</em>을 이루십니다.</p><small>PRAYER TOGETHER</small>' +
-      '<button class="wv-door" data-qm="closet" aria-label="골방기도"><img src="closet-door.png" alt=""><small>골방</small></button></div>' +
+      '<button class="wv-door" data-qm="closet" aria-label="골방기도"><img src="closet-door.webp" alt=""><small>골방</small></button></div>' +
       '<div class="wv-row">' +
       wcard('w1', 'data-go="pray"', 'home-w1.jpg', '중보기도', '얼굴은 몰라도<br>서로의 짐을 지고<br>함께 기도해요') +
       wcard('w2', 'data-tab="diary"', 'home-w2.jpg', '나의 기도', '주님과 나만 아는<br>은밀한<br>기도의 자리') +
@@ -2168,7 +2169,7 @@ body.is-room .sec-head h2{color:#22284A}
       '<div class="hx-wrap">' +
       '<button class="hfloat hx-me" data-act="hero-go"><b>' + esc(myName()) + '님의 기도</b><span>연속 ' + streak() + '일째</span><span>' + (+t.slice(5, 7)) + '월 기도 총 ' + fmtMin(sumRange(mon, t)) + '</span><span>오늘 기도 ' + fmtMin(sumRange(t, t)) + '</span></button>' +
       hex('h1', 'data-go="pray"', '중보기도', '얼굴은 몰라도<br>서로의 짐을 지고<br>함께 기도해요') +
-'<button class="hx-door" data-qm="closet" aria-label="골방기도"><img src="closet-door.png" alt=""><small>골방</small></button>' +
+'<button class="hx-door" data-qm="closet" aria-label="골방기도"><img src="closet-door.webp" alt=""><small>골방</small></button>' +
       hex('h2', 'data-tab="diary"', '나의 기도', '주님과 나만 아는<br>은밀한<br>기도의 자리') +
       hex('h3', 'data-qm="rooms"', '우리 교회 기도방', '한 몸 된 지체들과<br>마음을 모아<br>함께 엎드리는 자리') +
       '</div>' + homeTicker() + '</div>';
@@ -3108,8 +3109,6 @@ body.is-room .sec-head h2{color:#22284A}
   }
   function meTail() {
     return '<div class="card stack" style="gap:8px"><h2 style="font-size:17px">설정</h2><button class="btn line" data-act="alarm">기도 알림</button><button class="btn line" data-act="widget">홈 화면 위젯</button></div>' +
-      '<div class="card stack" style="gap:8px"><h2 style="font-size:17px">준비 중인 메뉴</h2>' +
-      '<div class="row"><span class="tag">라이브 중보기도 방송</span></div></div>' +
       (SB ? '<div class="card stack" style="gap:8px"><h2 style="font-size:17px">계정</h2><div class="small muted">' + esc((C.user && C.user.email) || '') + ' 으로 로그인했어요. 글과 기록은 서버에 안전하게 저장돼요.</div>' +
         '<button class="btn line" data-act="c-logout">로그아웃</button></div>' :
       '<div class="card stack" style="gap:8px"><h2 style="font-size:17px">이 버전에 대해</h2><div class="small muted">지금은 시험 버전이라 글과 기록이 이 기기에만 저장돼요. 다른 성도와 실제로 함께 쓰려면 회원 가입과 서버 연결이 다음 단계로 필요해요.</div>' +
@@ -3997,13 +3996,14 @@ body.is-room .sec-head h2{color:#22284A}
   // ---------- drawer ----------
   function openDrawer() {
     var SUB = {
-      diary: [['diary-add', '내 기도 제목'], ['diary-time', '기도 시간'], ['diary-letter', '기도 편지'], ['diary-scrap', '스크랩'], ['calendar', '캘린더']] };
+    };
     var M = [['pray', '중보기도'], ['rooms', '기도 모임방'], ['diary', '🔒 내 기도 노트'], ['closet', '골방 기도'], ['story', '간증']];
     el('drawerRoot').innerHTML = '<div class="drawer-back" data-dclose="1"><nav class="drawer" aria-label="전체 메뉴">' +
       '<div class="drawer-brand">합력하여 선을 이루는 기도</div><div class="srow"><input class="search" id="dq" type="search" placeholder="Search..." aria-label="전체 글 검색"><button class="icon-btn" data-tab="me" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>' +
       '<ul class="menu">' + M.map(function (m) { return '<li><button data-tab="' + m[0] + '">' + m[1] + '</button>' + (SUB[m[0]] ? '<ul class="menu sub">' + SUB[m[0]].map(function (x) { return '<li><button data-dm="' + x[0] + '">' + x[1] + '</button></li>'; }).join('') + '</ul>' : '') + '</li>'; }).join('') +
       '<li><button data-guide-tab="guides">기도 노하우</button></li>' +
-      '<li><button data-act="notices">공지사항' + (noticeNew() ? ' <i class="ndot"></i>' : '') + '</button></li><li><button data-act="invite">초대</button></li><li><button data-act="install-help">앱 설치 및 이용법</button></li><li><button data-act="feedback">운영자에게 한마디</button></li><li><button data-act="policy">개인정보 처리방침</button></li>' + (!SB || C.staff ? '<li><button data-tab="admin">운영자 관리 <span class="tag">운영진</span></button></li>' : '') + (S.me.profile ? '' : '<li><button data-act="join">회원 가입</button></li>') + '</ul></nav></div>';
+      '<li><button data-act="notices">공지사항' + (noticeNew() ? ' <i class="ndot"></i>' : '') + '</button></li>' + (!SB || C.staff ? '<li><button data-tab="admin">운영자 관리 <span class="tag">운영진</span></button></li>' : '') + (S.me.profile ? '' : '<li><button data-act="join">회원 가입</button></li>') + '</ul>' +
+      '<div class="dr-foot"><button data-act="invite">초대</button><button data-act="install-help">앱 설치 및 이용법</button><button data-act="feedback">운영자에게 한마디</button><button data-act="policy">개인정보 처리방침</button></div></nav></div>';
   }
   function closeDrawer() { el('drawerRoot').innerHTML = ''; }
 
@@ -5180,7 +5180,7 @@ body.is-room .sec-head h2{color:#22284A}
   })();
   if (SB) {
     SB.auth.getSession().then(function (r) { afterAuth(r.data && r.data.session ? r.data.session.user : null); }, function () { afterAuth(null); });
-    setInterval(function () { if (document.visibilityState === 'visible' && C.user) pull(); }, 30000);
+    setInterval(function () { if (document.visibilityState === 'visible' && C.user) pull(); }, 60000);
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && C.user) pull(); });
   }
 
