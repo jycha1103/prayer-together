@@ -1488,7 +1488,18 @@ body.is-closet .mnote2 { margin-top: 6px; }
 .rmc-go{flex:none;width:30px;height:30px;display:grid;place-items:center;border:0;background:none;color:#6A6F86;min-height:0;padding:0;border-radius:50%}.rmc-go svg{width:18px;height:18px;transition:transform .2s}.rmc-go.rm-more{background:#F3EEE6}.rmc-go.rm-more svg{transform:rotate(90deg)}.rmc.open .rmc-go.rm-more svg{transform:rotate(-90deg)}
 .rmc-more{display:none;border-top:1px solid rgba(27,41,69,.06);padding:2px 0 4px}.rmc.open .rmc-more{display:block}.rmc-more button{display:flex;align-items:center;gap:8px;width:100%;padding:9px 46px 9px 16px;border:0;background:none;text-align:left;font:inherit;min-height:0}.rmc-more .rmc-t{flex:1}.rmc-more .rmc-t em{font-size:14.5px}
 /*RMLIST*/
-/*ROOMV2*/body.is-room{background:#fff}body.is-room::before{background:#fff!important;animation:none!important}body.is-room .topbar{background:rgba(250,246,240,.86)}
+/*ROOMV2*/
+/*RMC2*/.rm-pill.ans{background:#E1F1E6!important;color:#2F7A55!important}.rm-pill.urg{background:#FBE3DE!important;color:#C24D3A!important}.rmc-list{gap:8px!important}.rmc{border-radius:16px!important;background:#F7F5F1!important;border:1px solid #EFEBE4}
+.rmc-row{padding:0 10px 0 0!important;gap:4px!important}.rmc-main{padding:10px 4px 10px 15px!important;gap:3px!important}
+.rmc-who b{font-size:14.5px!important;color:#1E2A55!important}.rmc-who i{font-size:12px!important;color:#9C97A0!important}
+.rmc-t{gap:8px!important}.rmc-t em{font-size:15px!important;font-weight:600!important;color:#1E2A55!important;letter-spacing:-.2px}
+.rm-pill{padding:1px 10px!important;background:#ECE8E1!important;color:#5E5C66!important;font-size:12px!important;font-weight:500!important;line-height:20px}
+.rmc-cnt{gap:12px!important}.rm-c{font-size:13.5px!important;color:#3F4668!important;gap:4px!important}.rm-c svg{width:19px!important;height:19px!important;color:#3F4668!important}
+.rmc-go,.rmc-go.rm-more{width:22px!important;height:22px!important;background:none!important;color:#3F4668!important;margin-left:4px}.rmc-go svg{width:17px!important;height:17px!important}
+.rmc-more button{padding:8px 44px 8px 15px!important}
+.rh-meta button{display:inline-flex;align-items:center;gap:4px;padding:0;border:0;background:none;font:inherit;font-size:13px;color:#555a72;min-height:0;cursor:pointer}.rh-meta button+span::before,.rh-meta span+button::before{content:"";width:1px;height:12px;background:#d8d2c6;margin:0 10px}.rh-meta svg{width:16px;height:16px}.rh-meta .rh-inv{color:#2E3C78;font-weight:600}
+.mem-list{display:flex;flex-direction:column;margin-bottom:12px}.mem-i{display:flex;align-items:center;gap:8px;padding:11px 2px;border-bottom:1px solid #f0ece5}.mem-i b{flex:1;font-size:15px}.mem-i b small{font-weight:500;color:#9a958c}.mem-lead{font-size:11.5px;padding:1px 8px;border-radius:99px;background:#fbf3e1;color:#b8892e;font-weight:700}.mem-on{font-size:12px;color:#a39d92}.mem-on.on{color:#b8892e;font-weight:600}
+body.is-room{background:#fff}body.is-room::before{background:#fff!important;animation:none!important}body.is-room .topbar{background:rgba(250,246,240,.86)}
 .rm-hero{margin:-6px -16px 6px!important;padding:8px 16px 18px!important;border-radius:0!important;box-shadow:none!important;background:linear-gradient(180deg,rgba(250,246,240,.25),rgba(250,246,240,.45)),#F4EDE6 url("home-bg1b.jpg") center 30% / cover no-repeat!important}
 .rh-card{margin-top:10px!important;padding:4px 0 0!important;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important}
 .rh-wk{border-top:0!important;padding-top:2px!important}
@@ -2552,7 +2563,7 @@ body.is-room .sec-head h2{color:#22284A}
     var CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg>';
     return '<div class="rmc-list">' + order.map(function (n) {
       var ps = by[n].slice().sort(function (a, b) { return (b.created || 0) - (a.created || 0); }), p0 = ps[0], more = ps.length > 1;
-      return '<div class="rmc' + (more ? ' has-more' : '') + '"><div class="rmc-row"><button class="rmc-main" data-open="' + p0.id + '"><span class="rmc-who"><b>' + esc(n) + '</b>' + (more ? '<u class="rm-n">' + ps.length + '</u>' : '') + '<i>· ' + ago(last[n]) + '</i></span>' +
+      return '<div class="rmc' + (more ? ' has-more' : '') + '"><div class="rmc-row"><button class="rmc-main" data-open="' + p0.id + '"><span class="rmc-who"><b>' + esc(n) + '</b>' + '<i>· ' + ago(last[n]) + (more ? ' · ' + ps.length + '개' : '') + '</i></span>' +
         '<span class="rmc-t">' + rmTag(p0) + '<em>' + esc(p0.title) + '</em></span></button><span class="rmc-cnt">' + rmCnt(p0) + '</span>' +
         (more ? '<button class="rmc-go rm-more" data-rmmore="1" aria-label="' + (ps.length - 1) + '개 더 보기">' + CHEV + '</button>' : '<button class="rmc-go" data-open="' + p0.id + '" aria-label="열기">' + CHEV + '</button>') + '</div>' +
         (more ? '<div class="rmc-more">' + ps.slice(1).map(function (p) { return '<button data-open="' + p.id + '"><span class="rmc-t">' + rmTag(p) + '<em>' + esc(p.title) + '</em></span><span class="rmc-cnt">' + rmCnt(p) + '</span></button>'; }).join('') + '</div>' : '') +
@@ -2661,10 +2672,10 @@ body.is-room .sec-head h2{color:#22284A}
     var list = roomPosts(r);
     return '' +
       '<div class="rm-hero">' +
-      '<div class="page-head"><h1 class="page-title">' + esc(r.name) + '</h1><button class="btn sm ghost" data-act="room-invite">+ 초대</button></div>' +
+      '<div class="page-head"><h1 class="page-title">' + esc(r.name) + '</h1></div>' +
       ((r.notice || r.intro) ? (isLeader(r) ? '<button class="rh-intro" data-act="room-notice">' + esc(r.notice || r.intro) + '</button>' : '<p class="rh-intro">' + esc(r.notice || r.intro) + '</p>') : isLeader(r) ? '<button class="rh-intro empty" data-act="room-notice">+ 모임 소개 한 줄 쓰기</button>' : '') +
-      '<div class="rh-meta"><span>' + USERS + '멤버 ' + ppl.length + '명</span><span>' + USER1 + '방장 ' + esc(isLeader(r) ? '나' : r.leader) + '</span><span>' + LINKI + (r.isOpen ? '오픈' : '초대 링크') + (isLeader(r) ? ' <button class="linkbtn blue" data-act="room-open-edit">바꾸기</button>' : '') + '</span></div>' +
-      (isLeader(r) ? '<div class="lead-tools">' + (r.ask && Date.now() - r.ask < 7 * 864e5 ? '<button data-act="room-ask" class="sent">' + BELL + '이번 주 요청함 · ' + askDone(r, ppl, list) + '/' + ppl.length + '명 확인</button>' : '<button data-act="room-ask">' + BELL + '이번 주 기도 제목 요청</button>') + (relay ? '' : '<button data-act="room-relay">' + PLUS + '릴레이 기도 열기</button>') + '</div>' : '') +
+      '<div class="rh-meta"><button data-act="room-members">' + USERS + '멤버 ' + ppl.length + '명</button><span>' + USER1 + '방장 ' + esc(isLeader(r) ? '나' : r.leader) + '</span><button class="rh-inv" data-act="room-invite">' + LINKI + '초대하기</button></div>' +
+      (isLeader(r) ? '<div class="lead-tools">' + (r.ask && Date.now() - r.ask < 7 * 864e5 ? '<button data-act="room-ask" class="sent">' + BELL + '이번 주 요청함 · ' + askDone(r, ppl, list) + '/' + ppl.length + '명 확인</button>' : '<button data-act="room-ask">' + BELL + '이번 주 기도 제목 요청</button>') + (relay ? '' : '<button data-act="room-relay">' + PLUS + '릴레이 기도 열기</button>') + '<button data-act="room-open-edit">' + (r.isOpen ? '오픈 방' : '초대로만 입장') + ' · 바꾸기</button></div>' : '') +
       '<div class="rh-card"><div class="rh-title">오늘 함께 기도한 멤버</div><div class="rh-body">' + donut(on, ppl.length) +
         '<div class="ntags">' + ppl.map(function (x) { return x.me ? '<button class="ntag me' + (x.on ? ' on' : '') + '" data-act="room-pray"><i>' + CHECK + '</i>나' + (x.on ? '' : '<small>눌러서 체크</small>') + '</button>' : '<span class="ntag' + (x.on ? ' on' : '') + '"><i>' + CHECK + '</i>' + esc(x.n) + '</span>'; }).join('') + '</div>' +
       '</div><div class="rh-wk">' + CLOCKI + '이번 주 소그룹 총 기도 시간 <b>' + fmtMin(wk) + '</b></div></div></div>' + roomRequests(r) +
@@ -4668,6 +4679,7 @@ body.is-room .sec-head h2{color:#22284A}
       case 'room-copy': copyText(val('rxText')); toast('글을 복사했어요'); return;
       case 'room-join': return roomJoin();
       case 'room-invite': return roomInvite(roomById(roomId));
+      case 'room-members': var rmm = roomById(roomId); var pp = roomPeople(rmm); return sheet('멤버 ' + pp.length + '명', '<div class="mem-list">' + pp.map(function (x) { var nm = x.me ? myName() : x.n, lead = x.me ? isLeader(rmm) : x.n === rmm.leader; return '<div class="mem-i"><b>' + esc(nm) + (x.me ? ' <small>(나)</small>' : '') + '</b>' + (lead ? '<span class="mem-lead">방장</span>' : '') + '<span class="mem-on' + (x.on ? ' on' : '') + '">' + (x.on ? '오늘 기도 완료' : '아직') + '</span></div>'; }).join('') + '</div>' + '<button class="btn block line my-rq-add" data-act="room-invite">' + LINKI + '멤버 초대하기</button>');
       case 'room-write': return writePost('pray', { roomId: roomId });
       case 'room-relay': return roomRelay(roomById(roomId));
       case 'room-ask': var ra = roomById(roomId); var again = ra.ask && Date.now() - ra.ask < 7 * 864e5; if (!again) ra.ask = Date.now(); save(); render(); toast(again ? '아직 안 올린 분들께 다시 알림을 보냈어요' : '멤버들에게 이번 주 기도 제목을 요청했어요'); return;
