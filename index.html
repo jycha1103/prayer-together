@@ -1511,6 +1511,7 @@ body.is-closet .mnote2 { margin-top: 6px; }
 .rp-head h2 .rp-time{display:inline-block;margin:0 0 0 7px;font-family:var(--font-body);font-size:12px;font-weight:400;color:#A9A4AE;letter-spacing:0;vertical-align:2px;white-space:nowrap}.rp-head+.body-text{margin-top:10px}
 /*CMTLINE*/#sheet:has(.rp-head) .comment{padding:5px 0!important;margin:0!important;background:none!important;font-size:14px;line-height:1.55;font-weight:400}#sheet:has(.rp-head) .comment b{font-weight:600;font-size:13.5px}#sheet:has(.rp-head) .comment .small{font-size:11.5px;margin-left:2px}#sheet:has(.rp-head) .comment p{display:inline;margin:0 0 0 6px;font-weight:400;color:#3d3a48}#sheet:has(.rp-head) .cbox .input{height:36px!important;font-size:13.5px!important}#sheet:has(.rp-head) .cbox button{width:30px!important;height:30px!important}#sheet:has(.rp-head) .cbox button svg{width:18px!important;height:18px!important}
 /*RPTOP2*/#sheet:has(.rp-head) .sheet-head{margin-bottom:0!important;padding-block:12px 0!important;background:var(--surface)!important;pointer-events:auto!important}#sheet:has(.rp-head) .sheet-head .x{width:32px;height:32px}#sheet:has(.rp-head) .rp-head{padding-right:0!important;align-items:flex-start!important}.rp-urg{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:7px;background:#FDE8E6;color:#C4453A;font-family:var(--font-body);font-size:12px;font-weight:700;vertical-align:3px}
+/*HELPONCE*/.help-once{display:flex;align-items:center;gap:4px;margin:-2px 0 10px;padding:7px 8px 7px 12px;border-radius:12px;background:rgba(255,255,255,.7);font-size:13px}.help-once button{border:0;background:none;font:inherit;color:#5b5868;min-height:0;padding:0;text-align:left}.help-once b{color:#2E3C70}.help-once .ho-x{margin-left:auto;width:26px;height:26px;font-size:17px;color:#9C97A0;text-align:center}
 /*MYTOOLS*/.mytools{display:flex;margin:14px 0 6px;padding:4px;border-radius:16px;background:#F6F4EF}.mytools button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border:0;border-radius:12px;background:none;font:inherit;font-size:11.5px;font-weight:600;color:#5b5868;min-height:0;white-space:nowrap}.mytools button svg{width:19px;height:19px}.mytools button.on{background:#fff;color:#2E3C70;box-shadow:0 1px 4px rgba(40,40,80,.08)}.mytools button.on svg{color:#b8892e}.my-n{color:#b8892e;font-weight:600}
 /*TICK*/.rm-tick{display:flex;align-items:center;gap:8px;width:100%;margin:14px 0 2px;padding:10px 14px;border:0;border-radius:14px;background:#F4F1EA;font:inherit;color:#3d3a48;text-align:left;min-height:0;cursor:pointer}.rm-tick>svg{width:17px;height:17px;flex:none;color:#b8892e}.rm-tick b{flex:none;font-size:13px;color:#b8892e}.rm-tick .tk-win{flex:1;min-width:0;overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}.rm-tick .tk-run{display:inline-flex;animation:tkrun 14s linear infinite}.rm-tick .tk-run span{padding-right:48px;font-size:14px}.rm-tick i{flex:none;font-style:normal;font-size:18px;color:#b9b3a8}.rm-tick.empty{color:#3b4a8c;font-weight:600;font-size:14px}@keyframes tkrun{from{transform:translateX(0)}to{transform:translateX(-50%)}}@media (prefers-reduced-motion:reduce){.rm-tick .tk-run{animation:none}}
 .nt-add{display:grid;gap:8px;margin-bottom:14px}.nt-list{list-style:none;margin:0;padding:0}.nt-list li{position:relative;padding:12px 2px;border-top:1px solid #EFEBE4}.nt-list li:first-child{border-top:0}.nt-list small{font-size:12px;color:#9C97A0}.nt-list li.new small{color:#b8892e;font-weight:700}.nt-list p{margin:4px 0 0;font-size:15px;line-height:1.55;white-space:pre-wrap}.nt-list .linkbtn{position:absolute;top:8px;right:0;font-size:12.5px}
@@ -2243,8 +2244,7 @@ body.is-room .sec-head h2{color:#22284A}
     ['letter', '기도 편지', '하나님께 마음을 담아 편지를 써요'],
     ['story', '간증', '응답받은 은혜를 함께 나눠요'],
     ['relay', '릴레이 기도', '시간을 나눠 맡아 끊이지 않게 기도해요', '릴레이'],
-    ['guide', '기도의 모든 것', '기도 영상, 책, 묵상 자료를 모았어요', '기도 자료'],
-    ['tips', '기도 노하우', '나만의 기도 방법을 서로 나눠요', '노하우']
+    ['guide', '기도 노하우', '기도 방법, 책, 영상 자료를 모았어요', '노하우']
   ];
   function quickMenu() {
     return '<nav class="hmenu" aria-label="메뉴"><ul>' + HOME_MENU.map(function (m) {
@@ -2278,8 +2278,8 @@ body.is-room .sec-head h2{color:#22284A}
   function pageHead(title, act, label) { return '<div class="page-head"><h1 class="page-title">' + title + '</h1><button class="btn sm ghost" data-act="' + act + '">+ ' + label + '</button></div>'; }
 
   function prayHead() {
-    var LB = { '개인 중보': '개인 기도' };
-    return '<h1 class="page-title">중보기도</h1><div class="pseg" role="group" aria-label="게시판">' + ['전체'].concat(CATS).map(function (c) {
+    var LB = { '릴레이 기도': '릴레이' };
+    return '<h1 class="page-title">중보기도</h1><div class="pseg" role="group" aria-label="게시판">' + ['전체', '선교·열방', '릴레이 기도'].map(function (c) {
       return '<button data-cat="' + esc(c) + '" aria-pressed="' + (cat === c) + '">' + esc(LB[c] || c) + '</button>'; }).join('') + '</div>' + dailySec();
   }
   function slotLabel(k) { var h = Math.floor(k / 2), m = k % 2 ? '30' : '00'; return pad(h) + ':' + m; }
@@ -2352,7 +2352,7 @@ body.is-room .sec-head h2{color:#22284A}
     if (ptab === 'rooms') return vRoomsHub();
     if (cat === '릴레이 기도') return prayHead() + vRelays();
     var list = board('pray').filter(function (p) {
-      return (cat === '전체' || p.cat === cat) && (!q || (p.title + p.body + p.author).toLowerCase().indexOf(q.toLowerCase()) >= 0);
+      return (cat === '전체' || p.cat === cat || (cat === '선교·열방' && (p.cat === '선교지 편지' || p.cat === '열방'))) && (!q || (p.title + p.body + p.author).toLowerCase().indexOf(q.toLowerCase()) >= 0);
     });
     return prayHead() +
       '<input class="search" id="q" type="search" placeholder="기도 제목 검색 (예: 수술, 취업, 선교)" value="' + esc(q) + '">' +
@@ -2833,15 +2833,8 @@ body.is-room .sec-head h2{color:#22284A}
   }
 
   function vGuide() {
-    var h = (gtab === 'tips' ? pageHead('기도란', 'write-tips', '노하우 쓰기') : '<h1 class="page-title">기도란</h1>') + '<div class="seg" role="group">' + [['guides', '기도의 모든 것'], ['tips', '나만의 기도 노하우']].map(function (s) {
-      return '<button data-gtab="' + s[0] + '" aria-pressed="' + (gtab === s[0]) + '">' + s[1] + '</button>'; }).join('') + '</div>';
-    if (gtab === 'guides') {
-      h += '<div class="note">따라하는 기도, 기도의 방법, 책 소개 등 운영자가 모아 둔 기도 컨텐츠예요.</div>';
-      prayGuides().forEach(function (g) { h += '<button class="post" data-guide="' + g.id + '"><div class="row" style="gap:6px"><span class="tag">' + esc(g.kind) + '</span>' + (g.mine ? '' : '<span class="tag example">예시</span>') + '</div><h3>' + esc(g.title) + '</h3><p>' + esc(g.body) + '</p></button>'; });
-    } else {
-      var list = board('tips');
-      h += '<div class="note">나만의 기도 습관과 노하우를 나눠 주세요.</div>' + list.map(postCard).join('');
-    }
+    var h = '<h1 class="page-title">기도 노하우</h1><div class="note">따라하는 기도, 기도의 방법, 책과 영상 등 기도에 도움이 되는 자료를 모았어요.</div>';
+    prayGuides().forEach(function (g) { h += '<button class="post" data-guide="' + g.id + '"><div class="row" style="gap:6px"><span class="tag">' + esc(g.kind) + '</span>' + (g.mine ? '' : '<span class="tag example">예시</span>') + '</div><h3>' + esc(g.title) + '</h3><p>' + esc(g.body) + '</p></button>'; });
     return h;
   }
 
@@ -2852,7 +2845,7 @@ body.is-room .sec-head h2{color:#22284A}
     var gh = prayGuides().filter(function (g) { return (g.title + g.body).toLowerCase().indexOf(s) >= 0; });
     return '<h1 class="page-title">"' + esc(searchQ) + '" 검색 결과</h1>' +
       (hits.length + gh.length ? hits.map(function (p) { return '<div class="label">' + names[p.board] + '</div>' + postCard(p); }).join('') +
-        gh.map(function (g) { return '<div class="label">기도의 모든 것</div><button class="post" data-guide="' + g.id + '"><h3>' + esc(g.title) + '</h3><p>' + esc(g.body) + '</p></button>'; }).join('')
+        gh.map(function (g) { return '<div class="label">기도 노하우</div><button class="post" data-guide="' + g.id + '"><h3>' + esc(g.title) + '</h3><p>' + esc(g.body) + '</p></button>'; }).join('')
         : '<div class="empty">찾는 글이 없어요. 다른 낱말로 찾아 보세요.</div>');
   }
 
@@ -3576,7 +3569,7 @@ body.is-room .sec-head h2{color:#22284A}
     var h = '<section class="sec"><div class="sec-head"><h2>오늘의 말씀 편성</h2></div><div class="small muted">홈 맨 위에 나오는 말씀이에요. 편성하지 않은 날은 기본 말씀(에베소서 6:18)이 나가요.</div>' +
       group(days.map(function (d) { var v = S.admin.verses[d];
         return '<button class="row-item line" data-adm="verse" data-day="' + d + '"><span class="kind">' + (d === t ? '오늘' : md(d)) + '</span><h3 style="font-weight:' + (v ? 700 : 400) + ';color:' + (v ? 'var(--title)' : 'var(--muted)') + '">' + (v ? esc(v.ref) + '<div class="small muted" style="font-weight:400">' + esc(v.t) + '</div>' : '기본 말씀') + '</h3></button>'; }).join('')) + '</section>';
-    h += '<section class="sec"><div class="sec-head"><h2>기도의 모든 것</h2><button class="btn sm ghost" data-adm="g-new">+ 글 올리기</button></div>' +
+    h += '<section class="sec"><div class="sec-head"><h2>기도 노하우</h2><button class="btn sm ghost" data-adm="g-new">+ 글 올리기</button></div>' +
       group(allGuides().map(function (g) { return '<button class="row-item line" data-adm="' + (g.mine ? 'g-edit' : 'g-view') + '" data-id="' + g.id + '"><span class="kind">' + esc(g.kind) + '</span><h3>' + esc(g.title) + (g.mine ? '' : ' <span class="tag example">예시</span>') + '</h3></button>'; }).join('')) + '</section>';
     return h;
   }
@@ -3589,12 +3582,12 @@ body.is-room .sec-head h2{color:#22284A}
   function guideForm(g) {
     g = g || { kind: GUIDE_KINDS[0], title: '', body: '' }; PICS = (g.images || []).map(function (u) { return { url: u }; });
     var isN = g.kind === '공지';
-    sheet(isN ? (g.id ? '공지 고치기' : '공지 쓰기') : g.id ? '기도의 모든 것 고치기' : '기도의 모든 것 올리기',
+    sheet(isN ? (g.id ? '공지 고치기' : '공지 쓰기') : g.id ? '기도 노하우 고치기' : '기도 노하우 올리기',
       '<div class="field"><span>종류</span><div class="chips wrap" id="agKind">' + GUIDE_KINDS.map(function (k) { return '<button class="chip" type="button" data-agk="' + k + '" aria-pressed="' + (g.kind === k) + '">' + k + '</button>'; }).join('') + '</div></div>' +
       '<label class="field"><span>제목</span><input class="input" id="agT" maxlength="60" value="' + esc(g.title) + '" placeholder="예: 시편 23편으로 기도하기"></label>' +
       '<label class="field"><span>내용</span><textarea class="input" id="agB" style="min-height:180px" placeholder="기도문, 기도 방법, 책 소개 등을 적어 주세요. 유튜브 주소를 붙여 넣으면 영상이 글 안에 바로 보여요.">' + esc(g.body) + '</textarea></label>' +
       picPicker('책 표지, 기도문 카드, 현장 사진 등을 붙일 수 있어요. 저작권이 있는 그림은 출처를 밝혀 주세요.', true) +
-      '<div class="small muted">' + (isN ? '올리면 바로 공지사항에 보이고, 회원들 화면의 종 모양에 새 공지 표시가 떠요.' : '올리면 바로 기도란 &gt; 기도의 모든 것과 홈에 보여요.') + '</div>' +
+      '<div class="small muted">' + (isN ? '올리면 바로 공지사항에 보이고, 회원들 화면의 종 모양에 새 공지 표시가 떠요.' : '올리면 바로 메뉴의 기도 노하우와 홈에 보여요.') + '</div>' +
       '<button class="btn block" data-adm="g-save"' + (g.id ? ' data-id="' + g.id + '"' : '') + '>' + (g.id ? '저장' : '올리기') + '</button>' + (g.id ? '<button class="btn block line danger" data-adm="g-del" data-id="' + g.id + '">삭제</button>' : ''));
   }
   function admRelay() {
@@ -3670,7 +3663,7 @@ body.is-room .sec-head h2{color:#22284A}
         if (og) { og.kind = gk; og.title = gt; og.body = gb; } else S.guides.unshift({ id: gid, kind: gk, title: gt, body: gb, mine: true, at: Date.now() });
         var gp = cloud('adm_guide', { p_id: gid, p_kind: gk, p_title: gt, p_body: gb, p_delete: false }), gobj = og || S.guides[0];
         if (PICS.length || (og && og.images && og.images.length)) attachPics('guide', gobj, PICS.slice(), gp);
-        closeSheet(); toast(og ? '고쳤어요' : gk === '공지' ? '공지를 올렸어요' : '올렸어요. 기도란에서 바로 보여요'); break;
+        closeSheet(); toast(og ? '고쳤어요' : gk === '공지' ? '공지를 올렸어요' : '올렸어요. 기도 노하우에서 바로 보여요'); break;
       case 'g-del': if (!arm(b, '한 번 더 누르면 삭제돼요')) return; cloud('adm_guide', { p_id: id, p_kind: '', p_title: '', p_body: '', p_delete: true }); S.guides = S.guides.filter(function (x) { return x.id !== id; }); closeSheet(); toast('삭제했어요'); break;
       case 'r-new': return relayForm();
       case 'r-save':
@@ -3857,9 +3850,8 @@ body.is-room .sec-head h2{color:#22284A}
     story: ['간증', '기도 응답과 삶 속에서 받은 은혜를 함께 나누는 곳이에요.', [
       '"간증 쓰기"로 은혜를 나눠요.',
       '다른 분의 간증을 읽고 응원 표시와 댓글로 함께 기뻐해요.']],
-    guide: ['기도란', '기도를 더 깊이 배우고 나누는 곳이에요.', [
-      '기도의 모든 것: 따라하는 기도, 기도 방법, 책과 영상 등 운영자가 모아 둔 자료를 봐요.',
-      '나만의 기도 노하우: 나에게 도움이 된 기도 방법을 쓰고, 다른 분의 노하우도 읽어요.']],
+    guide: ['기도 노하우', '기도를 더 깊이 배우는 곳이에요.', [
+      '따라하는 기도, 기도 방법, 책과 영상 등 운영자가 모아 둔 자료를 봐요.']],
     notice: ['공지사항', '운영자가 알려 드리는 앱 소식을 모아 둔 곳이에요.', [
       '새 공지가 올라오면 위쪽 종 모양에 점이 생겨요.',
       '글을 눌러 자세한 내용을 읽어요.']],
@@ -3867,7 +3859,7 @@ body.is-room .sec-head h2{color:#22284A}
       '"정보 고치기"로 이름, 교회, 직분 같은 정보를 고쳐요.',
       '"큰 글씨로 보기"를 켜면 글씨와 단추가 크게 보여요.']]
   };
-  var HELP_ORDER = ['home', 'pray', 'rooms', 'diary', 'closet', 'concern', 'story', 'guide', 'notice', 'me'];
+  var HELP_ORDER = ['home', 'pray', 'rooms', 'diary', 'closet', 'story', 'guide', 'notice', 'me'];
   function helpKey() {
     if (tab === 'pray') return ptab === 'rooms' ? 'rooms' : 'pray';
     if (tab === 'room') return '';
@@ -3877,10 +3869,10 @@ body.is-room .sec-head h2{color:#22284A}
   function helpSheet(k) { sheet(HELP[k][0] + ' 이용법', helpBody(k) + '<button class="linkbtn blue" data-tab="howto" style="align-self:flex-start">앱 전체 이용법 보기</button>'); }
   function addHelpBtn() {
     var k = helpKey(), h = k && k !== 'diary' && el('view').querySelector('.page-title');
-    if (h) h.insertAdjacentHTML('beforeend', '<button class="help-q" data-help="' + k + '" aria-label="' + esc(HELP[k][0]) + ' 이용법">?</button>');
+    if (h && !(S.helpSeen || {})[k]) h.insertAdjacentHTML('afterend', '<div class="help-once"><button data-help="' + k + '">처음이세요? <b>' + esc(HELP[k][0]) + ' 이용법</b> 보기</button><button class="ho-x" data-help-x="' + k + '" aria-label="안내 닫기">×</button></div>');
   }
   function vHowto() {
-    return '<h1 class="page-title">앱 이용법</h1><div class="private-note">각 화면이 어떤 곳인지, 어떻게 쓰는지 모았어요. 화면 제목 옆 ?를 눌러도 볼 수 있어요.</div>' +
+    return '<h1 class="page-title">앱 이용법</h1><div class="private-note">각 화면이 어떤 곳인지, 어떻게 쓰는지 모았어요. 처음 들어간 화면에서도 한 번 안내해 드려요.</div>' +
       HELP_ORDER.map(function (k) { return '<section class="howto-card"><h3>' + esc(HELP[k][0]) + '</h3>' + helpBody(k) + '</section>'; }).join('') +
       '<section class="howto-card"><h3>앱 설치</h3><p class="help-p">휴대폰 홈 화면에 앱처럼 두고 바로 열 수 있어요.</p><button class="btn line" data-act="install">앱 설치 방법 보기</button></section>';
   }
@@ -3903,7 +3895,7 @@ body.is-room .sec-head h2{color:#22284A}
     document.body.classList.toggle('wvh', tab === 'home' && window.WAVE === true);
     renderTabs();
     el('view').innerHTML = (BIG && BIG_VIEWS[tab] ? BIG_VIEWS[tab] : VIEWS[tab])();
-    el('topWrite').hidden = tab === 'join' || tab === 'admin' || tab === 'closet' || tab === 'howto' || (BIG && tab !== 'home' && tab !== 'diary');
+    el('topWrite').hidden = tab === 'home' || tab === 'join' || tab === 'admin' || tab === 'closet' || tab === 'howto' || (BIG && tab !== 'home' && tab !== 'diary');
     el('topWrite').innerHTML = tab === 'diary' ? FAB_CLOSET : FAB_REQ;
     el('topWrite').classList.toggle('closet', tab === 'diary');
     addHelpBtn();
@@ -3993,11 +3985,11 @@ body.is-room .sec-head h2{color:#22284A}
   function openDrawer() {
     var SUB = { pray: [['pray-all', '전체'], ['pray-rooms', '기도 모임방']],
       diary: [['diary-add', '내 기도 제목'], ['diary-time', '기도 시간'], ['diary-letter', '기도 편지'], ['diary-scrap', '스크랩'], ['calendar', '캘린더'], ['widget', '위젯']] };
-    var M = [['pray', '중보기도'], ['diary', '🔒 내 기도 노트'], ['closet', '골방 기도'], ['concern', '말못할 사연 · 고민 상담'], ['story', '간증']];
+    var M = [['pray', '중보기도'], ['diary', '🔒 내 기도 노트'], ['closet', '골방 기도'], ['story', '간증']];
     el('drawerRoot').innerHTML = '<div class="drawer-back" data-dclose="1"><nav class="drawer" aria-label="전체 메뉴">' +
       '<div class="drawer-brand">합력하여 선을 이루는 기도</div><div class="srow"><input class="search" id="dq" type="search" placeholder="Search..." aria-label="전체 글 검색"><button class="icon-btn" data-tab="me" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>' +
       '<ul class="menu">' + M.map(function (m) { return '<li><button data-tab="' + m[0] + '">' + m[1] + '</button>' + (SUB[m[0]] ? '<ul class="menu sub">' + SUB[m[0]].map(function (x) { return '<li><button data-dm="' + x[0] + '">' + x[1] + '</button></li>'; }).join('') + '</ul>' : '') + '</li>'; }).join('') +
-      '<li><button data-guide-tab="guides">기도란</button><ul class="menu sub"><li><button data-guide-tab="guides">기도의 모든 것</button></li><li><button data-guide-tab="tips">나만의 기도 노하우</button></li></ul></li>' +
+      '<li><button data-guide-tab="guides">기도 노하우</button></li>' +
       '<li><button data-act="notices">공지사항' + (noticeNew() ? ' <i class="ndot"></i>' : '') + '</button></li><li><button data-act="invite">초대</button></li><li><button data-act="install-help">앱 설치 및 이용법</button></li><li><button data-act="feedback">운영자에게 한마디</button></li><li><button data-act="policy">개인정보 처리방침</button></li>' + (!SB || C.staff ? '<li><button data-tab="admin">운영자 관리 <span class="tag">운영진</span></button></li>' : '') + (S.me.profile ? '' : '<li><button data-act="join">회원 가입</button></li>') + '</ul></nav></div>';
   }
   function closeDrawer() { el('drawerRoot').innerHTML = ''; }
@@ -4569,7 +4561,7 @@ body.is-room .sec-head h2{color:#22284A}
       save(); openRelay(rr.id); render(); return;
     }
     if (d.guide) return openGuide(d.guide);
-    if (d.help) return helpSheet(d.help);
+    if (d.helpX || d.help) { S.helpSeen = S.helpSeen || {}; S.helpSeen[d.helpX || d.help] = 1; save(); if (d.helpX) return render(); render(); return helpSheet(d.help); }
     if (d.song) return playSong(d.song);
     if (d.atab) { atab = d.atab; if (d.nk) nkind = d.nk; render(); window.scrollTo(0, 0); return; }
     if (d.adm) return admAct(d, b);
