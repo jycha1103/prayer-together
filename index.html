@@ -2514,7 +2514,7 @@ body.is-room .sec-head h2{color:#22284A}
   // 이번 주 기도 제목 요청: 방장이 누르면, 멤버가 모임방에 들어올 때 팝업으로 물어봐요
   function donut(n, m) {
     var pc = m ? Math.round(n / m * 100) : 0, C2 = 2 * Math.PI * 34;
-    return '<div class="donut"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" class="dn-bg"/><circle cx="40" cy="40" r="34" class="dn-fg" stroke-dasharray="' + (C2 * pc / 100).toFixed(1) + ' ' + C2.toFixed(1) + '"/></svg><div><b>' + n + '<small>/' + m + '</small></b><span>' + pc + '% 참여</span></div></div>';
+    return '<div class="donut"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" class="dn-bg"/><circle cx="40" cy="40" r="34" class="dn-fg" stroke-dasharray="' + (C2 * pc / 100).toFixed(1) + ' ' + C2.toFixed(1) + '"/></svg><div><b>' + n + '<small>/' + m + '</small></b><span>참여</span></div></div>';
   }
   function roomPrayToggle(r) {
     var t = today(); S.rpray = S.rpray || {};
