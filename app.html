@@ -1491,7 +1491,7 @@ body.is-closet .mnote2 { margin-top: 6px; }
 /*ROOMV2*/body.is-room{background:#fff}body.is-room::before{background:#fff!important;animation:none!important}body.is-room .topbar{background:rgba(250,246,240,.86)}
 .rm-hero{margin:-6px -16px 6px!important;padding:8px 16px 18px!important;border-radius:0!important;box-shadow:none!important;background:linear-gradient(180deg,rgba(250,246,240,.25),rgba(250,246,240,.45)),#F4EDE6 url("home-bg1b.jpg") center 30% / cover no-repeat!important}
 .rh-card{margin-top:10px!important;padding:4px 0 0!important;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important}
-.rh-wk{border-top:1px solid rgba(120,100,70,.14)!important}
+.rh-wk{border-top:0!important;padding-top:2px!important}
 .rm-hero .ntag{background:rgba(255,255,255,.7)}.rm-hero .ntag.on{background:#fbf3e1}
 .rmc{background:#F6F3EE!important;box-shadow:none!important}
 body.is-room .sec-head h2{color:#22284A}
@@ -2667,7 +2667,7 @@ body.is-room .sec-head h2{color:#22284A}
       (isLeader(r) ? '<div class="lead-tools">' + (r.ask && Date.now() - r.ask < 7 * 864e5 ? '<button data-act="room-ask" class="sent">' + BELL + '이번 주 요청함 · ' + askDone(r, ppl, list) + '/' + ppl.length + '명 확인</button>' : '<button data-act="room-ask">' + BELL + '이번 주 기도 제목 요청</button>') + (relay ? '' : '<button data-act="room-relay">' + PLUS + '릴레이 기도 열기</button>') + '</div>' : '') +
       '<div class="rh-card"><div class="rh-title">오늘 함께 기도한 멤버</div><div class="rh-body">' + donut(on, ppl.length) +
         '<div class="ntags">' + ppl.map(function (x) { return x.me ? '<button class="ntag me' + (x.on ? ' on' : '') + '" data-act="room-pray"><i>' + CHECK + '</i>나' + (x.on ? '' : '<small>눌러서 체크</small>') + '</button>' : '<span class="ntag' + (x.on ? ' on' : '') + '"><i>' + CHECK + '</i>' + esc(x.n) + '</span>'; }).join('') + '</div>' +
-      '</div><div class="rh-wk">' + CLOCKI + '이번 주 총 기도 시간 <b>' + fmtMin(wk) + '</b></div></div></div>' + roomRequests(r) +
+      '</div><div class="rh-wk">' + CLOCKI + '이번 주 소그룹 총 기도 시간 <b>' + fmtMin(wk) + '</b></div></div></div>' + roomRequests(r) +
       (relay ? '<section class="sec"><div class="sec-head"><h2>모임 릴레이 기도</h2></div><button class="rl-mini" data-relay="' + relay.id + '"><small>' + md(relay.start) + (relay.days > 1 ? ' ~ ' + md(relayEnd(relay)) : '') + ' · ' + (relay.days > 1 ? (relay.start > today() ? md(relay.start) + ' 시작' : '<em>' + (diffDays(relay.start, today()) + 1) + '일째</em> / ' + relay.days + '일') : (relay.start > today() ? md(relay.start) + ' 하루' : '<em>오늘 하루</em>')) + '</small><b>' + esc(relay.title) + '</b><i aria-hidden="true">›</i></button></section>'
         : '') +
       '<section class="sec"><div class="sec-head"><h2>멤버별 기도 제목</h2></div>' +
