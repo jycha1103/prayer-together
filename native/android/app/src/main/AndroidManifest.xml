@@ -23,13 +23,21 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="kr.prayertogether.app" android:host="auth" />
+                <data android:scheme="kr.prayertogether.app" />
             </intent-filter>
         </activity>
 
         <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_stat_notify" />
         <meta-data android:name="com.google.firebase.messaging.default_notification_color" android:resource="@color/notify_color" />
         <meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="pray" />
+
+        <!-- 홈 화면 위젯 -->
+        <receiver android:name=".PrayWidget" android:exported="false" android:label="기도의 촛불">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_pray_info" />
+        </receiver>
 
         <provider
             android:name="androidx.core.content.FileProvider"

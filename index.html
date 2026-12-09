@@ -3120,7 +3120,8 @@ body.is-room .sec-head h2{color:#22284A}
     sheet('위젯 설정',
       '<div class="small muted">버튼을 눌러 보세요. 한 번 누를 때마다 오늘 기도 시간이 5분씩 더해져요.</div>' + widgetPreview() +
       '<div class="small muted">중간 위젯에는 내가 가장 최근에 추가한 기도 제목이 자동으로 보여요.</div>' +
-      '<div class="note"><b>지금은 미리보기예요.</b> 휴대폰 바탕화면에 놓는 진짜 위젯은 웹 앱으로는 만들 수 없어서, 앱스토어·플레이스토어용 앱을 낼 때 함께 넣을게요.</div>' +
+      (NATIVE ? '<div class="note"><b>바탕화면에 위젯 놓는 법</b><br>' + (window.Capacitor.getPlatform() === 'ios' ? '바탕화면 빈 곳을 꾹 누르고 왼쪽 위 <b>+</b> (또는 편집 → 위젯 추가)를 눌러 <b>기도의 촛불</b>을 찾아 주세요.' : '바탕화면 빈 곳을 꾹 누르고 <b>위젯</b>을 눌러 <b>기도의 촛불</b>을 찾아 끌어다 놓아 주세요.') + '</div>' :
+      '<div class="note"><b>지금은 미리보기예요.</b> 휴대폰 바탕화면에 놓는 진짜 위젯은 앱스토어·플레이스토어 앱에서 쓸 수 있어요.</div>') +
       '<div class="note"><b>대신 바로가기를 쓸 수 있어요 (안드로이드)</b><br>홈 화면의 <b>기도의 촛불</b> 아이콘을 꾹 누르면 <b>기도 시간 +10분 · 오늘 기도 완료 · 기도 요청 올리기</b>가 바로 나와요. 아이폰은 아직 이 기능을 지원하지 않아요.</div>');
   }
   function bigToggle() {
@@ -5295,7 +5296,23 @@ body.is-room .sec-head h2{color:#22284A}
     var p = q.get('code') ? SB.auth.exchangeCodeForSession(q.get('code')) : h.get('access_token') ? SB.auth.setSession({ access_token: h.get('access_token'), refresh_token: h.get('refresh_token') }) : null;
     if (p) p.then(function (r) { if (r && r.error) return cloudErr(r.error); afterAuth(r.data && (r.data.user || (r.data.session && r.data.session.user))); }, cloudErr);
   }
-  if (NATIVE) { var NA = nativePlug('App'); if (NA) { NA.addListener('appUrlOpen', function (e) { nativeAuthUrl(e && e.url); }); } }
+  if (NATIVE) { var NA = nativePlug('App'); if (NA) { NA.addListener('appUrlOpen', function (e) { var u = (e && e.url) || ''; if (u.indexOf(NATIVE_BACK) === 0) nativeAuthUrl(u); else widgetUrl(u); }); } }
+  // 홈 화면 위젯 버튼: +5분, 기도 완료
+  function widgetUrl(u) {
+    var m = /^kr\.prayertogether\.app:\/\/(\w+)(?:\?m=(\d+))?/.exec(u || ''); if (!m) return;
+    if (m[1] === 'add') return addTime(today(), Math.min(+m[2] || 5, 120));
+    if (m[1] === 'attend') { var wa = attendItems(), wt = today(); if (!wa.length) return toast('기도 제목이 아직 없어요');
+      if (wa.every(function (i) { return i.checks.indexOf(wt) >= 0; })) return toast('오늘 기도 완료했어요');
+      wa.forEach(function (i) { if (i.checks.indexOf(wt) < 0) i.checks.push(wt); }); save(); render(); toast('오늘 기도 완료!'); }
+  }
+  // 위젯에 보여 줄 오늘 기도 정보를 폰에 넘겨요 (바뀔 때만)
+  function widgetSync() {
+    var WB = NATIVE && nativePlug('WidgetBridge'); if (!WB || !S.items) return;
+    var t = today(), act = attendItems(), top = widgetItem();
+    var d = { day: t, mins: +S.times[t] || 0, done: act.length > 0 && act.every(function (i) { return i.checks.indexOf(t) >= 0; }), next: alarmNext() || '', item: top ? top.title : '' };
+    var j = JSON.stringify(d); if (j === PUSH.wj) return; PUSH.wj = j;
+    WB.setData(d).catch(function () {});
+  }
   // ---------- 스토어 앱: 푸시 알림 ----------
   // 로그인하면 폰의 알림 번호(토큰)를 서버에 저장하고, 알림을 누르면 그 글이나 모임방으로 열어요.
   var PUSH = { token: '', asked: false };
@@ -5398,7 +5415,7 @@ body.is-room .sec-head h2{color:#22284A}
     if (SB) { var tries = 0, w = setInterval(function () { if (C.ready || ++tries > 40) { clearInterval(w); if (C.ready) run(); } }, 250); } else run();
   })();
   setInterval(alarmTick, 15000); alarmTick();
-  if (NATIVE) setInterval(nativeAlarmSync, 3000);
+  if (NATIVE) setInterval(function () { nativeAlarmSync(); widgetSync(); }, 3000);
   if ('serviceWorker' in navigator && location.protocol === 'https:' && document.querySelector('link[rel=manifest]')) {
     try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {}
   }
