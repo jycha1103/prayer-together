@@ -1538,7 +1538,7 @@ body.is-closet .mnote2 { margin-top: 6px; }
 .rmc-go,.rmc-go.rm-more{width:22px!important;height:22px!important;background:none!important;color:#3F4668!important;margin-left:4px}.rmc-go svg{width:17px!important;height:17px!important}
 .rmc-more button{padding:8px 44px 8px 15px!important}
 .rh-meta button{display:inline-flex;align-items:center;gap:4px;padding:0;border:0;background:none;font:inherit;font-size:13px;color:#555a72;min-height:0;cursor:pointer}.rh-meta button+span::before,.rh-meta span+button::before{content:"";width:1px;height:12px;background:#d8d2c6;margin:0 10px}.rh-meta svg{width:16px;height:16px}.rh-meta .rh-inv{color:#2E3C78;font-weight:600}
-.mem-list{display:flex;flex-direction:column;margin-bottom:12px}.mem-i{display:flex;align-items:center;gap:8px;padding:11px 2px;border-bottom:1px solid #f0ece5}.mem-i b{flex:1;font-size:15px}.mem-i b small{font-weight:500;color:#9a958c}.mem-lead{font-size:11.5px;padding:1px 8px;border-radius:99px;background:#fbf3e1;color:#b8892e;font-weight:700}.mem-on{font-size:12px;color:#a39d92}.mem-on.on{color:#b8892e;font-weight:600}
+.mem-list{display:flex;flex-direction:column;margin-bottom:12px}.ch-req-b{display:flex;gap:6px}.ch-req .mem-i b small{display:block;font-size:12px;font-weight:400}.ch-req .ch-logo{width:36px;height:36px;flex:none}.ch-req-b .btn{padding:6px 14px;font-size:13px;min-height:0;width:auto}.mem-i{display:flex;align-items:center;gap:8px;padding:11px 2px;border-bottom:1px solid #f0ece5}.mem-i b{flex:1;font-size:15px}.mem-i b small{font-weight:500;color:#9a958c}.mem-lead{font-size:11.5px;padding:1px 8px;border-radius:99px;background:#fbf3e1;color:#b8892e;font-weight:700}.mem-on{font-size:12px;color:#a39d92}.mem-on.on{color:#b8892e;font-weight:600}
 body.is-room{background:#fff}body.is-room::before{background:#fff!important;animation:none!important}body.is-room .topbar{background:rgba(250,246,240,.86)}
 .rm-hero{margin:-6px -16px 6px!important;padding:8px 16px 18px!important;border-radius:0!important;box-shadow:none!important;background:linear-gradient(180deg,rgba(250,246,240,.25),rgba(250,246,240,.45)),#F4EDE6 url("home-bg1b.jpg") center 30% / cover no-repeat!important}
 .rh-card{margin-top:10px!important;padding:4px 0 0!important;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important}
@@ -1926,7 +1926,7 @@ body.is-room .sec-head h2{color:#22284A}
     clearTimeout(toast.t); toast.t = setTimeout(function () { r.innerHTML = ''; }, 2000);
   }
   function exampleTag(o) { return o && o.example ? ' <span class="tag example">예시</span>' : ''; }
-  function board(b) { return S.posts.filter(function (p) { return p.board === b && !p.roomId && !p.adminOnly && (p.mine || !hiddenPost(p)) && (!p.churchOnly || p.mine || p.church === myChurchName()); }).sort(function (a, c) { return c.created - a.created; }); }
+  function board(b) { return S.posts.filter(function (p) { return p.board === b && !p.roomId && !p.adminOnly && (p.mine || !hiddenPost(p)) && (!p.churchOnly || p.mine || chOn() || p.church === myChurchName()); }).sort(function (a, c) { return c.created - a.created; }); }
   function urgentFirst(list) { return list.slice().sort(function (a, b) { return (b.urgent ? 1 : 0) - (a.urgent ? 1 : 0) || b.created - a.created; }); }
   function flags(p) { return (p.urgent ? '<span class="pill red">긴급</span> ' : '') + (p.answered ? '<span class="pill green">응답받음</span> ' : ''); }
   // 기도 제목 태그 (고르지 않아도 돼요). 제목 앞에 붙어서 보여요.
@@ -2383,7 +2383,7 @@ body.is-room .sec-head h2{color:#22284A}
   function roomPosts(r) { return S.posts.filter(function (p) { return p.roomId === r.id; }).sort(function (a, b) { return (b.urgent ? 1 : 0) - (a.urgent ? 1 : 0) || b.created - a.created; }); }
   function roomPeople(r) {
     var t = today(), me = { n: myName(), me: true, on: prayedOn(t) || (S.rpray || {})[r.id] === t, w: sumRange(addDays(t, -6), t) };
-    return [me].concat(r.members.map(function (m) { return { n: m.n, on: m.last === t, w: m.w, lead: m.n === r.leader }; }));
+    return [me].concat(r.members.map(function (m) { return { n: m.n, on: m.last === t || m.rp === t, w: m.w, lead: m.n === r.leader, ok: !!m.ok }; }));
   }
   function isLeader(r) { return !!r.mine; }
   function roomCard(r) {
@@ -2416,7 +2416,12 @@ body.is-room .sec-head h2{color:#22284A}
     var c = BUBBLE_C[i % BUBBLE_C.length];
     return '<button class="rb" ' + attr + '><i style="--c:' + c + '">' + esc(name.replace(/^\s+/, '').charAt(0)) + (fresh ? '<em>' + fresh + '</em>' : '') + '</i><span>' + esc(name) + '</span>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</button>';
   }
+  // 교회 기능이 서버에 연결됐는지 (서버 지시서 13번을 실행했는지)
+  function chOn() { return !!(SB && C && C.ch); }
+  function myChurch() { return allChurches().find(function (x) { return x.mine && !x.pending; }) || null; }
+  function churchByName(n) { return allChurches().find(function (x) { return x.name === n; }) || null; }
   function myChurchName() {
+    if (chOn()) { var sc = myChurch(); return sc ? sc.name : ''; }
     var pf = (C && C.profile) || S.profile || {};
     if (pf.church && pf.church[0]) return pf.church[0];
     var mc = (typeof allChurches === 'function' ? allChurches() : CHURCHES).find(function (x) { return x.mine && !x.pending; });
@@ -2426,7 +2431,9 @@ body.is-room .sec-head h2{color:#22284A}
     { id: 'c1', name: '세상의빛 교회', place: '', pastor: '', logo: 'church-logo0.webp', mine: true, owner: true, links: {} }];
   var churchSel = '', chLogo = '';
   var RICONS = ["<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20v-8\"/><path d=\"M12 12c0-3.6-2.6-6-6.5-6 0 3.8 2.6 6 6.5 6z\"/><path d=\"M12 12c0-3.6 2.6-6 6.5-6 0 3.8-2.6 6-6.5 6z\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"7.5\" r=\"2.8\"/><circle cx=\"5.8\" cy=\"9.5\" r=\"2.1\"/><circle cx=\"18.2\" cy=\"9.5\" r=\"2.1\"/><path d=\"M7.4 19c0-3 2-5 4.6-5s4.6 2 4.6 5M2.6 18.5c0-2.3 1.4-3.8 3.3-3.8M21.4 18.5c0-2.3-1.4-3.8-3.3-3.8\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M3.5 12h17M12 3.5c2.4 2.4 3.5 5.2 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.2-3.5-8.5S9.6 5.9 12 3.5z\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z\"/><path d=\"M12 6.5v13\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 13s-4-2.4-4-5.2A2.2 2.2 0 0 1 12 6.6a2.2 2.2 0 0 1 4 1.2c0 2.8-4 5.2-4 5.2z\"/><path d=\"M3.5 13.5l3.5 3.2c1 .9 2.2 1.3 3.5 1.3h6.5M20.5 13.5 17 16.7\"/></svg>"];
-  function allChurches() { var E = S.churchEdits || {}; return (S.churchReqs || []).map(function (c) { return Object.assign({ pending: true, members: 1 }, c); }).concat(CHURCHES.map(function (c) { return E[c.id] ? Object.assign({}, c, E[c.id]) : c; })); }
+  function allChurches() {
+    if (chOn()) return (S.churches || []).map(function (c) { return { id: c.id, name: c.name, place: c.place || '', pastor: c.pastor || '', logo: c.logo || '', links: c.links || {}, mine: c.mine && c.status === 'ok', pending: c.status === 'wait', owner: !!c.owner, members: c.members || 0, asked: !!c.asked, requests: c.requests || [], reqBy: c.req_by || '' }; });
+    var E = S.churchEdits || {}; return (S.churchReqs || []).map(function (c) { return Object.assign({ pending: true, members: 1 }, c); }).concat(CHURCHES.map(function (c) { return E[c.id] ? Object.assign({}, c, E[c.id]) : c; })); }
   function churchLogo(c, i) {
     return '<i class="ch-logo" style="--c:' + BUBBLE_C[i % BUBBLE_C.length] + '">' + (c.logo ? '<img src="' + esc(c.logo) + '" alt="">' : esc(c.name.charAt(0))) + '</i>';
   }
@@ -2436,6 +2443,7 @@ body.is-room .sec-head h2{color:#22284A}
   function roomChurch(r) {
     if (r.id === 'ex_room') { var mc = allChurches().find(function (x) { return x.mine && !x.pending; }); return mc ? mc.id : 'c1'; }
     if (r.example) return 'c1';
+    if (chOn()) return r.church || '';
     var m = S.roomScope || {};
     if (r.id in m) return m[r.id] || '';
     return OLD_CHURCH_ROOMS.indexOf((r.name || '').replace(/\s/g, '')) >= 0 ? 'c1' : '';
@@ -2481,6 +2489,18 @@ body.is-room .sec-head h2{color:#22284A}
     return '<div class="rh-sec"><h3>' + CLOCKI + '교회 릴레이 기도</h3>' + (c.owner ? '<button class="rh-sec-btn" data-act="ch-relay" data-cid="' + c.id + '">' + PLUS + '열기</button>' : '') + '</div>' +
       (rs.length ? '<div class="ch-rl">' + rs.map(relayMini).join('') + '</div>' : '<div class="rh-none"><p>성도들이 30분씩 이어서 기도하는 릴레이를 열어 보세요.</p></div>');
   }
+  // 교회 관리자에게: 등록 신청한 성도 수락
+  function chReqs(c) {
+    var q = c.owner && c.requests || []; if (!q.length) return '';
+    return '<div class="rh-sec"><h3>' + RICONS[1] + '등록 신청 ' + q.length + '명</h3></div><div class="mem-list ch-req">' + q.map(function (x) {
+      return '<div class="mem-i"><b>' + esc(x.n) + '</b><span class="ch-req-b"><button class="btn sm line" data-act="ch-mem" data-cid="' + c.id + '" data-u="' + esc(x.u) + '" data-ok="0">거절</button><button class="btn sm" data-act="ch-mem" data-cid="' + c.id + '" data-u="' + esc(x.u) + '" data-ok="1">수락</button></span></div>'; }).join('') + '</div>';
+  }
+  function chReqsSheet() {
+    var q = allChurches().filter(function (x) { return x.pending; });
+    sheet('교회 개설 신청', q.length ? '<div class="mem-list ch-req">' + q.map(function (x, i) {
+      return '<div class="mem-i">' + churchLogo(x, i) + '<b>' + esc(x.name) + '<small>' + esc([x.place, x.pastor && '담임 ' + x.pastor, x.reqBy].filter(Boolean).join(' · ')) + '</small></b><span class="ch-req-b"><button class="btn sm line" data-act="ch-decide" data-cid="' + x.id + '" data-ok="0">거절</button><button class="btn sm" data-act="ch-decide" data-cid="' + x.id + '" data-ok="1">열기</button></span></div>'; }).join('') + '</div>'
+      : '<div class="empty">확인할 신청이 없어요.</div>');
+  }
   function vChurchHome(c) {
     var mine = S.rooms.filter(function (r) { return (!r.example || r.id === 'ex_room') && roomChurch(r) === c.id; });
     var feed = S.posts.filter(function (p) { return p.church === c.name && !p.chDemo; }).sort(function (a, b) { return b.created - a.created; });
@@ -2488,6 +2508,7 @@ body.is-room .sec-head h2{color:#22284A}
       '<div class="rh-church">' + '<div class="rh-cinfo" role="button" tabindex="0" data-chinfo="' + c.id + '">' + churchLogo(c, 0) + '<div class="rh-cmid"><span class="rh-tags"><span>우리 교회</span>' + (c.owner ? '<span class="rh-edit">' + PEN + '정보 수정</span>' : '') + '</span><h2>' + esc(c.name) + '</h2>' +
         ([c.place, c.members ? '성도 ' + c.members + '명' : ''].filter(Boolean).length ? '<p>' + PINI + [esc(c.place || ''), c.members ? '성도 ' + c.members + '명' : ''].filter(Boolean).join(' · ') + '</p>' : '') + linkPills(c) + '</div></div>' +
         '<button class="rh-cadd" data-act="room-new">' + PLUS + '모임방<br>개설하기</button></div>' +
+      chReqs(c) +
       '<div class="rh-sec"><h3>' + BOOKM + '내 모임방</h3></div>' + (mine.length ? mine.map(roomCard).join('') :
         '<div class="rh-none"><p>아직 참여한 모임방이 없어요.<br>관심 있는 기도모임에 참여해 보세요.</p></div>') +
       chRelay(c) +
@@ -2553,7 +2574,7 @@ body.is-room .sec-head h2{color:#22284A}
     var c = allChurches().find(function (x) { return x.id === id; }); if (!c) return;
     if (c.pending) return sheet(c.name, '<div class="ch-head">' + churchLogo(c, 0) + '<div><b>' + esc(c.name) + '</b><p>' + esc(c.place || '') + '</p></div></div><div class="note">운영자가 확인하고 있어요. 확인이 끝나면 교회 채널이 열려요.</div>');
     sheet(c.name, '<div class="ch-head">' + churchLogo(c, 1) + '<div><b>' + esc(c.name) + '</b><p>' + esc(c.place) + ' · 등록 성도 ' + c.members + '명</p></div></div>' +
-      '<div class="note">이 교회에 등록된 성도만 들어갈 수 있어요. 등록을 신청하면 교회 관리자가 확인해요.</div><button class="btn block" data-act="church-join">등록 신청하기</button>');
+      '<div class="note">이 교회에 등록된 성도만 들어갈 수 있어요. 등록을 신청하면 교회 관리자가 확인해요.</div>' + (c.asked ? '<button class="btn block line" disabled>등록 신청함 · 확인 중이에요</button>' : '<button class="btn block" data-act="church-join" data-cid="' + c.id + '">등록 신청하기</button>'));
   }
   // 초대장으로만 들어가는 모임방 (체험판 예시)
   var DEMO_LOCKED = [
@@ -2589,15 +2610,15 @@ body.is-room .sec-head h2{color:#22284A}
   }
   function roomPrayToggle(r) {
     var t = today(); S.rpray = S.rpray || {};
-    if (S.rpray[r.id] === t) { delete S.rpray[r.id]; save(); render(); if (prayedOn(t)) toast('내 기도노트에 오늘 기도한 기록이 있어서 완료로 보여요'); return; }
+    if (S.rpray[r.id] === t) { delete S.rpray[r.id]; cloud('room_pray_set', { p_id: r.id, p_day: t, p_on: false }); save(); render(); if (prayedOn(t)) toast('내 기도노트에 오늘 기도한 기록이 있어서 완료로 보여요'); return; }
     if (prayedOn(t)) return toast('오늘 이미 기도 완료했어요');
-    S.rpray[r.id] = t; save(); render(); toast('오늘 기도 완료! 함께 기도해요');
+    S.rpray[r.id] = t; cloud('room_pray_set', { p_id: r.id, p_day: t, p_on: true }); save(); render(); toast('오늘 기도 완료! 함께 기도해요');
   }
   function askLive(r) { return r && r.ask && Date.now() - r.ask < 7 * 864e5; }
   function askDone(r, ppl, list) {
     var done = {}, me = myName(); list.forEach(function (p) { if ((p.created || 0) >= r.ask || (p.edited || 0) >= r.ask) done[p.author] = 1; });
     if ((S.askOk || {})[r.id] === r.ask) done[me] = 1;
-    return ppl.filter(function (x) { return done[x.me ? me : x.n]; }).length;
+    return ppl.filter(function (x) { return x.ok || done[x.me ? me : x.n]; }).length;
   }
   function askPop(r) {
     if (!askLive(r) || isLeader(r)) return;
@@ -3488,7 +3509,7 @@ body.is-room .sec-head h2{color:#22284A}
       '<div class="row" style="flex-wrap:nowrap"><button class="btn line" style="flex:1" data-adm="fb-save" data-id="' + f.id + '">답만 저장</button><button class="btn" style="flex:1" data-adm="fb-done" data-id="' + f.id + '">' + (f.done ? '다시 열기' : '저장하고 처리 완료') + '</button></div>');
   }
   function admTodo(label, n, to, sub) {
-    return '<button class="row-item line" data-atab="' + to + '"><h3>' + label + (sub ? '<div class="small muted" style="font-weight:400">' + sub + '</div>' : '') + '</h3><span class="room-on">' + n + '</span></button>';
+    return '<button class="row-item line" ' + (to.indexOf('act:') === 0 ? 'data-act="' + to.slice(4) + '"' : 'data-atab="' + to + '"') + '><h3>' + label + (sub ? '<div class="small muted" style="font-weight:400">' + sub + '</div>' : '') + '</h3><span class="room-on">' + n + '</span></button>';
   }
   // 서버 여유 점검: 회원 300명 또는 글 3,000개가 넘으면 "바뀐 것만 받기" 작업을 할 때예요
   var SRV_LIMIT = { members: 300, posts: 3000 };
@@ -3503,6 +3524,8 @@ body.is-room .sec-head h2{color:#22284A}
     var todo = [[admCrisis().length, '위기 단어가 들어간 사연', 'safe', '가장 먼저 확인해 주세요'], [admFeedback().filter(function (f) { return !f.done; }).length, '새로 들어온 회원 의견', 'voice', '읽고 짧게 답해 주세요'], [admReported().length, '신고된 글', 'safe', '3번 쌓이면 자동으로 숨겨져요'], [admWaiting().length, '목회자 · 상담사 인증 대기', 'member', ''], [admNoVerse(), '오늘의 말씀 미편성 (7일 중)', 'content', '편성하지 않은 날은 기본 말씀이 나가요']]
       .filter(function (x) { return x[0]; });
     if (srvBusy()) todo.push([1, '서버 점검이 필요해요', 'stats', 'Claude에게 "서버 점검해줘"라고 말해 주세요']);
+    var chq = chOn() ? allChurches().filter(function (x) { return x.pending; }) : [];
+    if (chq.length && C.staff && /최고 관리자|운영자/.test(C.staff)) todo.push([chq.length, '교회 개설 신청', 'act:ch-reqs', '확인하면 교회 채널이 열려요']);
     var T = admToday(), nn = function (x) { return x == null ? '-' : x; }, bd = T.boards || {};
     var newTotal = T.items == null ? null : NEW_KINDS.reduce(function (a, k) { return a + (bd[k[0]] || 0); }, T.items);
     var tiles = [[T.visits.all ? T.visits.all[6] : null, '오늘 들어온 사람', ''], [T.prayed, '오늘 기도한 사람', 'prayed', 1], [T.checked, '기도 완료<br>누른 사람', 'prayed'],
@@ -4126,8 +4149,11 @@ body.is-room .sec-head h2{color:#22284A}
   function publishPost(job) {
     var np = job.np;
     // 교회에만 공개한 글은 아직 서버에 올리지 않아요 (교회 기능 서버 연결 전까지 모두에게 보이면 안 되니까)
-    var cp = np.churchOnly ? null : cloud('create_post', { p_id: np.id, p_board: np.board, p_cat: np.cat || '', p_room: job.room || null, p_title: np.title, p_body: np.body, p_urgent: !!np.urgent, p_scope: np.scope || [], p_hide_after: np.hideAfter || null, p_author: np.author });
-    if (job.pics && job.pics.length && picBoard(np) && !job.room && !(SB && np.churchOnly)) attachPics('post', np, job.pics, cp);
+    var npc = np.church && chOn() ? churchByName(np.church) : null, cpa = { p_id: np.id, p_board: np.board, p_cat: np.cat || '', p_room: job.room || null, p_title: np.title, p_body: np.body, p_urgent: !!np.urgent, p_scope: np.scope || [], p_hide_after: np.hideAfter || null, p_author: np.author };
+    // 교회에 나누는 글은 올리는 순간부터 교회 성도에게만 보이도록 한 번에 올려요
+    if (npc) { cpa.p_church = npc.id; cpa.p_only = !!np.churchOnly; }
+    var cp = np.churchOnly && !npc ? null : cloud(npc ? 'create_post_in' : 'create_post', cpa);
+    if (job.pics && job.pics.length && picBoard(np) && !job.room && !(SB && np.churchOnly && !chOn())) attachPics('post', np, job.pics, cp);
     if (np.tag) Promise.resolve(cp).then(function () { return cloud('set_post_tag', { p_id: np.id, p_tag: np.tag }); });
     if (job.room) { np.roomId = job.room; np.cat = np.church && roomById(job.room) ? roomById(job.room).name : ''; S.posts.push(np); S.items.push({ id: uid(), title: np.title, body: np.body, start: today(), days: 40, checks: [], answered: false, memo: '', postId: np.id }); save(); closeSheet(); render(); toast('모임방에 올렸어요. 내 기도제목에도 담았어요'); return; }
     S.posts.push(np);
@@ -4564,7 +4590,7 @@ body.is-room .sec-head h2{color:#22284A}
     if (d.ptab) { ptab = d.ptab; render(); return; }
     if (d.rtab) { rtab = d.rtab; render(); return; }
     if (d.croom) return churchRoomSheet(d.croom);
-    if (d.chshare) { var sp = postById(d.chshare); if (!sp) return; if (sp.church) { sp.church = ''; toast('교회 공유를 취소했어요'); } else { sp.church = myChurchName(); var srm = roomById(sp.roomId); if (srm) sp.cat = srm.name; toast(sp.church + ' 성도들과 공유했어요'); } save(); openPost(sp.id); render(); return; }
+    if (d.chshare) { var sp = postById(d.chshare); if (!sp) return; if (sp.church) { sp.church = ''; toast('교회 공유를 취소했어요'); } else { sp.church = myChurchName(); var srm = roomById(sp.roomId); if (srm) sp.cat = srm.name; toast(sp.church + ' 성도들과 공유했어요'); } if (chOn()) { var spc = churchByName(sp.church); cloud('post_set_church', { p_id: sp.id, p_church: spc ? spc.id : null, p_only: false }); } save(); openPost(sp.id); render(); return; }
     if (d.chinfo) return churchInfo(d.chinfo);
     if (d.rmmore) { var mm = b.closest('.rmc3') || b.closest('.rmc') || b.closest('.rm-mem2'); if (mm) { var op = mm.classList.toggle('open'); b.setAttribute('aria-label', op ? '접기' : '더 보기'); } return; }
     if (d.topray) { var tp = postById(d.topray); if (!tp) return; closeSheet(); return writePost('pray', { title: tp.title, body: tp.body, fromPost: tp.id }); }
@@ -4753,14 +4779,26 @@ body.is-room .sec-head h2{color:#22284A}
       case 'church-req':
         if (!val('chName')) return toast('교회 이름을 적어 주세요');
         var nl = readLinks(); if (!nl) return;
+        if (chOn()) { cloud('church_request', { p_name: val('chName'), p_place: val('chPlace'), p_pastor: val('chPastor'), p_role: val('chRole'), p_logo: chLogo, p_links: nl }); closeSheet(); toast('개설을 신청했어요. 운영자가 확인하면 채널이 열려요'); return; }
         S.churchReqs = (S.churchReqs || []).concat([{ id: 'q' + uid(), name: val('chName'), place: val('chPlace'), pastor: val('chPastor'), role: val('chRole'), logo: chLogo, links: nl }]);
         save(); closeSheet(); render(); toast('개설을 신청했어요. 운영자가 확인하면 채널이 열려요'); return;
       case 'church-save':
         if (!val('chName')) return toast('교회 이름을 적어 주세요');
         var lk = readLinks(); if (!lk) return;
+        if (chOn()) { var sce = (S.churches || []).find(function (x) { return x.id === d.cid; }); if (sce) Object.assign(sce, { name: val('chName'), place: val('chPlace'), pastor: val('chPastor'), logo: chLogo, links: lk });
+          cloud('church_update', { p_id: d.cid, p_name: val('chName'), p_place: val('chPlace'), p_pastor: val('chPastor'), p_logo: chLogo, p_links: lk }); save(); closeSheet(); render(); toast('교회 정보를 저장했어요'); return; }
         S.churchEdits = S.churchEdits || {}; S.churchEdits[d.cid] = { name: val('chName'), place: val('chPlace'), pastor: val('chPastor'), logo: chLogo, links: lk };
         save(); closeSheet(); render(); toast('교회 정보를 저장했어요'); return;
-      case 'church-join': closeSheet(); toast('등록을 신청했어요'); return;
+      case 'church-join':
+        if (chOn() && d.cid) { var cj = (S.churches || []).find(function (x) { return x.id === d.cid; }); if (cj) cj.asked = true; cloud('church_join', { p_id: d.cid }); }
+        closeSheet(); render(); toast('등록을 신청했어요. 교회 관리자가 확인하면 들어갈 수 있어요'); return;
+      case 'ch-mem':
+        var cm = (S.churches || []).find(function (x) { return x.id === d.cid; }); if (cm) cm.requests = (cm.requests || []).filter(function (x) { return x.u !== d.u; });
+        cloud('church_member_decide', { p_id: d.cid, p_user: d.u, p_ok: d.ok === '1' }); render(); toast(d.ok === '1' ? '교회 성도로 받았어요' : '신청을 거절했어요'); return;
+      case 'ch-reqs': return chReqsSheet();
+      case 'ch-decide':
+        S.churches = (S.churches || []).filter(function (x) { return d.ok === '1' || x.id !== d.cid; }); (S.churches || []).forEach(function (x) { if (x.id === d.cid) x.status = 'ok'; });
+        cloud('church_decide', { p_id: d.cid, p_ok: d.ok === '1' }); render(); chReqsSheet(); toast(d.ok === '1' ? '교회 채널을 열었어요' : '신청을 거절했어요'); return;
       case 'ch-find': var cr = el('chRooms'); if (cr) cr.scrollIntoView({ behavior: 'smooth' }); return;
       case 'croom-req': closeSheet(); toast(SB ? '교회 모임방은 곧 열려요' : '방장에게 신청했어요'); return;
       case 'room-export': return roomExport();
@@ -4775,8 +4813,8 @@ body.is-room .sec-head h2{color:#22284A}
       case 'room-members': var rmm = roomById(roomId); var pp = roomPeople(rmm); return sheet('멤버 ' + pp.length + '명', '<div class="mem-list">' + pp.map(function (x) { var nm = x.me ? myName() : x.n, lead = x.me ? isLeader(rmm) : x.n === rmm.leader; return '<div class="mem-i"><b>' + esc(nm) + (x.me ? ' <small>(나)</small>' : '') + '</b>' + (lead ? '<span class="mem-lead">방장</span>' : '') + '<span class="mem-on' + (x.on ? ' on' : '') + '">' + (x.on ? '오늘 기도 완료' : '아직') + '</span></div>'; }).join('') + '</div>' + '<button class="btn block line my-rq-add" data-act="room-invite">' + LINKI + '멤버 초대하기</button>');
       case 'room-write': return writePost('pray', { roomId: roomId });
       case 'room-relay': return roomRelay(roomById(roomId));
-      case 'room-ask': var ra = roomById(roomId); var again = ra.ask && Date.now() - ra.ask < 7 * 864e5; if (!again) ra.ask = Date.now(); save(); render(); toast(again ? '아직 안 올린 분들께 다시 알림을 보냈어요' : '멤버들에게 이번 주 기도 제목을 요청했어요'); return;
-      case 'ask-same': var rq = roomById(roomId); if (rq) { S.askOk = S.askOk || {}; S.askOk[rq.id] = rq.ask; save(); } closeSheet(); render(); return toast('이번 주 기도 제목을 확인했어요');
+      case 'room-ask': var ra = roomById(roomId); var again = ra.ask && Date.now() - ra.ask < 7 * 864e5; if (!again) ra.ask = Date.now(); cloud('room_ask', { p_id: ra.id }); save(); render(); toast(again ? '아직 안 올린 분들께 다시 알림을 보냈어요' : '멤버들에게 이번 주 기도 제목을 요청했어요'); return;
+      case 'ask-same': var rq = roomById(roomId); if (rq) { S.askOk = S.askOk || {}; S.askOk[rq.id] = rq.ask; if (rq.ask) cloud('room_ask_done', { p_id: rq.id }); save(); } closeSheet(); render(); return toast('이번 주 기도 제목을 확인했어요');
       case 'ask-edit': case 'my-room': return myRoomSheet(roomById(roomId));
       case 'room-pray': return roomPrayToggle(roomById(roomId));
       case 'room-notice':
@@ -4796,16 +4834,16 @@ body.is-room .sec-head h2{color:#22284A}
       case 'room-move':
         var rmv = roomById(roomId); if (!rmv) return;
         S.roomScope = S.roomScope || {};
-        if (roomChurch(rmv)) { S.roomScope[rmv.id] = ''; save(); render(); return toast('연합 모임방으로 옮겼어요'); }
-        var myc = allChurches().find(function (x) { return x.mine; }); if (!myc) return toast('먼저 내 교회를 등록해 주세요');
-        S.roomScope[rmv.id] = myc.id; save(); render(); return toast(myc.name + ' 모임방으로 옮겼어요');
+        if (roomChurch(rmv)) { S.roomScope[rmv.id] = ''; rmv.church = ''; cloud('room_set_church', { p_id: rmv.id, p_church: null }); save(); render(); return toast('연합 모임방으로 옮겼어요'); }
+        var myc = allChurches().find(function (x) { return x.mine && !x.pending; }); if (!myc) return toast('먼저 내 교회를 등록해 주세요');
+        S.roomScope[rmv.id] = myc.id; rmv.church = myc.id; cloud('room_set_church', { p_id: rmv.id, p_church: myc.id }); save(); render(); return toast(myc.name + ' 모임방으로 옮겼어요');
       case 'room-create':
         var rnm = val('rName'); if (!rnm) return toast('모임방 이름을 적어 주세요');
         var code = ''; for (var ci = 0; ci < 6; ci++) code += 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'.charAt(Math.floor(Math.random() * 32));
         var ropen = !!document.querySelector('#rOpen [data-ropen="1"].on');
         var nr = { id: uid(), mine: true, name: rnm, intro: val('rIntro'), leader: myName(), code: code, notice: '', members: [], isOpen: ropen, requests: [] };
-        if (tab === 'pray' && ptab === 'rooms' && rtab === 'church' && churchSel) { S.roomScope = S.roomScope || {}; S.roomScope[nr.id] = churchSel; }
-        S.rooms.unshift(nr); cloud('room_create', { p_id: nr.id, p_name: nr.name, p_intro: nr.intro, p_code: code }).then(function () { if (ropen) cloud('room_set_open', { p_id: nr.id, p_open: true }); }); save(); roomId = nr.id; go('room'); toast('모임방을 만들었어요. 식구들을 초대해 보세요'); return;
+        if (tab === 'pray' && ptab === 'rooms' && rtab === 'church' && churchSel) { S.roomScope = S.roomScope || {}; S.roomScope[nr.id] = churchSel; nr.church = churchSel; }
+        S.rooms.unshift(nr); cloud('room_create', { p_id: nr.id, p_name: nr.name, p_intro: nr.intro, p_code: code }).then(function () { if (ropen) cloud('room_set_open', { p_id: nr.id, p_open: true }); if (nr.church && chOn()) cloud('room_set_church', { p_id: nr.id, p_church: nr.church }); }); save(); roomId = nr.id; go('room'); toast('모임방을 만들었어요. 식구들을 초대해 보세요'); return;
       case 'room-join-go':
         var cd = val('rCode').toUpperCase(); if (!cd) return toast('초대 코드를 넣어 주세요');
         var hit = S.rooms.find(function (x) { return x.code === cd; });
@@ -4828,17 +4866,18 @@ body.is-room .sec-head h2{color:#22284A}
       case 'room-notes': return roomNotesSheet(roomById(roomId));
       case 'room-note-add':
         var rnr = roomById(roomId), ntx = (el('rNote').value || '').trim(); if (!ntx) return toast('공지 내용을 적어 주세요');
-        rnr.notices = (rnr.notices || []).concat([{ id: uid(), t: ntx, at: Date.now() }]);
+        var nno = { id: uid(), t: ntx, at: Date.now() }; rnr.notices = (rnr.notices || []).concat([nno]); cloud('room_note_add', { p_id: nno.id, p_room: rnr.id, p_text: ntx });
         save(); render(); roomNotesSheet(rnr); toast('공지를 올렸어요'); return;
       case 'room-note-del':
         var rdr = roomById(roomId); if (!arm(b, '한 번 더 누르면 지워져요')) return;
-        rdr.notices = (rdr.notices || []).filter(function (x) { return x.id !== d.nid; });
+        rdr.notices = (rdr.notices || []).filter(function (x) { return x.id !== d.nid; }); cloud('room_note_del', { p_id: d.nid });
         save(); render(); roomNotesSheet(rdr); toast('공지를 지웠어요'); return;
       case 'ch-relay': return roomRelay(null, d.cid);
       case 'ch-relay-go':
         var crc = allChurches().find(function (x) { return x.id === d.cid; }), crt = val('rrTitle'); if (!crt) return toast('주제를 적어 주세요');
         var cdch = el('rrDays').querySelector('[aria-pressed="true"]');
-        S.relays.push({ id: uid(), roomId: 'ch:' + d.cid, local: true, by: crc ? crc.name : '우리 교회', title: crt, desc: '성도들이 30분씩 이어서 기도해요.', start: val('rrStart') || today(), days: cdch ? +cdch.dataset.rrdays : 1, slots: {} });
+        var ncr = { id: uid(), roomId: 'ch:' + d.cid, local: !chOn(), by: crc ? crc.name : '우리 교회', title: crt, desc: '성도들이 30분씩 이어서 기도해요.', start: val('rrStart') || today(), days: cdch ? +cdch.dataset.rrdays : 1, slots: {} }; S.relays.push(ncr);
+        if (chOn()) cloud('church_relay_create', { p_id: ncr.id, p_church: d.cid, p_by: ncr.by, p_title: ncr.title, p_descr: ncr.desc, p_start: ncr.start, p_days: ncr.days });
         save(); closeSheet(); render(); toast('교회 릴레이 기도를 열었어요'); return;
       case 'room-relay-go':
         var rr0 = roomById(roomId), rt = val('rrTitle'); if (!rt) return toast('주제를 적어 주세요');
@@ -4983,9 +5022,11 @@ body.is-room .sec-head h2{color:#22284A}
     if (/Could not find the function|schema cache|does not exist/i.test(m)) m = '서버 업데이트가 아직 안 됐어요. 운영자가 서버 지시서를 실행하면 돼요';
     toast(m);
   }
+  var CH_FNS = ['church_request', 'church_decide', 'church_update', 'church_join', 'church_member_decide', 'room_set_church', 'room_note_add', 'room_note_del', 'room_ask', 'room_ask_done', 'room_pray_set', 'church_relay_create', 'post_set_church', 'create_post_in'];
   function cloud(fn, args) {
     if (!SB || !C.user) return Promise.resolve(null);
     if (fn === 'adm_guide' || fn === 'adm_verse') C.slowAt = 0;
+    if (!C.ch && CH_FNS.indexOf(fn) >= 0) return Promise.resolve(null); // 서버 지시서 13번을 실행하기 전에는 이 폰에만 저장해요
     if (args && Object.keys(args).some(function (k) { return typeof args[k] === 'string' && args[k].indexOf('ex_') === 0; })) return Promise.resolve(null); // 예시 모임방은 서버에 안 올려요
     return SB.rpc(fn, args || {}).then(function (r) { pullSoon(); if (r.error) { cloudErr(r.error); return null; } return r.data === null ? true : r.data; }, function (e) { cloudErr(e); return null; });
   }
@@ -4996,7 +5037,7 @@ body.is-room .sec-head h2{color:#22284A}
     if (!SB || !C.user) return Promise.resolve();
     var slowQ = !C.slowAt || Date.now() - C.slowAt > 600000; if (slowQ) C.slowAt = Date.now();
     return Promise.all([qv('v_me'), qv('v_posts', function (b) { return b.order('created_at', { ascending: false }).limit(200); }), qv('v_chats'), qv('v_rooms'), qv('v_relays'), slowQ ? qv('v_verses') : null,
-      slowQ ? qv('v_guides', function (b) { return b.order('created_at', { ascending: false }); }) : null, qv('v_my_state').catch(function () { return null; }), qv('v_post_pics').catch(function () { return []; }), qv('v_open_rooms').catch(function () { return []; }), qv('v_post_extras').catch(function () { return []; })])
+      slowQ ? qv('v_guides', function (b) { return b.order('created_at', { ascending: false }); }) : null, qv('v_my_state').catch(function () { return null; }), qv('v_post_pics').catch(function () { return []; }), qv('v_open_rooms').catch(function () { return []; }), qv('v_post_extras').catch(function () { return []; }), qv('v_churches').catch(function () { return null; })])
       .then(function (r) { applyPull(r); if (C.joined && r[7]) pApply(r[7][0] ? r[7][0].data : null); C.ready = true; return C.staff ? pullAdmin() : null; })
       .then(function () {
         save();
@@ -5079,23 +5120,68 @@ body.is-room .sec-head h2{color:#22284A}
     });
     var pics = {}; (r[8] || []).forEach(function (x) { pics[x.id] = x.images || []; });
     var ext = {}; (r[10] || []).forEach(function (x) { ext[x.id] = x; });
-    var oldP = {}, keepLocal = (S.posts || []).filter(function (p) { oldP[p.id] = p; return (p.churchOnly && p.mine) || p.roomId === 'ex_room'; });
+    var chWas = C.ch; C.ch = !!r[11];
+    if (C.ch) S.churches = r[11];
+    var chName = {}; (S.churches || []).forEach(function (c) { chName[c.id] = c.name; });
+    var mig = C.ch && !S.chMig ? chMigrate(r) : null;
+    var oldP = {}, keepLocal = (S.posts || []).filter(function (p) { oldP[p.id] = p; return (p.churchOnly && p.mine && !C.ch) || p.roomId === 'ex_room'; });
     S.posts = r[1].map(function (p) {
       var ch = chats[p.id] || { chats: {}, roles: {} }, ex = ext[p.id] || {};
       return { id: p.id, board: p.board, cat: p.cat, roomId: p.room_id || undefined, title: p.title, body: p.body, urgent: p.urgent, scope: p.scope || [], hideAfter: p.hide_after || undefined,
         answered: p.answered, author: p.author_name, created: Date.parse(p.created_at), mine: p.mine, prayers: p.prayers, prayed: p.prayed, reported: p.reported, reports: p.reports,
         reviewed: p.reviewed, crisisSeen: p.crisis_seen, chats: ch.chats, chatRoles: ch.roles, images: pics[p.id] || (C.pendPics && C.pendPics[p.id]) || [], tag: ex.tag || '', reacts: ex.reacts || {}, myReacts: ex.my || [],
         comments: (p.comments || []).map(function (c) { return { author: c.author, role: c.role, text: c.text, created: Date.parse(c.created) }; }) };
-    }).map(function (np) { var op = oldP[np.id]; if (op) ['church', 'toPray', 'edited'].forEach(function (k) { if (op[k] && !np[k]) np[k] = op[k]; }); return np; }).concat(keepLocal);
+    }).map(function (np, i) {
+      var sp = r[1][i];
+      if (C.ch) { np.church = sp.church_id ? chName[sp.church_id] || '' : ''; np.churchOnly = !!sp.church_only; }
+      var op = oldP[np.id]; if (op) (C.ch ? ['toPray', 'edited'] : ['church', 'toPray', 'edited']).forEach(function (k) { if (op[k] && !np[k]) np[k] = op[k]; }); return np; }).concat(keepLocal);
     var oldR = {}; (S.rooms || []).forEach(function (x) { oldR[x.id] = x; });
-    S.rooms = r[3].map(function (x) { var o = oldR[x.id] || {}, n = { id: x.id, name: x.name, intro: x.intro, code: x.code, notice: x.notice, leader: x.leader, mine: x.mine, members: x.members || [], isOpen: !!x.is_open, requests: x.requests || [] }; Object.keys(o).forEach(function (k) { if (!(k in n)) n[k] = o[k]; }); return n; });
+    S.rooms = r[3].map(function (x) { var o = oldR[x.id] || {}, n = { id: x.id, name: x.name, intro: x.intro, code: x.code, notice: x.notice, leader: x.leader, mine: x.mine, members: x.members || [], isOpen: !!x.is_open, requests: x.requests || [] };
+      if (C.ch && 'church_id' in x) {
+        n.church = x.church_id || ''; n.ask = x.ask_at ? Date.parse(x.ask_at) : 0;
+        n.notices = (x.notices || []).map(function (q) { return { id: q.id, t: q.t, at: Date.parse(q.at) }; });
+        S.askOk = S.askOk || {}; if (x.ask_ok) S.askOk[x.id] = n.ask;
+        S.rpray = S.rpray || {}; if (x.my_rp) S.rpray[x.id] = String(x.my_rp).slice(0, 10); else delete S.rpray[x.id];
+      }
+      Object.keys(o).forEach(function (k) { if (!(k in n)) n[k] = o[k]; }); return n; });
     S.openRooms = (r[9] || []).map(function (x) { return { id: x.id, name: x.name, intro: x.intro, leader: x.leader, count: x.members, requested: !!x.requested }; });
-    var keepRl = (S.relays || []).filter(function (x) { return x.local; });
-    S.relays = r[4].map(function (x) { return { id: x.id, roomId: x.room_id || undefined, by: x.by_name, title: x.title, desc: x.descr, start: x.start_day, days: x.days, slots: x.slots || {} }; }).concat(keepRl);
+    var keepRl = (S.relays || []).filter(function (x) { return x.local && !C.ch; });
+    S.relays = r[4].map(function (x) { return { id: x.id, roomId: x.room_id || (x.church_id ? 'ch:' + x.church_id : undefined), by: x.by_name, title: x.title, desc: x.descr, start: x.start_day, days: x.days, slots: x.slots || {} }; }).concat(keepRl);
     if (r[5]) { S.cloudVerses = {}; r[5].forEach(function (v) { S.cloudVerses[v.day] = { t: v.text, ref: v.ref }; }); }
+    if (mig) { S.chMig = 1; mig(); }
     exRoomEnsure();
     if (r[6]) S.guides = r[6].map(function (g) { return { id: g.id, kind: g.kind, title: g.title, body: g.body, images: (g.images && g.images.length ? g.images : C.pendPics && C.pendPics[g.id]) || [], mine: true, at: Date.parse(g.created_at) }; });
   }
+  // 교회 기능이 처음 서버에 연결될 때 한 번: 그동안 이 폰에만 있던 공지, 교회 릴레이, 교회 공유, 모임방 소속, 교회 정보를 서버로 옮겨요
+  function chMigrate(r) {
+    var srvR = {}; r[3].forEach(function (x) { srvR[x.id] = x; });
+    var srvP = {}; r[1].forEach(function (x) { srvP[x.id] = x; });
+    var srvL = {}; r[4].forEach(function (x) { srvL[x.id] = 1; });
+    var myC = (r[11] || []).find(function (c) { return c.mine && c.status === 'ok'; }), byName = {}; (r[11] || []).forEach(function (c) { if (c.mine) byName[c.name] = c.id; });
+    var jobs = [], ok = function (id) { return id && !/^ex_/.test(id) && /^[0-9a-f-]{36}$/.test(id); };
+    (S.rooms || []).forEach(function (o) {
+      var x = srvR[o.id]; if (!x || !x.mine) return;
+      var ids = {}; (x.notices || []).forEach(function (q) { ids[q.id] = 1; });
+      (o.notices || []).forEach(function (q) { if (!ids[q.id] && ok(q.id)) jobs.push(['room_note_add', { p_id: q.id, p_room: o.id, p_text: q.t }]); });
+      var sc = (S.roomScope || {})[o.id];
+      if (!x.church_id && (sc || (sc === undefined && OLD_CHURCH_ROOMS.indexOf((o.name || '').replace(/\s/g, '')) >= 0)) && myC) jobs.push(['room_set_church', { p_id: o.id, p_church: sc && byName[(allChurchesLocal().find(function (c) { return c.id === sc; }) || {}).name] || myC.id }]);
+      if (!x.ask_at && o.ask && Date.now() - o.ask < 7 * 864e5) jobs.push(['room_ask', { p_id: o.id }]);
+    });
+    (S.relays || []).forEach(function (l) { if (l.local && !srvL[l.id] && ok(l.id) && myC && myC.owner) jobs.push(['church_relay_create', { p_id: l.id, p_church: myC.id, p_by: l.by, p_title: l.title, p_descr: l.desc || '', p_start: l.start, p_days: l.days }]); });
+    (S.posts || []).forEach(function (p) {
+      if (!p.mine || !p.church || !myC || !ok(p.id)) return;
+      if (p.churchOnly && !srvP[p.id]) jobs.push(['create_post_in', { p_id: p.id, p_board: p.board, p_cat: p.cat || '', p_room: null, p_title: p.title, p_body: p.body, p_urgent: !!p.urgent, p_scope: [], p_hide_after: null, p_author: p.author, p_church: myC.id, p_only: true }]);
+      else if (srvP[p.id] && !srvP[p.id].church_id) jobs.push(['post_set_church', { p_id: p.id, p_church: myC.id, p_only: false }]);
+    });
+    var E = S.churchEdits || {};
+    Object.keys(E).forEach(function (cid) { var c = (r[11] || []).find(function (x) { return x.id === cid && x.owner; }); if (c) jobs.push(['church_update', { p_id: cid, p_name: E[cid].name || c.name, p_place: E[cid].place || '', p_pastor: E[cid].pastor || '', p_logo: E[cid].logo || c.logo || '', p_links: E[cid].links || {} }]); });
+    (S.churchReqs || []).forEach(function (q) { if (!(r[11] || []).some(function (c) { return c.name === q.name; })) jobs.push(['church_request', { p_name: q.name, p_place: q.place || '', p_pastor: q.pastor || '', p_role: q.role || '', p_logo: q.logo || '', p_links: q.links || {} }]); });
+    return function () {
+      S.churchReqs = []; S.churchEdits = {};
+      jobs.reduce(function (pr, j) { return pr.then(function () { return cloud(j[0], j[1]); }); }, Promise.resolve());
+    };
+  }
+  function allChurchesLocal() { var E = S.churchEdits || {}; return CHURCHES.map(function (c) { return E[c.id] ? Object.assign({}, c, E[c.id]) : c; }); }
   function staffCan(area) { return !SB || (ADM_ROLES[C.staff] || []).indexOf(area) >= 0; }
   function pullAdmin() {
     return Promise.all([staffCan('회원') ? qv('v_adm_members') : [], qv('v_adm_staff'), staffCan('안전') ? qv('v_adm_blocked') : [], qv('v_adm_stats'), qv('v_adm_feedback').catch(function () { return []; }), qv('v_adm_today').catch(function () { return []; }), qv('v_adm_visits').catch(function () { return []; })]).then(function (r) {
