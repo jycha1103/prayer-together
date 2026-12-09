@@ -1,0 +1,65 @@
+# Codemagic 빌드 설정: Mac 없이 클라우드에서 아이폰·안드로이드 스토어용 앱을 만들어요.
+# 앱 껍데기는 native/ 폴더에 있어요. 화면은 웹사이트(GitHub Pages)를 불러와서, 화면 수정은 스토어 심사 없이 바로 반영돼요.
+workflows:
+  android:
+    name: 안드로이드 (플레이스토어)
+    instance_type: linux_x2
+    max_build_duration: 60
+    environment:
+      node: 22
+      java: 21
+      android_signing:
+        - prayer_keystore            # Codemagic > Code signing identities에 올린 키 이름
+    scripts:
+      - name: 패키지 설치
+        script: cd native && npm ci
+      - name: 앱 껍데기 맞추기
+        script: cd native && npx cap sync android
+      - name: 플레이스토어용 파일 만들기 (.aab)
+        script: cd native/android && ./gradlew bundleRelease
+    artifacts:
+      - native/android/app/build/outputs/**/*.aab
+    publishing:
+      email:
+        recipients:
+          - $NOTIFY_EMAIL
+        notify:
+          success: true
+          failure: true
+
+  ios:
+    name: 아이폰 (앱스토어)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: prayer_asc   # Codemagic > Integrations에 연결한 App Store Connect API 키 이름
+    environment:
+      node: 22
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: kr.prayertogether.app
+    scripts:
+      - name: 패키지 설치
+        script: cd native && npm ci
+      - name: 앱 껍데기 맞추기
+        script: cd native && npx cap sync ios
+      - name: 서명 설정
+        script: xcode-project use-profiles
+      - name: 빌드 번호 올리기
+        script: |
+          cd native/ios/App
+          agvtool new-version -all $(($(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID") + 1))
+      - name: 앱스토어용 파일 만들기 (.ipa)
+        script: xcode-project build-ipa --project native/ios/App/App.xcodeproj --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+      email:
+        recipients:
+          - $NOTIFY_EMAIL
+        notify:
+          success: true
+          failure: true

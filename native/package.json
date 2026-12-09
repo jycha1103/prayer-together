@@ -1,0 +1,22 @@
+{
+  "name": "prayer-together-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "기도의 촛불 스토어용 앱 껍데기 (Capacitor). 화면은 웹사이트를 불러와요.",
+  "scripts": {
+    "assets": "capacitor-assets generate --iconBackgroundColor '#16244F' --splashBackgroundColor '#FFFFFF'",
+    "sync": "cap sync"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.6.2",
+    "@capacitor/app": "8.1.2",
+    "@capacitor/browser": "8.0.5",
+    "@capacitor/core": "8.6.2",
+    "@capacitor/ios": "8.6.2",
+    "@capacitor/splash-screen": "8.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "4.0.0",
+    "@capacitor/cli": "8.6.2"
+  }
+}

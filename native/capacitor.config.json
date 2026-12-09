@@ -1,0 +1,15 @@
+{
+  "appId": "kr.prayertogether.app",
+  "appName": "기도의 촛불",
+  "webDir": "www",
+  "server": {
+    "url": "https://jycha1103.github.io/prayer-together/",
+    "allowNavigation": ["jycha1103.github.io", "*.supabase.co"],
+    "errorPath": "offline.html"
+  },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 1200, "backgroundColor": "#FFFFFF", "showSpinner": false }
+  },
+  "ios": { "contentInset": "never", "scheme": "PrayerTogether" },
+  "android": { "allowMixedContent": false }
+}

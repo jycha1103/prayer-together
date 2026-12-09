@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">기도의 촛불</string>
+    <string name="title_activity_main">기도의 촛불</string>
+    <string name="package_name">kr.prayertogether.app</string>
+    <string name="custom_url_scheme">kr.prayertogether.app</string>
+</resources>
