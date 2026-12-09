@@ -261,6 +261,7 @@ body.is-home.scrolled .topbar { background: rgba(247, 243, 238, .82); -webkit-ba
 .btn.done { background: var(--green-soft); color: var(--green); }
 .btn.sm { padding: 6px 12px; font-size: 12.5px; }
 .btn.danger { color: var(--warn); }
+.leave-list{margin:10px 0 12px;padding-left:20px;font-size:14.5px;line-height:1.75;color:var(--ink,#333)}.btn.leave-go{background:#C0392B;color:#fff;border-color:#C0392B}
 .adm-tabs { margin-top: 2px; flex-wrap: wrap; overflow: visible; }
 .adm-btns { gap: 6px; flex-wrap: wrap; }
 .adm-card h3 { font-size: 14.5px; color: var(--title); }
@@ -3135,7 +3136,28 @@ body.is-room .sec-head h2{color:#22284A}
         '<button class="btn line" data-act="c-logout">로그아웃</button></div>' :
       '<div class="card stack" style="gap:8px"><h2 style="font-size:17px">이 버전에 대해</h2><div class="small muted">지금은 시험 버전이라 글과 기록이 이 기기에만 저장돼요. 다른 성도와 실제로 함께 쓰려면 회원 가입과 서버 연결이 다음 단계로 필요해요.</div>' +
       '<button class="btn line" data-act="reset">처음 상태로 되돌리기</button></div>') +
-      '<div class="row" style="justify-content:center;gap:16px"><button class="linkbtn" data-act="policy">개인정보 처리방침</button></div>';
+      '<div class="row" style="justify-content:center;gap:16px"><button class="linkbtn" data-act="policy">개인정보 처리방침</button>' + (SB && C.user ? '<button class="linkbtn" data-act="leave">회원 탈퇴</button>' : '') + '</div>';
+  }
+  // 회원 탈퇴 (앱스토어·플레이스토어 필수)
+  function leaveSheet() {
+    sheet('회원 탈퇴', '<p class="body-text" style="margin:0">탈퇴하면 아래 기록이 모두 지워지고 되살릴 수 없어요.</p>' +
+      '<ul class="leave-list"><li>회원 정보와 교회 등록</li><li>내가 쓴 기도 제목, 간증, 사연, 댓글</li><li>내 기도 노트 (기도 제목, 기도 시간, 편지, 스크랩)</li><li>내가 올린 사진</li></ul>' +
+      '<div class="note">내가 방장인 모임방은 가장 먼저 들어온 멤버가 방장을 이어받아요. 혼자 있던 모임방은 지워져요.</div>' +
+      '<label class="field"><span>정말 탈퇴하려면 아래 칸에 <b>탈퇴</b>라고 적어 주세요</span><input class="input" id="leaveTxt" autocomplete="off" placeholder="탈퇴"></label>' +
+      '<button class="btn block leave-go" data-act="leave-go">탈퇴하기</button><button class="btn block ghost" data-close="1">취소</button>');
+  }
+  function leaveGo(b) {
+    if (val('leaveTxt') !== '탈퇴') return toast('"탈퇴"라고 적어 주세요');
+    if (b.disabled) return; b.disabled = true; b.textContent = '지우는 중…';
+    var me = C.user.id, bk = SB.storage.from('pics');
+    // 내가 올린 사진을 먼저 지워요 (사진 폴더는 내 회원 번호예요)
+    bk.list(me, { limit: 1000 }).then(function (r) { var fs = (r.data || []).map(function (x) { return me + '/' + x.name; }); return fs.length ? bk.remove(fs) : null; }).catch(function () {})
+      .then(function () { return SB.rpc('delete_account', { p_confirm: '탈퇴' }); })
+      .then(function (r) {
+        if (r && r.error) { b.disabled = false; b.textContent = '탈퇴하기'; return cloudErr(r.error); }
+        try { localStorage.removeItem(KEY); localStorage.removeItem('pt-was'); } catch (e) {}
+        SB.auth.signOut().catch(function () {}).then(function () { closeSheet(); toast('탈퇴했어요. 그동안 함께 기도해 주셔서 고마워요'); setTimeout(function () { location.reload(); }, 1800); });
+      }, function (e) { b.disabled = false; b.textContent = '탈퇴하기'; cloudErr(e); });
   }
 
   // ---------- 회원 가입 ----------
@@ -3350,7 +3372,7 @@ body.is-room .sec-head h2{color:#22284A}
     return pf.org ? (pf.proof ? '서류 확인 중' : '소속 확인됨') : '';
   }
   function profileRows(pf) {
-    var rows = [['로그인', PROVIDERS[pf.provider] + ' 계정'], ['실명', pf.real], ['닉네임', S.me.name], ['글에 보일 이름', pf.show ? pf.show + '으로 보여요' : ''], ['구분', jRole(pf) + (verifyLabel(pf) ? ' · ' + verifyLabel(pf) : '')], ['생년월일', pf.birth.replace(/-/g, '. ')], ['성별', pf.gender],
+    var rows = [['로그인', PROVIDERS[pf.provider] ? PROVIDERS[pf.provider] + ' 계정' : ''], ['실명', pf.real], ['닉네임', S.me.name], ['글에 보일 이름', pf.show ? pf.show + '으로 보여요' : ''], ['구분', jRole(pf) + (verifyLabel(pf) ? ' · ' + verifyLabel(pf) : '')], ['생년월일', (pf.birth || '').replace(/-/g, '. ')], ['성별', pf.gender],
       ['지역', [pf.sido, pf.sigungu].filter(Boolean).join(' ')], ['이메일', pf.email], ['신앙', faithName(pf.faith)], ['직분', pf.faith === '성도' ? (pf.duty === '기타' ? pf.dutyEtc : pf.duty) : ''],
       ['출석 교회', pf.church ? pf.church[0] : ''], ['직업', pf.job === '기타' ? pf.jobEtc : pf.job], ['소속', pf.org ? pf.org[0] : ''], ['관심 기도', normInterests(pf.interests).join(', ')]];
     return rows.filter(function (r) { return r[1]; }).map(function (r) { return '<div class="prow"><span>' + r[0] + '</span><b>' + esc(r[1]) + '</b></div>'; }).join('');
@@ -4759,6 +4781,8 @@ body.is-room .sec-head h2{color:#22284A}
       case 'c-login': return cloudAuth('login');
       case 'c-oauth': return oauthGo(d.pv);
       case 'c-mode': var su = cSignup(); J = J || { step: 0 }; J.cMode = su ? 'login' : 'signup'; render(); return;
+      case 'leave': return leaveSheet();
+      case 'leave-go': return leaveGo(b);
       case 'c-logout': if (!arm(b, '한 번 더 누르면 로그아웃해요')) return; SB.auth.signOut().then(function () { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); }); return;
       case 'j-edit':
         var pf2 = S.me.profile; J = { step: 2, provider: pf2.provider, name: S.me.name };
