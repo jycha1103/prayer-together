@@ -4,12 +4,46 @@
   "webDir": "www",
   "server": {
     "url": "https://jycha1103.github.io/prayer-together/",
-    "allowNavigation": ["jycha1103.github.io", "*.supabase.co"],
+    "allowNavigation": [
+      "jycha1103.github.io",
+      "*.supabase.co"
+    ],
     "errorPath": "offline.html"
   },
   "plugins": {
-    "SplashScreen": { "launchShowDuration": 1200, "backgroundColor": "#FFFFFF", "showSpinner": false }
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "backgroundColor": "#FFFFFF",
+      "showSpinner": false
+    },
+    "FirebaseMessaging": {
+      "presentationOptions": [
+        "alert",
+        "badge",
+        "sound"
+      ]
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_notify",
+      "iconColor": "#16244F"
+    }
   },
-  "ios": { "contentInset": "never", "scheme": "PrayerTogether" },
-  "android": { "allowMixedContent": false }
+  "ios": {
+    "contentInset": "never",
+    "scheme": "PrayerTogether"
+  },
+  "android": {
+    "allowMixedContent": false
+  },
+  "experimental": {
+    "ios": {
+      "spm": {
+        "packageOptions": {
+          "@capacitor-firebase/messaging": {
+            "symlink": true
+          }
+        }
+      }
+    }
+  }
 }

@@ -8,12 +8,15 @@
     "sync": "cap sync"
   },
   "dependencies": {
+    "@capacitor-firebase/messaging": "8.6.0",
     "@capacitor/android": "8.6.2",
     "@capacitor/app": "8.1.2",
     "@capacitor/browser": "8.0.5",
     "@capacitor/core": "8.6.2",
     "@capacitor/ios": "8.6.2",
-    "@capacitor/splash-screen": "8.0.2"
+    "@capacitor/local-notifications": "8.3.1",
+    "@capacitor/splash-screen": "8.0.2",
+    "firebase": "12.19.0"
   },
   "devDependencies": {
     "@capacitor/assets": "4.0.0",
