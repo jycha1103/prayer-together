@@ -2116,7 +2116,9 @@ body.is-room .sec-head h2{color:#22284A}
     var now = new Date(), hm = pad(now.getHours()) + ':' + pad(now.getMinutes()), key = today() + ' ' + hm;
     if (a.fired === key || a.days.indexOf(now.getDay()) < 0 || a.times.indexOf(hm) < 0) return;
     a.fired = key; save();
+    var busy = el('sheet') && dCur;
     if (!NATIVE) try { if (window.Notification && Notification.permission === 'granted') new Notification('기도할 시간이에요', { body: '잠시 멈추고 함께 기도해요.', icon: 'icon.svg' }); } catch (err) {}
+    if (busy) return toast(hm + ' 기도할 시간이에요. 쓰던 글을 마치고 함께 기도해요');
     sheet('기도할 시간이에요', '<div class="alm-ring">' + BELL + '<b>' + hm + '</b><p>잠시 멈추고 주님께 마음을 올려 드려요.<br>오늘의 중보 세 가지부터 시작해 보세요.</p></div>' +
       '<div class="row" style="flex-wrap:nowrap"><button class="btn ghost" style="flex:1" data-act="alm-home">오늘의 중보 보기</button><button class="btn" style="flex:1" data-act="logtime">시간 기록</button></div>');
     if (!el('wgPreview')) render();
@@ -4027,7 +4029,7 @@ body.is-room .sec-head h2{color:#22284A}
   }
   window.addEventListener('popstate', function () {
     if (navPushed > 0) navPushed--;
-    if (el('sheet')) { closeSheet(); try { history.pushState({ pt: 1 }, ''); navPushed++; } catch (e) {} return; }
+    if (el('sheet')) { userClose(); try { history.pushState({ pt: 1 }, ''); navPushed++; } catch (e) {} return; }
     navGoBack();
   });
 
@@ -4101,10 +4103,58 @@ body.is-room .sec-head h2{color:#22284A}
       if (y0 === null) return; y0 = null;
       var sh = el('sheet'); if (!sh) return; sh.style.transform = '';
       if (dy < -30) setFull(true);
-      else if (dy > 90) { if (sh.classList.contains('full')) setFull(false); else closeSheet(); }
+      else if (dy > 90) { if (sh.classList.contains('full')) setFull(false); else userClose(); }
     });
   })();
   function closeSheet() { el('sheetRoot').innerHTML = ''; }
+  // ---------- 쓰던 글 임시 보관 ----------
+  // 글을 쓰는 동안 칸마다 바로 휴대폰에 적어 둬요. 알림이 오거나 다른 앱에 다녀와서 화면이 새로 열려도,
+  // 같은 쓰기 화면을 다시 열면 그대로 이어 쓸 수 있어요. 올리기(저장)를 마치면 지워요.
+  var DKEY = 'pt-drafts', dCur = '', dUser = false, dFresh = false;
+  function dLoad() { try { var o = JSON.parse(localStorage.getItem(DKEY)) || {}, n = Date.now(); Object.keys(o).forEach(function (k) { if (!o[k] || n - o[k].at > 14 * 864e5) delete o[k]; }); return o; } catch (e) { return {}; } }
+  function dStore(o) { try { if (Object.keys(o).length) localStorage.setItem(DKEY, JSON.stringify(o)); else localStorage.removeItem(DKEY); } catch (e) {} }
+  function dKeyOf() { var s = el('sheet'); return s ? s.getAttribute('aria-label') || '' : ''; }
+  function dFields() { return Array.prototype.filter.call(el('sheetRoot').querySelectorAll('textarea[id],input[id],select[id]'), function (t) { return t.tagName !== 'INPUT' || /^(text|url|date|search|)$/.test(t.getAttribute('type') || ''); }); }
+  function dText(t) { return t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && t.type !== 'date'); }
+  function userClose() { dUser = true; closeSheet(); }
+  function dSave() {
+    if (!dCur || dKeyOf() !== dCur) return;
+    var o = dLoad(), f = {}, any = false;
+    dFields().forEach(function (t) { if (t.value !== t.dataset.db) { f[t.id] = [t.value, t.dataset.db]; if (dText(t) && t.value.trim()) any = true; } });
+    if (any) o[dCur] = { at: Date.now(), fresh: dFresh, f: f }; else delete o[dCur];
+    dStore(o);
+  }
+  function dOpen() {
+    var k = dKeyOf(), fs = k ? dFields() : [];
+    if (dCur && !dUser) { var o0 = dLoad(); delete o0[dCur]; dStore(o0); }
+    if (dCur && dUser && dCur !== k) { var o1 = dLoad(); if (o1[dCur]) toast('쓰던 글은 남겨 둘게요. 다시 열면 이어 쓸 수 있어요'); }
+    dUser = false; dCur = fs.length ? k : '';
+    if (!dCur) return;
+    fs.forEach(function (t) { t.dataset.db = t.value; });
+    dFresh = fs.every(function (t) { return t.tagName !== 'TEXTAREA' || !t.value; });
+    var d = dLoad()[k]; if (!d) return;
+    var ok = Object.keys(d.f).every(function (id) { var t = el(id); return t && (d.fresh && dFresh || t.value === d.f[id][1]); });
+    if (!ok) return;
+    Object.keys(d.f).forEach(function (id) { var t = el(id); if (t) { t.value = d.f[id][0]; if (t.classList.contains('lp-ta')) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; } } });
+    toast('쓰던 글을 불러왔어요');
+  }
+  (function () {
+    var root = el('sheetRoot');
+    // 창이 새로 그려질 때마다: 앞 창은 (직접 닫은 게 아니면) 다 쓴 것으로 보고 지우고, 새 창에 쓰던 글을 채워요
+    new MutationObserver(function (ms) {
+      if (!ms.some(function (m) { return m.target === root; })) return;
+      dOpen();
+    }).observe(root, { childList: true });
+    root.addEventListener('input', function () { dSave(); });
+    root.addEventListener('change', function () { dSave(); });
+    root.addEventListener('click', function () { setTimeout(dSave, 0); });
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') dSave(); });
+    window.addEventListener('pagehide', dSave);
+  })();
+  function dHint() {
+    var o = dLoad(), k = Object.keys(o).filter(function (x) { return Date.now() - o[x].at < 864e5; }).sort(function (a, b) { return o[b].at - o[a].at; })[0];
+    if (k) setTimeout(function () { if (!el('sheet')) toast('"' + k + '"에 쓰던 글이 남아 있어요. 그 화면을 열면 이어 쓸 수 있어요'); }, 1500);
+  }
 
   // 목회자·선교사·상담사는 운영자가 확인한 뒤에만 그 자격으로 답할 수 있어요
   function myRole() { return SB && S.me.role !== '일반 성도' && !C.verified ? '일반 성도' : S.me.role; }
@@ -4533,7 +4583,7 @@ body.is-room .sec-head h2{color:#22284A}
     if (e.target.classList && e.target.classList.contains('drawer-back')) return closeDrawer();
     var b = e.target.closest('button, .sheet-back, [data-chinfo]');
     if (!b) return;
-    if (b.dataset.close && (e.target === b || b.classList.contains('x'))) return closeSheet();
+    if (b.dataset.close && (e.target === b || b.classList.contains('x'))) return userClose();
     if (b.classList.contains('sheet-back')) return;
     var d = b.dataset;
     if (d.act === 'quick') { if (!el('qdial').innerHTML) el('qdial').innerHTML = HOME_ICONS.map(function (m, i) { return '<button data-qm="' + m[0] + '" style="--i:' + (HOME_ICONS.length - 1 - i) + '"><span class="qd-l">' + m[1] + '</span><span class="hic-i ic-' + m[0] + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + m[2] + '</svg></span></button>'; }).join(''); return document.body.classList.toggle('qd-open'); }
@@ -5030,7 +5080,7 @@ body.is-room .sec-head h2{color:#22284A}
     if (e.target.id === 'q') { q = e.target.value; var pos = e.target.selectionStart; render(); var n = el('q'); n.focus(); try { n.setSelectionRange(pos, pos); } catch (err) {} }
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { closeSheet(); closeDrawer(); }
+    if (e.key === 'Escape') { if (el('sheet')) userClose(); closeDrawer(); }
     if (e.key === 'Enter' && e.target.id === 'cText') { var b = document.querySelector('[data-comment]'); if (b) b.click(); }
     if (e.key === 'Enter' && e.target.id === 'dq' && e.target.value.trim()) { searchQ = e.target.value.trim(); go('search'); }
   });
@@ -5402,6 +5452,7 @@ body.is-room .sec-head h2{color:#22284A}
   }
 
   render();
+  dHint();
   // 홈 화면 아이콘 바로가기 (안드로이드에서 아이콘을 꾹 누르면 나와요)
   (function () {
     var m = /[?&]do=([a-z0-9]+)/.exec(location.search); if (!m) return;
