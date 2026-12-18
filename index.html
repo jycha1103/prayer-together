@@ -1721,12 +1721,13 @@ body.is-room .sec-head h2{color:#22284A}
 .ch2-more { border: 0; background: none; padding: 4px 2px; font: inherit; font-size: 13px; font-weight: 600; color: #3B4A8C; }
 .ch2-rooms { display: flex; gap: 10px; overflow-x: auto; margin: 0; padding: 2px 1px 6px; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .ch2-rooms::-webkit-scrollbar { display: none; }
-.ch2-room { flex: none; width: 112px; height: 112px; scroll-snap-align: start; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 4px; padding: 12px; border-radius: 18px; border: 1px solid #ECE4D6; background: #fff; box-shadow: 0 4px 12px rgba(60, 50, 90, .06); text-align: left; font: inherit; position: relative; }
-.ch2-room b { font-size: 14.5px; line-height: 1.3; color: #1F2D57; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.ch2-room small { font-size: 12px; color: #8A6A3A; font-weight: 600; }
-.ch2-lead { position: absolute; top: 10px; left: 12px; padding: 1px 7px; border-radius: 99px; background: #FBEBD0; color: #8A5A17; font-size: 11px; font-weight: 700; }
+.ch2-room { flex: none; width: 138px; scroll-snap-align: start; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 3px; padding: 11px 12px 12px; border-radius: 18px; border: 1px solid #ECE4D6; background: #fff; box-shadow: 0 4px 12px rgba(60, 50, 90, .06); text-align: left; font: inherit; position: relative; }
+.ch2-room b { font-size: 14.5px; line-height: 1.3; color: #1F2D57; margin-bottom: 2px; max-width: 100%; white-space: nowrap; text-overflow: ellipsis; display: block; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.ch2-room small { display: flex; align-items: center; font-size: 12px; color: #6B6680; white-space: nowrap; }
+.ch2-room small.nw { color: #A2621A; font-weight: 700; }
+.ch2-lead { margin-left: 6px; padding: 0 6px; border-radius: 99px; background: #FBEBD0; color: #8A5A17; font-size: 11px; font-weight: 700; }
 .ch2-lead.ex { background: #EEE9F4; color: #6B6680; }
-.ch2-room.add { align-items: center; justify-content: center; border: 1.5px dashed #D9B77A; background: rgba(255, 248, 234, .85); box-shadow: none; color: #8A5A17; }
+.ch2-room.add { width: 86px; align-items: center; justify-content: center; border: 1.5px dashed #D9B77A; background: rgba(255, 248, 234, .85); box-shadow: none; color: #8A5A17; }
 .ch2-room.add b { color: #8A5A17; text-align: center; font-size: 13px; }
 .ch2-room.add svg { width: 20px; height: 20px; }
 .cf-list { display: grid; gap: 8px; }
@@ -1734,7 +1735,8 @@ body.is-room .sec-head h2{color:#22284A}
 .cf-chip { grid-area: chip; justify-self: start; max-width: 100%; padding: 2px 9px; border-radius: 99px; background: #EEF0F8; color: #3B4A8C; font-size: 11.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cf-row b { grid-area: t; min-width: 0; font-size: 14.5px; font-weight: 600; color: #222; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cf-row small { grid-area: m; display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: #8A8499; white-space: nowrap; }
-.cf-row small em { display: inline-flex; align-items: center; gap: 2px; font-style: normal; color: #A2763A; }
+.cf-row small em { display: inline-flex; align-items: center; gap: 3px; font-style: normal; color: #A2763A; }
+.cf-row small em.c { color: #5B6A9C; }
 .cf-row small svg { width: 14px; height: 14px; }
 .ch2-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0 8px; }
 .ch2-acts.one { grid-template-columns: 1fr; }
@@ -2554,7 +2556,7 @@ body.is-room .sec-head h2{color:#22284A}
   var chFeedAll = false, CHEVR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
   function chFeedRow(p) {
     var rn = p.roomId && roomById(p.roomId) ? roomById(p.roomId).name : (p.cat || '교회');
-    return '<button class="cf-row" data-open="' + p.id + '"><span class="cf-chip">' + esc(rn) + '</span><b>' + esc(p.title) + '</b><small>' + md(ymd(new Date(p.created))) + '<em>' + PRAYI + (p.prayers || 0) + '</em></small></button>';
+    return '<button class="cf-row" data-open="' + p.id + '"><span class="cf-chip">' + esc(rn) + '</span><b>' + esc(p.title) + '</b><small><em>' + PRAYI + '함께 기도 ' + (p.prayers || 0) + '</em><em class="c">' + CMTI + '댓글 ' + ((p.comments || []).length) + '</em></small></button>';
   }
   function vChurchHome(c) {
     var mine = S.rooms.filter(function (r) { return (!r.example || r.id === 'ex_room') && roomChurch(r) === c.id; });
@@ -2568,8 +2570,8 @@ body.is-room .sec-head h2{color:#22284A}
       chReqs(c) +
       '<div class="rh-sec ch2-sec"><h3>' + BOOKM + '내 모임방</h3>' + '</div>' +
       '<div class="ch2-rwrap">' + (mine.length > 2 ? '<button class="ch2-next" data-act="ch2-next" aria-label="모임방 더 보기">' + CHEVR + '</button>' : '') + '<div class="ch2-rooms" id="ch2Rooms" data-noswipe>' + mine.map(function (r) {
-        var ppl = roomPeople(r), on = ppl.filter(function (x) { return x.on; }).length;
-        return '<button class="ch2-room" data-room="' + r.id + '">' + (isLeader(r) ? '<span class="ch2-lead">방장</span>' : r.example ? '<span class="ch2-lead ex">예시</span>' : '') + '<b>' + esc(r.name) + '</b><small>오늘 ' + on + '/' + ppl.length + '명</small></button>'; }).join('') +
+        var ppl = roomPeople(r), t0 = new Date(today() + 'T00:00').getTime(), nw = roomPosts(r).filter(function (p) { return p.created >= t0; }).length;
+        return '<button class="ch2-room" data-room="' + r.id + '"><b>' + esc(r.name) + '</b><small>멤버 ' + ppl.length + '명' + (isLeader(r) ? '<span class="ch2-lead">방장</span>' : r.example ? '<span class="ch2-lead ex">예시</span>' : '') + '</small><small class="' + (nw ? 'nw' : '') + '">오늘 새 기도 제목 ' + nw + '</small></button>'; }).join('') +
         '<button class="ch2-room add" data-act="room-new">' + PLUS + '<b>모임방<br>개설</b></button></div></div>' +
       (rs.length ? '<div class="rh-sec ch2-sec"><h3>' + CLOCKI + '교회 릴레이 기도</h3></div><div class="ch-rl">' + rs.map(relayMini).join('') + '</div>' : '') +
       '<div class="rh-sec ch2-sec"><h3>' + RICONS[4] + '성도들의 중보 기도 제목</h3>' + (feed.length > 3 ? '<button class="ch2-more" data-act="ch-feed-all">' + (chFeedAll ? '접기' : '더보기') + '</button>' : '') + '</div>' +
