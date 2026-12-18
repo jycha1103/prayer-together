@@ -1737,6 +1737,9 @@ body.is-room .sec-head h2{color:#22284A}
 .ch2-name .ch-links { margin-top: 5px; gap: 6px; }
 .ch2-name .ch-link { width: 28px; height: 28px; }
 .ch2-name .ch-link svg { width: 15px; height: 15px; }
+.ch2-rwrap { position: relative; }
+.ch2-next { position: absolute; z-index: 2; right: -6px; top: 50%; transform: translateY(-60%); display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border-radius: 50%; border: 1px solid #ECE4D6; background: rgba(255, 255, 255, .95); color: #4A4560; box-shadow: 0 2px 8px rgba(60, 50, 90, .15); }
+.ch2-next svg { width: 16px; height: 16px; }
 </style>
 
 <div class="app">
@@ -2542,7 +2545,7 @@ body.is-room .sec-head h2{color:#22284A}
       return '<div class="mem-i">' + churchLogo(x, i) + '<b>' + esc(x.name) + '<small>' + esc([x.place, x.pastor && '담임 ' + x.pastor, x.reqBy].filter(Boolean).join(' · ')) + '</small></b><span class="ch-req-b"><button class="btn sm line" data-act="ch-decide" data-cid="' + x.id + '" data-ok="0">거절</button><button class="btn sm" data-act="ch-decide" data-cid="' + x.id + '" data-ok="1">열기</button></span></div>'; }).join('') + '</div>'
       : '<div class="empty">확인할 신청이 없어요.</div>');
   }
-  var chFeedAll = false;
+  var chFeedAll = false, CHEVR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
   function chFeedRow(p) {
     var rn = p.roomId && roomById(p.roomId) ? roomById(p.roomId).name : (p.cat || '교회');
     return '<button class="cf-row" data-open="' + p.id + '"><span class="cf-chip">' + esc(rn) + '</span><b>' + esc(p.title) + '</b><small>' + md(ymd(new Date(p.created))) + '<em>' + PRAYI + (p.prayers || 0) + '</em></small></button>';
@@ -2557,11 +2560,11 @@ body.is-room .sec-head h2{color:#22284A}
         (c.owner ? '<span class="ch2-edit">' + PEN + '수정</span>' : '<i class="ch2-go" aria-hidden="true">›</i>') + '</div>' +
       '<button class="ch2-list" data-church="">' + BACKS + '다른 교회 보기</button>' +
       chReqs(c) +
-      '<div class="rh-sec ch2-sec"><h3>' + BOOKM + '내 모임방</h3>' + (mine.length > 2 ? '<span class="ch2-hint">옆으로 넘겨 보세요</span>' : '') + '</div>' +
-      '<div class="ch2-rooms" data-noswipe>' + mine.map(function (r) {
+      '<div class="rh-sec ch2-sec"><h3>' + BOOKM + '내 모임방</h3>' + '</div>' +
+      '<div class="ch2-rwrap">' + (mine.length > 2 ? '<button class="ch2-next" data-act="ch2-next" aria-label="모임방 더 보기">' + CHEVR + '</button>' : '') + '<div class="ch2-rooms" id="ch2Rooms" data-noswipe>' + mine.map(function (r) {
         var ppl = roomPeople(r), on = ppl.filter(function (x) { return x.on; }).length;
         return '<button class="ch2-room" data-room="' + r.id + '">' + (isLeader(r) ? '<span class="ch2-lead">방장</span>' : r.example ? '<span class="ch2-lead ex">예시</span>' : '') + '<b>' + esc(r.name) + '</b><small>오늘 ' + on + '/' + ppl.length + '명</small></button>'; }).join('') +
-        '<button class="ch2-room add" data-act="room-new">' + PLUS + '<b>모임방<br>개설</b></button></div>' +
+        '<button class="ch2-room add" data-act="room-new">' + PLUS + '<b>모임방<br>개설</b></button></div></div>' +
       (rs.length ? '<div class="rh-sec ch2-sec"><h3>' + CLOCKI + '교회 릴레이 기도</h3></div><div class="ch-rl">' + rs.map(relayMini).join('') + '</div>' : '') +
       '<div class="rh-sec ch2-sec"><h3>' + RICONS[4] + '성도들의 중보 기도 제목</h3>' + (feed.length > 3 ? '<button class="ch2-more" data-act="ch-feed-all">' + (chFeedAll ? '접기' : '더보기') + '</button>' : '') + '</div>' +
       (feed.length ? '<div class="cf-list">' + (chFeedAll ? feed : feed.slice(0, 3)).map(chFeedRow).join('') + '</div>' : '<div class="rh-none"><p>아직 교회에 나눈 기도 제목이 없어요.</p></div>') +
@@ -4926,6 +4929,7 @@ body.is-room .sec-head h2{color:#22284A}
       case 'ch-find': var cr = el('chRooms'); if (cr) cr.scrollIntoView({ behavior: 'smooth' }); return;
       case 'croom-req': closeSheet(); toast(SB ? '교회 모임방은 곧 열려요' : '방장에게 신청했어요'); return;
       case 'room-export': return roomExport();
+      case 'ch2-next': var cr = el('ch2Rooms'); if (cr) cr.scrollBy({ left: 244, behavior: 'smooth' }); return;
       case 'ch-feed-all': chFeedAll = !chFeedAll; return render();
       case 'church-export': var cex = allChurches().find(function (x) { return x.id === d.cid; }); if (cex) exportSheet(churchWeekText(cex), '교회 모임방과 교회에 나눈 기도 제목을 모임방별, 사람별로 모았어요.'); return;
       case 'room-share':
