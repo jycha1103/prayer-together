@@ -1728,7 +1728,7 @@ body.is-room .sec-head h2{color:#22284A}
 .cf-row { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "chip chip" "t m"; gap: 4px 10px; align-items: center; width: 100%; padding: 9px 14px 10px; border-radius: 16px; border: 1px solid #ECE4D6; background: #fff; text-align: left; font: inherit; }
 .cf-chip { grid-area: chip; justify-self: start; max-width: 100%; padding: 2px 9px; border-radius: 99px; background: #EEF0F8; color: #3B4A8C; font-size: 11.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cf-row b { grid-area: t; min-width: 0; font-size: 14.5px; font-weight: 600; color: #222; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cf-row small { grid-area: m; display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: #8A8499; white-space: nowrap; }
+.cf-row small { grid-area: m; display: inline-flex; align-items: center; gap: 10px; font-size: 12px; color: #8A8499; white-space: nowrap; }
 .cf-row small em { display: inline-flex; align-items: center; gap: 3px; font-style: normal; color: #A2763A; }
 .cf-row small em.c { color: #5B6A9C; }
 .cf-row small svg { width: 14px; height: 14px; }
@@ -2550,7 +2550,7 @@ body.is-room .sec-head h2{color:#22284A}
   var chFeedAll = false, CHEVR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
   function chFeedRow(p) {
     var rn = p.roomId && roomById(p.roomId) ? roomById(p.roomId).name : (p.cat || '교회');
-    return '<button class="cf-row" data-open="' + p.id + '"><span class="cf-chip">' + esc(rn) + '</span><b>' + esc(p.title) + '</b><small><em>' + PRAYI + '함께 기도 ' + (p.prayers || 0) + '</em><em class="c">' + CMTI + '댓글 ' + ((p.comments || []).length) + '</em></small></button>';
+    return '<button class="cf-row" data-open="' + p.id + '"><span class="cf-chip">' + esc(rn) + '</span><b>' + esc(p.title) + '</b><small><em>' + PRAYI + (p.prayers || 0) + '</em><em class="c">' + CMTI + ((p.comments || []).length) + '</em></small></button>';
   }
   function vChurchHome(c) {
     var mine = S.rooms.filter(function (r) { return (!r.example || r.id === 'ex_room') && roomChurch(r) === c.id; });
