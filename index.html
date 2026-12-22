@@ -1938,6 +1938,7 @@ body.has-pfab #view { padding-bottom: 150px; }
 .it-acts .btn { flex: 1.15 1 0; min-width: 0; padding: 0 6px; height: 48px; border-radius: 999px; font-size: 14px; white-space: nowrap; letter-spacing: -.03em; }
 .it-acts .it-add { flex: .7 1 0; background: #1F2D57; color: #fff; border: 0; }
 .it-acts .it-soft { background: #ECEEF5; color: #1F2D57; border: 0; box-shadow: none; font-weight: 600; }
+.ntag.me { min-width: 74px; justify-content: center; padding-right: 14px !important; }
 </style>
 
 <div class="app">
@@ -3049,7 +3050,7 @@ body.has-pfab #view { padding-bottom: 150px; }
       '<div class="rh-meta"><button data-act="room-members">' + USERS + '멤버 ' + ppl.length + '명</button><span>' + USER1 + '방장 ' + esc(isLeader(r) ? '나' : r.leader) + '</span><button class="rh-inv" data-act="room-invite">' + LINKI + '초대하기</button>' + lead + '</div>' +
       '' +
       '<div class="rh-card"><div class="rh-title">오늘 함께 기도한 멤버</div><div class="rh-body">' + donut(on, ppl.length) +
-        '<div class="ntags">' + ppl.map(function (x) { return x.me ? '<button class="ntag me' + (x.on ? ' on' : '') + '" data-act="room-pray"><i>' + CHECK + '</i>나' + (x.on ? '' : '<small>눌러서 체크</small>') + '</button>' : '<span class="ntag' + (x.on ? ' on' : '') + '"><i>' + CHECK + '</i>' + esc(x.n) + '</span>'; }).join('') + '</div>' +
+        '<div class="ntags">' + ppl.map(function (x) { return x.me ? '<button class="ntag me' + (x.on ? ' on' : '') + '" data-act="room-pray"><i>' + CHECK + '</i>나</button>' : '<span class="ntag' + (x.on ? ' on' : '') + '"><i>' + CHECK + '</i>' + esc(x.n) + '</span>'; }).join('') + '</div>' +
       '</div><div class="rh-wk">' + CLOCKI + '이번 주 소그룹 총 기도 시간 <b>' + fmtMin(wk) + '</b></div></div></div>' + roomRequests(r) +
       '<section class="sec"><div class="sec-head"><h2>멤버별 기도 제목</h2></div>' +
         (list.length ? roomByMember(list) : '<div class="empty">모임 식구들과 나눌 기도 제목을 올려 보세요.</div>') +
