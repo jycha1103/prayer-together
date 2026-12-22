@@ -1939,6 +1939,8 @@ body.has-pfab #view { padding-bottom: 150px; }
 .it-acts .it-add { flex: .7 1 0; background: #1F2D57; color: #fff; border: 0; }
 .it-acts .it-soft { background: #ECEEF5; color: #1F2D57; border: 0; box-shadow: none; font-weight: 600; }
 .ntag.me { min-width: 74px; justify-content: center; padding-right: 14px !important; }
+.ntag, .ntag.me { min-width: 88px; justify-content: center; }
+.rml-row.cf2 { padding-right: 4px; }
 </style>
 
 <div class="app">
@@ -2748,8 +2750,7 @@ body.has-pfab #view { padding-bottom: 150px; }
   var chFeedAll = false, CHEVR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
   function chFeedRow(p) {
     var rn = p.roomId && roomById(p.roomId) ? roomById(p.roomId).name : (p.cat || '교회'), n = rmAuthor(p) || '익명', c = nameCol(n);
-    return '<div class="rml-row cf2' + (p.answered ? ' ans' : '') + '"><button class="rml-main" data-open="' + p.id + '"><span class="rmc3-nm" style="background:' + c[0] + ';color:' + c[1] + '">' + esc(n) + '</span><span class="cf2-t"><em>' + rmTag(p) + esc(p.title) + '</em><small>' + esc(rn) + '</small></span></button><span class="rmc-cnt">' + rmCnt(p) + '</span>' +
-      '<button class="rml-go" data-open="' + p.id + '" aria-label="열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button></div>';
+    return '<div class="rml-row cf2' + (p.answered ? ' ans' : '') + '"><button class="rml-main" data-open="' + p.id + '"><span class="rmc3-nm" style="background:' + c[0] + ';color:' + c[1] + '">' + esc(n) + '</span><span class="cf2-t"><em>' + rmTag(p) + esc(p.title) + '</em><small>' + esc(rn) + '</small></span></button><span class="rmc-cnt">' + rmCnt(p) + '</span></div>';
   }
   function vChurchHome(c) {
     var mine = S.rooms.filter(function (r) { return (!r.example || r.id === 'ex_room') && roomChurch(r) === c.id; });
