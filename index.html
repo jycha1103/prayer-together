@@ -1755,6 +1755,10 @@ body.is-room .sec-head h2{color:#22284A}
 .gr-n b { color: #A2621A; }
 .gr-list .mem-i { display: flex; align-items: center; justify-content: space-between; }
 .gr-b { min-width: 84px; }
+/* 탭 제목 위치 맞추기: 중보기도·내 기도 노트·기도 모임·간증 제목이 모두 같은 높이에 오게 */
+body:not(.is-home) #view > .page-head { height: 29px; margin-bottom: 6px; align-items: center; overflow: visible; }
+.rh-top { padding-top: 0 !important; }
+.rh-top .help-once { margin-top: 10px; }
 </style>
 
 <div class="app">
@@ -4027,6 +4031,7 @@ body.is-room .sec-head h2{color:#22284A}
   function helpSheet(k) { sheet(HELP[k][0] + ' 이용법', helpBody(k) + '<button class="linkbtn blue" data-tab="howto" style="align-self:flex-start">앱 전체 이용법 보기</button>'); }
   function addHelpBtn() {
     var k = helpKey(), h = k && k !== 'diary' && el('view').querySelector('.page-title');
+    if (h && h.parentElement.classList.contains('page-head')) h = h.parentElement;
     if (h && !(S.helpSeen || {})[k]) h.insertAdjacentHTML('afterend', '<div class="help-once"><button data-help="' + k + '">처음이세요? <b>' + esc(HELP[k][0]) + ' 이용법</b> 보기</button><button class="ho-x" data-help-x="' + k + '" aria-label="안내 닫기">×</button></div>');
   }
   function vHowto() {
