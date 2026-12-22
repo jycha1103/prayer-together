@@ -1808,8 +1808,14 @@ body.has-pfab #view { padding-bottom: 150px; }
 .rh-meta .am-it i { display: grid; place-items: center; color: #E3962F; }
 
 /*FB7*/#view.has-art { position: relative; isolation: isolate; }
-.pg-art { position: absolute; z-index: -1; top: -4px; right: -14px; width: 176px; height: 142px; pointer-events: none; background: center / contain no-repeat; }
-.pg-art.pa1 { background-image: url(pg-art1.webp); } .pg-art.pa2 { background-image: url(pg-art2.webp); } .pg-art.pa3 { background-image: url(pg-art3.webp); }
+.pg-art { position: absolute; z-index: -1; pointer-events: none; }
+#view.art-A .pg-art { top: 4px; right: 6px; width: 96px; height: 110px; background: radial-gradient(circle at 60% 45%, #FFF6E6 0%, #F3E6D3 70%) ; -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20216%20250%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M89.6%2010.6Q108.0%200.0%20126.4%2010.6L197.6%2051.9Q216.0%2062.5%20216.0%2083.8L216.0%20166.2Q216.0%20187.5%20197.6%20198.1L126.4%20239.4Q108.0%20250.0%2089.6%20239.4L18.4%20198.1Q0.0%20187.5%200.0%20166.2L0.0%2083.8Q0.0%2062.5%2018.4%2051.9Z%22/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20216%20250%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M89.6%2010.6Q108.0%200.0%20126.4%2010.6L197.6%2051.9Q216.0%2062.5%20216.0%2083.8L216.0%20166.2Q216.0%20187.5%20197.6%20198.1L126.4%20239.4Q108.0%20250.0%2089.6%20239.4L18.4%20198.1Q0.0%20187.5%200.0%20166.2L0.0%2083.8Q0.0%2062.5%2018.4%2051.9Z%22/%3E%3C/svg%3E") center / 100% 100% no-repeat; filter: drop-shadow(0 6px 14px rgba(60, 40, 20, .18)); }
+#view.art-A .pg-art::after { content: ""; position: absolute; inset: 0; background: var(--pa) var(--pap, 50% 50%) / var(--pas, cover) no-repeat; }
+#view.art-A .pa1 { --pa: url(home-h1.webp); --pas: 150% auto; --pap: 45% 45%; } #view.art-A .pa2 { --pa: url(home-h2.webp); --pas: 140% auto; --pap: 70% 40%; } #view.art-A .pa3 { --pa: url(home-w3.jpg); --pas: 190% auto; --pap: 70% 30%; }
+#view.art-A .pseg-art { margin-top: 44px !important; }
+#view.art-B .pg-art { top: -6px; left: -16px; right: -16px; height: 170px; background: var(--pa) var(--pap, 100% 50%) / auto var(--pas, 100%) no-repeat; -webkit-mask-image: linear-gradient(90deg, transparent 22%, #000 62%), linear-gradient(180deg, transparent 0, #000 16%, #000 60%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 22%, #000 62%), linear-gradient(180deg, transparent 0, #000 16%, #000 60%, transparent 100%); mask-composite: intersect; }
+#view.art-B .pa1 { --pa: url(home-h1.webp); --pas: 135%; --pap: 96% 62%; } #view.art-B .pa2 { --pa: url(home-h2.webp); --pas: 130%; --pap: 108% 40%; } #view.art-B .pa3 { --pa: url(home-w3.jpg); --pas: 200%; --pap: 92% 28%; }
+#view.art-B .pseg-art { margin-top: 56px !important; }
 #ddial { position: fixed; z-index: 9; right: max(16px, calc((100vw - 560px) / 2 + 16px)); width: 70px; bottom: calc(196px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; align-items: center; pointer-events: none; }
 #ddial[hidden] { display: none; }
 #ddial .dd-btn { pointer-events: auto; width: 44px; height: 44px; border: 1px solid rgba(255, 255, 255, .95); border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #1B2945; box-shadow: 0 6px 16px rgba(20, 30, 60, .18); position: relative; }
@@ -1827,6 +1833,22 @@ body.has-pfab #view { padding-bottom: 150px; }
 .pseg button, .rh .rh-tabs button, .rh-in .rh-tabs button, .pseg[aria-label="게시판"] button { height: 40px !important; border-radius: 999px !important; }
 .rh .rh-tabs button, .rh-in .rh-tabs button { font-size: 14px; } .rh .rh-tabs button[aria-pressed="true"] { font-size: 14.5px; }
 .rh .pseg.rh-tabs, .rh-in .pseg.rh-tabs { margin: 20px 0 14px !important; padding-bottom: 10px !important; }
+
+#view.has-art:has(.help-once) .pseg-art { margin-top: 14px !important; }
+#view.art-A .help-once { margin-right: 100px; }
+/*AM2*/.ch2-ban { position: relative; }
+.ch2-ban > .am-wrap { position: absolute; top: 10px; right: 10px; }
+.ch2-ban:has(> .am-wrap) .ch2-name { padding-right: 78px; }
+.am-wrap .am-btn, .rh-meta .am-wrap .am-btn { gap: 4px !important; padding: 5px 8px 5px 9px !important; border: 1px solid #ECE6DC !important; border-radius: 99px !important; background: #F7F4EF !important; color: #5E5868 !important; font-size: 12px !important; font-weight: 600 !important; box-shadow: none !important; }
+.am-wrap .am-btn svg, .rh-meta .am-wrap .am-btn svg { width: 13px !important; height: 13px !important; color: #8A8396 !important; }
+.am-wrap .am-btn .am-cv { width: 12px !important; height: 12px !important; transition: transform .18s; }
+.am-wrap.open .am-btn, .rh-meta .am-wrap.open .am-btn { background: #EFE9DF !important; border-color: #E2D8C8 !important; color: #3C3646 !important; }
+.am-wrap.open .am-btn .am-cv { transform: rotate(180deg); }
+.am-wrap .am-pop, .rh-meta .am-wrap .am-pop { top: calc(100% + 6px); right: 0; min-width: 210px; flex-direction: column; align-items: stretch; gap: 0; padding: 6px; border-radius: 14px; background: #fff; border: 1px solid #EEE8DE; box-shadow: 0 12px 30px rgba(40, 32, 60, .14); }
+.am-wrap .am-pop .am-it, .rh-meta .am-wrap .am-pop .am-it { justify-content: flex-start; max-width: none; padding: 11px 10px !important; border-radius: 10px !important; background: none !important; box-shadow: none !important; color: #2A2F3E !important; font-size: 14px !important; font-weight: 500 !important; gap: 10px !important; white-space: nowrap; text-align: left; }
+.am-wrap .am-pop .am-it + .am-it { border-top: 1px solid #F2EEE7 !important; border-radius: 0 !important; }
+.am-wrap .am-pop .am-it:active { background: #F7F4EF !important; }
+.am-wrap .am-pop .am-it i, .am-wrap .am-pop .am-it svg { width: 18px !important; height: 18px !important; color: #B88A3E !important; flex: none; }
 </style>
 
 <div class="app">
@@ -4015,8 +4037,9 @@ body.has-pfab #view { padding-bottom: 150px; }
   var CHATI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5c-4.7 0-8.5 2.9-8.5 6.6 0 2.3 1.5 4.3 3.8 5.5l-.8 3.2 3.6-2.3c.6.1 1.2.2 1.9.2 4.7 0 8.5-3 8.5-6.6S16.7 4.5 12 4.5z"/><path d="M8.5 11.2h.01M12 11.2h.01M15.5 11.2h.01" stroke-width="2.4"/></svg>';
   // 운영자·방장 메뉴: 버튼을 누르면 바로 아래에 말풍선 메뉴가 펼쳐져요
   var DOTS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>';
+  var AM_GEAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>', AM_CV = '<svg class="am-cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>';
   function amMenu(label, items, cid) {
-    return '<span class="am-wrap"><button class="am-btn" data-act="am-toggle" aria-expanded="false">' + DOTS + '<span>' + label + '</span></button><span class="am-pop" role="menu">' + items.map(function (x) {
+    return '<span class="am-wrap"><button class="am-btn" data-act="am-toggle" aria-expanded="false">' + AM_GEAR + '<span>' + label + '</span>' + AM_CV + '</button><span class="am-pop" role="menu">' + items.map(function (x) {
       return '<button class="pf-it am-it" role="menuitem" data-act="' + x[0] + '"' + (cid ? ' data-cid="' + cid + '"' : '') + '><i>' + x[1] + '</i><span>' + x[2] + '</span></button>'; }).join('') + '</span></span>';
   }
   // 화면 오른쪽 아래 + 버튼: 누르면 말풍선 메뉴가 위로 펼쳐져요 (운영자·방장 메뉴)
@@ -4141,9 +4164,9 @@ body.has-pfab #view { padding-bottom: 150px; }
   var BIG_VIEWS = { pray: bigPray, diary: bigDiary };
   var VIEWS = { notice: vNotice, admin: vAdmin, join: vJoin, room: vRoom, home: vHome, pray: vPray, diary: vDiary, concern: vConcern, story: vStory, me: vMe, guide: vGuide, search: vSearch, closet: vCloset, howto: vHowto };
   function pageArt() {
-    var v = el('view'), t = v.querySelector('.page-title'); v.classList.remove('has-art');
+    var v = el('view'), t = v.querySelector('.page-title'); v.classList.remove('has-art', 'art-A', 'art-B');
     if (!t || BIG) return; var s = t.textContent.trim(), k = s === '중보기도' ? 1 : s === '내 기도 노트' ? 2 : s === '기도 모임' ? 3 : 0;
-    if (!k) return; v.insertAdjacentHTML('afterbegin', '<i class="pg-art pa' + k + '" aria-hidden="true"></i>'); v.classList.add('has-art');
+    if (!k) return; v.insertAdjacentHTML('afterbegin', '<i class="pg-art pa' + k + '" aria-hidden="true"></i>'); v.classList.add('has-art', 'art-' + (window.PG_ART || 'A')); var ps = v.querySelector('.pseg'); if (ps) ps.classList.add('pseg-art');
   }
   function render() {
     if (SB && (!C.user || !C.joined) && tab !== 'join') tab = 'join';
