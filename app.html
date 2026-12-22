@@ -1060,7 +1060,7 @@ body.is-diary::before { content: ""; position: fixed; inset: 0; z-index: -1; bac
 .icard-new .an-plus::before, .icard-new .an-plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 3px; margin: -1.5px 0 0 -8px; border-radius: 2px; background: #5A3E10; }
 .icard-new .an-plus::after { transform: rotate(90deg); }
 .igrid > .icard.sq:nth-child(2n) { transform: rotate(-1.2deg); } .igrid > .icard.sq:nth-child(2n+1) { transform: rotate(1.3deg); }
-/*DDIAL*/.hd-ics { display: flex; gap: 6px; flex: none; align-self: flex-end; margin-top: 16px; transform: translateY(4px); }
+/*DDIAL removed*/
 .page-head .cal-ic { position: relative; }
 .page-head .cal-ic b { position: absolute; white-space: nowrap; line-height: 1.3; bottom: -6px; left: 50%; transform: translateX(-50%); font-size: 8px; font-weight: 700; letter-spacing: .02em; padding: 0 4px; border-radius: 999px; background: #E3E6EC; color: #6E7A99; }
 .page-head .cal-ic.on { background: linear-gradient(160deg, #F6D58A, #DDA845); border-color: transparent; } .page-head .cal-ic.on b { background: #1B2945; color: #FFFFFF; }
@@ -1800,6 +1800,27 @@ body.has-pfab #view { padding-bottom: 150px; }
 .rh-meta .am-it { padding: 9px 15px 9px 11px !important; border-radius: 999px !important; background: #fff !important; color: #222 !important; font-size: 13.5px !important; font-weight: 600 !important; gap: 8px !important; box-shadow: 0 4px 16px rgba(60, 50, 90, .16) !important; }
 .rh-meta .am-it svg { width: 20px; height: 20px; color: #E3962F; }
 .rh-meta .am-it i { display: grid; place-items: center; color: #E3962F; }
+
+/*FB7*/#view.has-art { position: relative; isolation: isolate; }
+.pg-art { position: absolute; z-index: -1; top: -4px; right: -14px; width: 176px; height: 142px; pointer-events: none; background: center / contain no-repeat; }
+.pg-art.pa1 { background-image: url(pg-art1.webp); } .pg-art.pa2 { background-image: url(pg-art2.webp); } .pg-art.pa3 { background-image: url(pg-art3.webp); }
+#ddial { position: fixed; z-index: 9; right: max(16px, calc((100vw - 560px) / 2 + 16px)); width: 70px; bottom: calc(196px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+#ddial[hidden] { display: none; }
+#ddial .dd-btn { pointer-events: auto; width: 44px; height: 44px; border: 1px solid rgba(255, 255, 255, .95); border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #1B2945; box-shadow: 0 6px 16px rgba(20, 30, 60, .18); position: relative; }
+#ddial .dd-btn svg { width: 20px; height: 20px; transition: transform .2s; }
+#ddial .dd-btn.al::after { content: ""; position: absolute; top: 3px; right: 3px; width: 9px; height: 9px; border-radius: 50%; background: #E3AF4C; border: 2px solid #fff; }
+#ddial.open .dd-btn { background: #1B2945; color: #fff; border-color: #1B2945; }
+#ddial.open .dd-btn svg { transform: rotate(45deg); }
+#ddial .dd-list { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; margin-bottom: 12px; align-self: flex-end; margin-right: 13px; opacity: 0; transform: translateY(10px); transition: opacity .18s, transform .18s; visibility: hidden; }
+#ddial.open .dd-list { opacity: 1; transform: none; visibility: visible; pointer-events: auto; }
+#ddial .dd-it { display: flex; align-items: center; gap: 8px; border: 0; background: none; padding: 0; white-space: nowrap; }
+#ddial .dd-it span { padding: 7px 12px; border-radius: 999px; background: #fff; font-size: 13.5px; font-weight: 600; color: #1B2945; box-shadow: 0 4px 12px rgba(20, 30, 60, .16); }
+#ddial .dd-it span b { margin-left: 3px; font-size: 11.5px; color: #8A8FA3; } #ddial .dd-it span b.on { color: #C08A22; }
+#ddial .dd-it i { width: 44px; height: 44px; flex: none; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #1B2945; box-shadow: 0 4px 12px rgba(20, 30, 60, .16); }
+#ddial .dd-it i svg { width: 20px; height: 20px; }
+.pseg button, .rh .rh-tabs button, .rh-in .rh-tabs button, .pseg[aria-label="게시판"] button { height: 40px !important; border-radius: 999px !important; }
+.rh .rh-tabs button, .rh-in .rh-tabs button { font-size: 14px; } .rh .rh-tabs button[aria-pressed="true"] { font-size: 14.5px; }
+.rh .pseg.rh-tabs, .rh-in .pseg.rh-tabs { margin: 20px 0 14px !important; padding-bottom: 10px !important; }
 </style>
 
 <div class="app">
@@ -2557,7 +2578,7 @@ body.has-pfab #view { padding-bottom: 150px; }
     var seg = '<div class="pseg rh-tabs" role="group" aria-label="기도 모임 구분">' + [['church', '우리 교회 모임방', CHI], ['open', '연합 모임방', RICONS[2]]].map(function (x) {
       return '<button data-rtab="' + x[0] + '" aria-pressed="' + (rtab === x[0]) + '">' + x[2] + '<span>' + x[1] + '</span></button>'; }).join('') + '</div>';
     var inCh = rtab === 'church' && churchSel && allChurches().some(function (x) { return x.id === churchSel && x.mine; });
-    return '<div class="rh' + (inCh ? ' rh-in' : '') + '"><div class="rh-top"><h1 class="page-title">기도 모임</h1><p>함께 모여 기도할 때,<br>더 큰 응답의 길이 열립니다.</p></div>' + seg + '<div class="rh-panel rh-p-' + rtab + '">' + (rtab === 'church' ? vChurchHub() : vOpenHub()) + '</div></div>';
+    return '<div class="rh' + (inCh ? ' rh-in' : '') + '"><div class="rh-top"><h1 class="page-title">기도 모임</h1></div>' + seg + '<div class="rh-panel rh-p-' + rtab + '">' + (rtab === 'church' ? vChurchHub() : vOpenHub()) + '</div></div>';
   }
   var CH_FEED = [
     { id: 'cf1', room: '청년부 수요 중보팀', title: '취업 준비 중인 청년들을 위해', body: '이번 달 면접을 앞둔 청년이 다섯 명이에요. 담대함과 지혜를 주시도록 함께 기도해 주세요.', n: 12, by: '다니엘', ago: '10분 전' },
@@ -3029,7 +3050,7 @@ body.has-pfab #view { padding-bottom: 150px; }
 
   // ---------- diary ----------
   function vDiary() {
-    var h = '<div class="page-head"><h1 class="page-title"><img class="lock-i" src="lock-gold.png" alt="" aria-hidden="true">내 기도 노트</h1><div class="hd-ics"><button class="cal-ic" data-act="calendar" aria-label="캘린더"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button>' + ddialHtml() + '</div></div><div class="pseg" role="group">' + [['items', '내 기도 제목'], ['time', '기도 시간'], ['letter', '기도 편지'], ['scrap', '스크랩']].map(function (s) {
+    var h = '<div class="page-head"><h1 class="page-title"><img class="lock-i" src="lock-gold.png" alt="" aria-hidden="true">내 기도 노트</h1></div><div class="pseg" role="group">' + [['items', '내 기도 제목'], ['time', '기도 시간'], ['letter', '기도 편지'], ['scrap', '스크랩']].map(function (s) {
       return '<button data-dtab="' + s[0] + '" aria-pressed="' + (dtab === s[0]) + '">' + s[1] + '</button>'; }).join('') + '</div>';
     if (S.example && dtab !== 'scrap') h += '<div class="note row between"><span>예시 기록이 채워져 있어요. 내 기록으로 시작하려면 지워 주세요.</span><button class="linkbtn blue" data-act="clear-example">예시 지우기</button></div>';
     if (dtab === 'items') h += vItems(); else if (dtab === 'time') h += vTime(); else if (dtab === 'scrap') h += vScraps(); else h += vLetters();
@@ -3069,10 +3090,16 @@ body.has-pfab #view { padding-bottom: 150px; }
       '<span class="progress thin"><i style="width:' + Math.min(100, Math.round(st.cnt / i.days * 100)) + '%"></i></span></button>' +
       '<button class="att-btn' + (st.checked ? ' on' : '') + '" data-check="' + i.id + '" aria-label="오늘 기도 완료" aria-pressed="' + st.checked + '">' + CRAYON_CK + '</button></div>';
   }
+  var ddOpen = false;
   function ddialHtml() {
     var a = S.alarm || {};
-    return '<button class="cal-ic' + (a.on ? ' on' : '') + '" data-act="alm-toggle" role="switch" aria-checked="' + !!a.on + '" aria-label="기도 알림 ' + (a.on ? '끄기' : '켜기') + '">' + BELL + '<b>' + (a.on ? 'ON' : 'OFF') + '</b></button>' +
-      '<button class="cal-ic" data-act="widget" aria-label="위젯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="17" height="7" rx="2"/></svg></button>';
+    var WG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="17" height="7" rx="2"/></svg>';
+    var it = function (act, ic, lb, ex) { return '<button class="dd-it" data-act="' + act + '"' + (ex || '') + '><span>' + lb + '</span><i>' + ic + '</i></button>'; };
+    return '<div class="dd-list" role="menu">' +
+      it('calendar', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>', '기도 달력') +
+      it('alm-toggle', BELL, '기도 알림 <b class="' + (a.on ? 'on' : '') + '">' + (a.on ? 'ON' : 'OFF') + '</b>', ' role="switch" aria-checked="' + !!a.on + '"') +
+      it('widget', WG, '위젯 만들기') + '</div>' +
+      '<button class="dd-btn' + (a.on ? ' al' : '') + '" data-act="dd-toggle" aria-expanded="' + ddOpen + '" aria-label="기도 달력, 알림, 위젯 메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>';
   }
   var CRAYON_CK = '<svg viewBox="0 0 32 32" aria-hidden="true"><g filter="url(#crayon)"><path class="ck-box" d="M21 6.6H9.6a3.2 3.2 0 0 0-3.2 3.2v13.6a3.2 3.2 0 0 0 3.2 3.2h13.6a3.2 3.2 0 0 0 3.2-3.2v-8.6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path class="ck-mark" d="M8.4 15.1c3-.5 5 1.2 6.4 3.8 3.3-6.9 8.4-12.7 15.6-16.1-5.3 5.5-9.3 11.7-12.3 19-1 2.1-3 2.2-4 .2-1.4-2.7-3.1-4.9-5.7-6.9z" fill="currentColor"/></g></svg>';
   function openItem(id) {
@@ -4107,6 +4134,11 @@ body.has-pfab #view { padding-bottom: 150px; }
   }
   var BIG_VIEWS = { pray: bigPray, diary: bigDiary };
   var VIEWS = { notice: vNotice, admin: vAdmin, join: vJoin, room: vRoom, home: vHome, pray: vPray, diary: vDiary, concern: vConcern, story: vStory, me: vMe, guide: vGuide, search: vSearch, closet: vCloset, howto: vHowto };
+  function pageArt() {
+    var v = el('view'), t = v.querySelector('.page-title'); v.classList.remove('has-art');
+    if (!t || BIG) return; var s = t.textContent.trim(), k = s === '중보기도' ? 1 : s === '내 기도 노트' ? 2 : s === '기도 모임' ? 3 : 0;
+    if (!k) return; v.insertAdjacentHTML('afterbegin', '<i class="pg-art pa' + k + '" aria-hidden="true"></i>'); v.classList.add('has-art');
+  }
   function render() {
     if (SB && (!C.user || !C.joined) && tab !== 'join') tab = 'join';
     document.body.classList.toggle('big', BIG);
@@ -4126,6 +4158,10 @@ body.has-pfab #view { padding-bottom: 150px; }
     if (!el('pageFab')) document.body.insertAdjacentHTML('beforeend', '<div id="pageFab"></div>');
     el('pageFab').innerHTML = PAGE_FAB || ''; if (PAGE_FAB) el('topWrite').hidden = true; document.body.classList.toggle('has-pfab', !!PAGE_FAB);
     el('topWrite').classList.toggle('closet', tab === 'diary');
+    if (!el('ddial')) document.body.insertAdjacentHTML('beforeend', '<div id="ddial"></div>');
+    var ddOn = tab === 'diary' && !BIG && !PAGE_FAB; if (!ddOn) ddOpen = false;
+    el('ddial').hidden = !ddOn; el('ddial').className = ddOpen ? 'open' : ''; el('ddial').innerHTML = ddOn ? ddialHtml() : '';
+    pageArt();
     addHelpBtn();
     if (tab === 'pray' || tab === 'home') htkStart();
     requestAnimationFrame(function () { document.querySelectorAll('.post .pmore').forEach(function (m) { var pc = m.closest('.post'), h = pc.querySelector('h3'), q = pc.querySelector('p'); m.hidden = !((h && h.scrollWidth > h.clientWidth + 1) || (q && q.scrollWidth > q.clientWidth + 1)); }); });
@@ -4733,6 +4769,7 @@ body.has-pfab #view { padding-bottom: 150px; }
     if (mo) { e.stopPropagation(); var pc = mo.closest('.post'); var on = pc.classList.toggle('open'); mo.setAttribute('aria-label', on ? '접기' : '더보기'); return; }
     if (e.target.classList && e.target.classList.contains('drawer-back')) return closeDrawer();
     var pfx = el('pfab'); if (pfx && pfx.classList.contains('open') && !(e.target.closest && e.target.closest('.pf-plus'))) pfx.classList.remove('open');
+    if (ddOpen && !(e.target.closest && e.target.closest('#ddial .dd-btn, #ddial [data-act="alm-toggle"]'))) { ddOpen = false; var ddx = el('ddial'); if (ddx) { ddx.classList.remove('open'); var ddb = ddx.querySelector('.dd-btn'); if (ddb) ddb.setAttribute('aria-expanded', 'false'); } }
     if (!(e.target.closest && e.target.closest('.am-btn'))) document.querySelectorAll('.am-wrap.open').forEach(function (x) { x.classList.remove('open'); });
     var b = e.target.closest('button, .sheet-back, [data-chinfo]');
     if (!b) return;
@@ -5010,6 +5047,7 @@ body.has-pfab #view { padding-bottom: 150px; }
         if (chOn()) { cloud('church_request', { p_name: val('chName'), p_place: val('chPlace'), p_pastor: val('chPastor'), p_role: val('chRole'), p_logo: chLogo, p_links: nl }); closeSheet(); toast('개설을 신청했어요. 운영자가 확인하면 채널이 열려요'); return; }
         S.churchReqs = (S.churchReqs || []).concat([{ id: 'q' + uid(), name: val('chName'), place: val('chPlace'), pastor: val('chPastor'), role: val('chRole'), logo: chLogo, links: nl }]);
         save(); closeSheet(); render(); toast('개설을 신청했어요. 운영자가 확인하면 채널이 열려요'); return;
+      case 'dd-toggle': ddOpen = !ddOpen; el('ddial').classList.toggle('open', ddOpen); b.setAttribute('aria-expanded', ddOpen); return;
       case 'am-toggle': var amw = b.closest('.am-wrap'), amo = !amw.classList.contains('open'); document.querySelectorAll('.am-wrap.open').forEach(function (x) { x.classList.remove('open'); }); amw.classList.toggle('open', amo); b.setAttribute('aria-expanded', amo); return;
       case 'pf-toggle': var pfo = el('pfab').classList.toggle('open'); b.setAttribute('aria-expanded', pfo); return;
       case 'church-edit': return churchEdit(d.cid);
