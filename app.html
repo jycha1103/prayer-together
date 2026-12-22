@@ -1897,6 +1897,26 @@ body.has-pfab #view { padding-bottom: 150px; }
 .my-rq-i > span { margin-left: auto !important; }
 .sheet.pw .pw-card .chips { gap: 7px !important; }
 .sheet.pw .pw-card .chip { padding: 6px 11px !important; font-size: 13px !important; }
+
+/*FB8b*/.cf2-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.cf2-t em { font-style: normal; font-size: 14.5px; font-weight: 600; color: #222; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -.02em; }
+.cf2-t small { font-size: 11.5px; color: #9A93A3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rml-row.cf2 .rml-main { padding: 10px 2px; }
+.rml-row.ans .cf2-t { opacity: .45; }
+.pf-pill.pf2 { overflow: visible; gap: 12px !important; height: 54px; padding: 0 26px 0 0 !important; background: linear-gradient(90deg, #414B70 0%, #2A3559 45%, #1E2A4E 100%) !important; border: 1.5px solid rgba(255, 236, 214, .95) !important; box-shadow: 0 0 0 1px rgba(214, 170, 120, .35), 0 0 18px rgba(255, 196, 140, .45), 0 10px 22px rgba(27, 41, 69, .3) !important; font-size: 15.5px !important; font-weight: 600 !important; letter-spacing: -.01em; }
+.pf-pill.pf2::before { content: none !important; }
+.pf-pill.pf2 i { width: 58px; height: 58px; margin: -4px 0 -4px -6px; background: radial-gradient(circle at 45% 40%, #FFFFFF 0%, #FFFBF6 60%, #F7EBDD 100%); color: #1F2D57; box-shadow: 0 0 0 3px rgba(255, 232, 205, .95), 0 0 0 4.5px rgba(214, 168, 110, .55), 0 0 22px 6px rgba(255, 190, 120, .5) !important; }
+.pf-pill.pf2 i svg { width: 24px; height: 24px; }
+.pf-spk { position: absolute; left: -22px; top: -20px; width: 24px; height: 24px; pointer-events: none; filter: drop-shadow(0 0 2px rgba(255, 255, 255, .8)); }
+.pf-spk svg { width: 100%; height: 100%; }
+.sheet.pw .check.urgent, .sheet.pw .check.share-ch { padding: 9px 14px !important; gap: 10px !important; font-size: 14px !important; }
+.sheet.pw .check.share-ch span { font-size: 13.5px; gap: 0; } .sheet.pw .check.share-ch small { font-size: 11.5px; }
+.sheet.pw .check input { width: 18px !important; height: 18px !important; }
+.sheet.pw .checks { gap: 8px !important; }
+.sheet.pw .pw-siren svg { width: 18px; height: 18px; }
+.pf-pill.pf2 { bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important; }
+.pf-pill.pf2 i svg { width: 27px !important; height: 27px !important; stroke-width: 2.1; }
+.pf-spk { filter: none; }
 </style>
 
 <div class="app">
@@ -2705,8 +2725,9 @@ body.has-pfab #view { padding-bottom: 150px; }
   }
   var chFeedAll = false, CHEVR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
   function chFeedRow(p) {
-    var rn = p.roomId && roomById(p.roomId) ? roomById(p.roomId).name : (p.cat || '교회');
-    return '<button class="cf-row' + (p.answered ? ' ans' : '') + '" data-open="' + p.id + '"><span class="cf-top"><span class="cf-chip">' + esc(rn) + '</span><span class="cf-au">' + esc(rmAuthor(p) || '익명') + '</span></span><b>' + esc(p.title) + '</b><small><em>' + PRAYI + (p.prayers || 0) + '</em><em class="c">' + CMTI + ((p.comments || []).length) + '</em></small></button>';
+    var rn = p.roomId && roomById(p.roomId) ? roomById(p.roomId).name : (p.cat || '교회'), n = rmAuthor(p) || '익명', c = nameCol(n);
+    return '<div class="rml-row cf2' + (p.answered ? ' ans' : '') + '"><button class="rml-main" data-open="' + p.id + '"><span class="rmc3-nm" style="background:' + c[0] + ';color:' + c[1] + '">' + esc(n) + '</span><span class="cf2-t"><em>' + rmTag(p) + esc(p.title) + '</em><small>' + esc(rn) + '</small></span></button><span class="rmc-cnt">' + rmCnt(p) + '</span>' +
+      '<button class="rml-go" data-open="' + p.id + '" aria-label="열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button></div>';
   }
   function vChurchHome(c) {
     var mine = S.rooms.filter(function (r) { return (!r.example || r.id === 'ex_room') && roomChurch(r) === c.id; });
@@ -2726,7 +2747,7 @@ body.has-pfab #view { padding-bottom: 150px; }
         '<button class="ch2-room add" data-act="room-new">' + PLUS + '<b>모임방<br>개설</b></button></div></div>' +
       (rs.length ? '<div class="rh-sec ch2-sec"><h3>' + CLOCKI + '교회 릴레이 기도</h3></div><div class="ch-rl">' + rs.map(relayMini).join('') + '</div>' : '') +
       '<div class="rh-sec ch2-sec"><h3>' + RICONS[4] + '성도들 기도제목</h3>' + (feed.length > 3 ? '<button class="ch2-more" data-act="ch-feed-all">' + (chFeedAll ? '접기' : '더보기') + '</button>' : '') + '</div>' +
-      (feed.length ? '<div class="cf-list">' + (chFeedAll ? feed : feed.slice(0, 3)).map(chFeedRow).join('') + '</div>' : '<div class="rh-none"><p>아직 교회에 나눈 기도 제목이 없어요.</p></div>') +
+      (feed.length ? '<div class="rml">' + (chFeedAll ? feed : feed.slice(0, 3)).map(chFeedRow).join('') + '</div>' : '<div class="rh-none"><p>아직 교회에 나눈 기도 제목이 없어요.</p></div>') +
 
       '</div>';
   }
@@ -2871,6 +2892,7 @@ body.has-pfab #view { padding-bottom: 150px; }
   function rmTag(p) { return p.answered ? '<b class="rm-pill ans">응답</b>' : p.urgent ? '<b class="rm-pill urg">긴급</b>' : ''; }
   function rmCnt(p) { return '<span class="rm-c hand">' + PRAYI + (p.prayers || 0) + '</span><span class="rm-c">' + CMTI + ((p.comments || []).length) + '</span>'; }
   var NAME_C = [['#ECEBFA', '#3B3F8C'], ['#EAF2E3', '#3F6B35'], ['#FDEBDD', '#9A5A2A'], ['#E3EEF6', '#2F5C7E'], ['#F8E6EE', '#8C3F62'], ['#F6F0DC', '#7A6224']];
+  function nameCol(n) { var h = 0; for (var k = 0; k < n.length; k++) h = (h * 31 + n.charCodeAt(k)) >>> 0; return NAME_C[h % NAME_C.length]; }
   function rmAuthor(p) { return p.mine && (!p.author || /익명/.test(p.author)) ? myName() : p.author; }
   function roomByMember(list) {
     var order = [], by = {}, last = {};
@@ -2998,7 +3020,7 @@ body.has-pfab #view { padding-bottom: 150px; }
     var list = roomPosts(r);
     var asked = r.ask && Date.now() - r.ask < 7 * 864e5;
     var lead = isLeader(r) ? amMenu('방장 메뉴', [['room-ask', BELL, asked ? '이번 주 요청함 · ' + askDone(r, ppl, list) + '/' + ppl.length + '명 확인' : '이번 주 기도 제목 요청'], ['room-open-edit', LOCK, (r.isOpen ? '오픈 방' : '초대로만 입장') + ' · 바꾸기'], ['room-export', CHATI, '카톡으로 내보내기']]) : '';
-    PAGE_FAB = '<button class="pf-pill" data-act="room-write"><i>' + PEN + '</i><span>기도 제목 올리기</span></button>';
+    PAGE_FAB = '<button class="pf-pill pf2" data-act="room-write"><b class="pf-spk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#D9A863" stroke-width="2.4" stroke-linecap="round"><path d="M4 15h5M7.5 8.5l3 3.5M14 3.5l1 5"/></svg></b><i>' + PEN + '</i><span>기도 제목 올리기</span></button>';
     return '' +
       '<div class="rm-hero">' +
       '<div class="page-head"><h1 class="page-title">' + esc(r.name) + '</h1></div>' +
