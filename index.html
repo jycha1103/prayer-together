@@ -1813,9 +1813,9 @@ body.has-pfab #view { padding-bottom: 150px; }
 #view.art-A .pg-art::after { content: ""; position: absolute; inset: 0; background: var(--pa) var(--pap, 50% 50%) / var(--pas, cover) no-repeat; }
 #view.art-A .pa1 { --pa: url(home-h1.webp); --pas: 150% auto; --pap: 45% 45%; } #view.art-A .pa2 { --pa: url(home-h2.webp); --pas: 140% auto; --pap: 70% 40%; } #view.art-A .pa3 { --pa: url(home-w3.jpg); --pas: 190% auto; --pap: 70% 30%; }
 #view.art-A .pseg-art { margin-top: 44px !important; }
-#view.art-B .pg-art { top: -6px; left: -16px; right: -16px; height: 170px; background: var(--pa) var(--pap, 100% 50%) / auto var(--pas, 100%) no-repeat; -webkit-mask-image: linear-gradient(90deg, transparent 22%, #000 62%), linear-gradient(180deg, transparent 0, #000 16%, #000 60%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 22%, #000 62%), linear-gradient(180deg, transparent 0, #000 16%, #000 60%, transparent 100%); mask-composite: intersect; }
+#view.art-B .pg-art { top: -6px; left: -16px; right: -16px; height: 150px; background: var(--pa) var(--pap, 100% 50%) / auto var(--pas, 100%) no-repeat; -webkit-mask-image: linear-gradient(90deg, transparent 22%, #000 62%), linear-gradient(180deg, transparent 0, #000 16%, #000 60%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 22%, #000 62%), linear-gradient(180deg, transparent 0, #000 16%, #000 60%, transparent 100%); mask-composite: intersect; }
 #view.art-B .pa1 { --pa: url(home-h1.webp); --pas: 135%; --pap: 96% 62%; } #view.art-B .pa2 { --pa: url(home-h2.webp); --pas: 130%; --pap: 108% 40%; } #view.art-B .pa3 { --pa: url(home-w3.jpg); --pas: 200%; --pap: 92% 28%; }
-#view.art-B .pseg-art { margin-top: 56px !important; }
+#view.art-B .pseg-art { margin-top: 16px !important; }
 #ddial { position: fixed; z-index: 9; right: max(16px, calc((100vw - 560px) / 2 + 16px)); width: 70px; bottom: calc(196px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; align-items: center; pointer-events: none; }
 #ddial[hidden] { display: none; }
 #ddial .dd-btn { pointer-events: auto; width: 44px; height: 44px; border: 1px solid rgba(255, 255, 255, .95); border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #1B2945; box-shadow: 0 6px 16px rgba(20, 30, 60, .18); position: relative; }
@@ -4166,7 +4166,7 @@ body.has-pfab #view { padding-bottom: 150px; }
   function pageArt() {
     var v = el('view'), t = v.querySelector('.page-title'); v.classList.remove('has-art', 'art-A', 'art-B');
     if (!t || BIG) return; var s = t.textContent.trim(), k = s === '중보기도' ? 1 : s === '내 기도 노트' ? 2 : s === '기도 모임' ? 3 : 0;
-    if (!k) return; v.insertAdjacentHTML('afterbegin', '<i class="pg-art pa' + k + '" aria-hidden="true"></i>'); v.classList.add('has-art', 'art-' + (window.PG_ART || 'A')); var ps = v.querySelector('.pseg'); if (ps) ps.classList.add('pseg-art');
+    if (!k) return; v.insertAdjacentHTML('afterbegin', '<i class="pg-art pa' + k + '" aria-hidden="true"></i>'); v.classList.add('has-art', 'art-' + (window.PG_ART || 'B')); var ps = v.querySelector('.pseg'); if (ps) ps.classList.add('pseg-art');
   }
   function render() {
     if (SB && (!C.user || !C.joined) && tab !== 'join') tab = 'join';
