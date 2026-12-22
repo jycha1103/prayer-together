@@ -1934,6 +1934,10 @@ body.has-pfab #view { padding-bottom: 150px; }
 .pf-spk { left: -26px !important; top: -24px !important; width: 32px !important; height: 32px !important; filter: drop-shadow(0 0 1px rgba(140, 110, 80, .8)) drop-shadow(0 1px 2px rgba(140, 110, 80, .4)) !important; }
 /*PFIMG*/.pf-img { position: fixed; z-index: 12; right: max(12px, calc((100vw - 560px) / 2 + 12px)); bottom: calc(100px + env(safe-area-inset-bottom, 0px)); width: 190px; height: 69px; padding: 0; border: 0; background: url(pf-btn.webp) center / contain no-repeat; filter: drop-shadow(0 8px 14px rgba(27, 41, 69, .22)); min-height: 0; }
 .pf-img:active { transform: scale(.97); }
+/*ITACTS*/.it-acts { display: flex; gap: 8px; }
+.it-acts .btn { flex: 1.15 1 0; min-width: 0; padding: 0 6px; height: 48px; border-radius: 999px; font-size: 14px; white-space: nowrap; letter-spacing: -.03em; }
+.it-acts .it-add { flex: .7 1 0; background: #1F2D57; color: #fff; border: 0; }
+.it-acts .it-soft { background: #ECEEF5; color: #1F2D57; border: 0; box-shadow: none; font-weight: 600; }
 </style>
 
 <div class="app">
@@ -4648,6 +4652,16 @@ body.has-pfab #view { padding-bottom: 150px; }
     var w = el('wBody'); if (w) w.placeholder = '상황과 구체적인 기도 제목을 적어주세요.\n함께 기도할 수 있도록 자세히 적어주시면 좋아요.';
   }
 
+  function itemRoomShare(ni) {
+    var rs = S.rooms.filter(function (r) { return roomChurch(r) && !r.example; });
+    if (!rs.length) { toast('내 기도 노트에 추가했어요. 아직 들어간 교회 모임방이 없어요'); return; }
+    var go = function (r) { writePost('pray', { roomId: r.id, title: ni.title, body: ni.body, itemId: ni.id }); toast('내 기도 노트에 추가했어요. 모임방에 올릴 내용을 확인해 주세요'); };
+    if (rs.length === 1) return go(rs[0]);
+    ITEM_SHARE = ni;
+    sheet('어느 모임방에 공유할까요?', '<p class="small muted" style="margin:0 0 10px">내 기도 노트에는 이미 추가했어요.</p><div class="rml">' + rs.map(function (r) {
+      return '<div class="rml-row"><button class="rml-main" data-act="item-room-go" data-rid="' + r.id + '"><em>' + esc(r.name) + '</em></button></div>'; }).join('') + '</div>');
+  }
+  var ITEM_SHARE = null;
   function addItem(id) {
     var e = id && S.items.find(function (x) { return x.id === id; }), dd = e ? e.days : 40;
     sheet('',
@@ -4658,8 +4672,8 @@ body.has-pfab #view { padding-bottom: 150px; }
       '<div class="field"><span>메모지 스타일</span>' + stylePick(nStyle = e ? styleOf(noteOf(e)) : 1, 'data-inst') + '<em class="nst-hint">메모지는 이 스타일 안에서 랜덤으로 붙어요</em></div>' +
       '<label class="field"><span>기도 내용</span><textarea class="input" id="iBody" style="min-height:110px" placeholder="어떤 마음으로, 무엇을 구하며 기도할지 적어 두세요">' + esc(e ? e.body : '') + '</textarea></label>' +
       (e ? '<button class="btn block" data-act="save-item" data-edit="' + e.id + '">고친 내용 저장</button>' :
-      '<div class="small muted">기도 제목은 나만 볼 수 있어요. 중보기도 요청하기를 누르면 내 기도 노트에 추가되고, 이어서 중보기도 탭에 올릴 내용을 확인할 수 있어요.</div>' +
-      '<div class="two"><button class="btn line" data-act="save-item">추가하기</button><button class="btn" data-act="save-item-share">중보기도 요청하기</button></div>'));
+      '<div class="small muted">기도 제목은 나만 볼 수 있어요. 중보기도 요청이나 교회 모임방 공유를 누르면 내 기도 노트에 추가되고, 이어서 올릴 내용을 확인할 수 있어요.</div>' +
+      '<div class="it-acts"><button class="btn it-add" data-act="save-item">추가</button><button class="btn it-soft" data-act="save-item-share">중보기도 요청</button><button class="btn it-soft" data-act="save-item-room">교회 모임방 공유</button></div>'));
   }
   // 내가 올린 글 고치기: 제목, 내용, 태그만 바꿀 수 있어요
   function editPost(id) {
@@ -5333,7 +5347,8 @@ body.has-pfab #view { padding-bottom: 150px; }
         if (el('wTags')) { var ntg = etg ? etg.getAttribute('data-wtag') : ''; if (ntg !== (ep.tag || '')) { ep.tag = ntg; cloud('set_post_tag', { p_id: ep.id, p_tag: ntg }); } }
         S.items.forEach(function (i) { if (i.postId === ep.id) { i.title = et; i.body = eb; } });
         save(); render(); openPost(ep.id); return toast('고쳤어요');
-      case 'save-item': case 'save-item-share':
+      case 'item-room-go': var irr = roomById(b.dataset.rid), isi = ITEM_SHARE; if (!irr || !isi) return; ITEM_SHARE = null; writePost('pray', { roomId: irr.id, title: isi.title, body: isi.body, itemId: isi.id }); return toast('모임방에 올릴 내용을 확인해 주세요');
+      case 'save-item': case 'save-item-share': case 'save-item-room':
         var ti = val('iTitle'), days = Math.max(1, Math.min(365, parseInt(val('iDays'), 10) || 40)), ib = val('iBody');
         if (!ti) return toast('기도 제목을 적어 주세요');
         var ei = d.edit && S.items.find(function (x) { return x.id === d.edit; });
@@ -5341,6 +5356,7 @@ body.has-pfab #view { padding-bottom: 150px; }
         var ni = { id: uid(), title: ti, body: ib, start: val('iStart') || today(), days: days, checks: [], answered: false, memo: '', made: Date.now(), theme: noteRnd(nStyle) };
         S.items.push(ni);
         save(); closeSheet(); if (tab !== 'closet') { tab = 'diary'; dtab = 'items'; } render();
+        if (d.act === 'save-item-room') { itemRoomShare(ni); return; }
         if (d.act === 'save-item-share') { writePost('pray', { cat: '개인 중보', title: ti, body: ib, itemId: ni.id }); toast('내 기도 노트에 추가했어요. 요청 내용을 확인하고 올려 주세요'); return; }
         toast(tab === 'closet' ? '내 기도 노트에 기도 제목을 넣었어요' : days + '일 작정 기도를 시작해요'); return;
       case 'add-time':
