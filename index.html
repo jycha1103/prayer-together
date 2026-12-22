@@ -1785,6 +1785,27 @@ body.has-pfab #view { padding-bottom: 150px; }
 .pf-pill em { font-style: normal; font-size: 18px; opacity: .8; margin-left: 2px; }
 /* 탭 아래 첫 묶음(오늘의 중보 등)이 너무 내려오지 않게 */
 #view > .pseg + .sec { margin-top: 0 !important; }
+
+/* 운영자·방장 메뉴 (교회 박스 안, 초대하기 옆) */
+.am-wrap { position: relative; flex: none; display: inline-flex; }
+.am-btn { display: inline-flex; align-items: center; gap: 4px; padding: 5px 11px; min-height: 0; border: 1px solid #E3D6C1; border-radius: 99px; background: #FFF9EF; color: #7A5420; font: inherit; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.am-btn svg { width: 14px; height: 14px; }
+.am-wrap.open .am-btn { background: #1F2D57; border-color: #1F2D57; color: #fff; }
+.am-pop { position: absolute; z-index: 20; top: calc(100% + 8px); right: 0; display: none; flex-direction: column; align-items: flex-end; gap: 7px; }
+.am-wrap.open .am-pop { display: flex; }
+.am-pop .am-it { opacity: 1; transform: none; pointer-events: auto; transition: none; font-size: 13.5px; padding: 9px 15px 9px 11px; }
+.rh-meta .am-wrap { margin-left: auto; }
+.rh-meta .am-pop { right: 0; }
+.ch2-ban .am-pop { right: -4px; }
+
+.rh-meta { position: relative; z-index: 6; }
+.rh-meta .am-wrap::before, .rh-meta .am-wrap span::before, .rh-meta .am-wrap button::before { content: none !important; display: none !important; }
+.rh-meta .am-btn { padding: 5px 11px !important; border: 1px solid #E3D6C1 !important; border-radius: 99px !important; background: #FFF9EF !important; color: #7A5420 !important; font-size: 12.5px !important; font-weight: 700 !important; }
+.rh-meta .am-btn svg { width: 14px; height: 14px; color: currentColor; }
+.rh-meta .am-wrap.open .am-btn { background: #1F2D57 !important; border-color: #1F2D57 !important; color: #fff !important; }
+.rh-meta .am-it { padding: 9px 15px 9px 11px !important; border-radius: 999px !important; background: #fff !important; color: #222 !important; font-size: 13.5px !important; font-weight: 600 !important; gap: 8px !important; box-shadow: 0 4px 16px rgba(60, 50, 90, .16) !important; }
+.rh-meta .am-it svg { width: 20px; height: 20px; color: #E3962F; }
+.rh-meta .am-it i { display: grid; place-items: center; color: #E3962F; }
 </style>
 
 <div class="app">
@@ -2601,10 +2622,10 @@ body.has-pfab #view { padding-bottom: 150px; }
     var feed = S.posts.filter(function (p) { return p.church === c.name && !p.chDemo; }).sort(function (a, b) { return b.created - a.created; });
     var rs = (S.relays || []).filter(function (x) { return x.roomId === 'ch:' + c.id && relayEnd(x) >= today(); });
     var sub = [c.place, c.members ? '성도 ' + c.members + '명' : ''].filter(Boolean).join(' · ');
-    if (c.owner || c.canRelay) PAGE_FAB = pfMenu((c.owner ? [['church-edit', PEN, '수정']] : []).concat([['ch-relay', CLOCKI, '릴레이 기도 열기']], c.owner ? [['church-export', CHATI, '교회 전체 기도 제목 카톡으로 내보내기']] : []), c.id);
+    var adm = (c.owner || c.canRelay) ? amMenu(c.owner ? '운영자 메뉴' : '릴레이 메뉴', (c.owner ? [['church-edit', PEN, '교회 정보 수정']] : []).concat([['ch-relay', CLOCKI, '릴레이 기도 열기']], c.owner ? [['church-export', CHATI, '교회 전체 기도 제목 카톡으로 내보내기']] : []), c.id) : '';
     return '<div class="ch2">' +
       '<div class="ch2-ban" role="button" tabindex="0" data-chinfo="' + c.id + '">' + churchLogo(c, 0) + '<span class="ch2-name"><b>' + esc(c.name) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + linkPills(c) + '</span>' +
-        '<i class="ch2-go" aria-hidden="true">›</i></div>' +
+        (adm || '<i class="ch2-go" aria-hidden="true">›</i>') + '</div>' +
       '<button class="ch2-list" data-church="">' + BACKS + '다른 교회 보기</button>' +
       chReqs(c) +
       '<div class="rh-sec ch2-sec"><h3>' + BOOKM + '내 모임방</h3>' + '</div>' +
@@ -2878,13 +2899,13 @@ body.has-pfab #view { padding-bottom: 150px; }
     var ppl = roomPeople(r), on = ppl.filter(function (x) { return x.on; }).length, wk = ppl.reduce(function (a, x) { return a + x.w; }, 0);
     var list = roomPosts(r);
     var asked = r.ask && Date.now() - r.ask < 7 * 864e5;
-    PAGE_FAB = isLeader(r) ? pfMenu([[ 'room-ask', BELL, asked ? '이번 주 요청함 · ' + askDone(r, ppl, list) + '/' + ppl.length + '명 확인' : '이번 주 기도 제목 요청'], ['room-open-edit', LOCK, (r.isOpen ? '오픈 방' : '초대로만 입장') + ' · 바꾸기'], ['room-export', CHATI, '카톡으로 내보내기'], ['room-write', PRAYI, '기도 제목 올리기']])
-      : '<button class="pf-pill" data-act="room-write"><i>' + PEN + '</i><span>기도 제목 올리기</span><em aria-hidden="true">›</em></button>';
+    var lead = isLeader(r) ? amMenu('방장 메뉴', [['room-ask', BELL, asked ? '이번 주 요청함 · ' + askDone(r, ppl, list) + '/' + ppl.length + '명 확인' : '이번 주 기도 제목 요청'], ['room-open-edit', LOCK, (r.isOpen ? '오픈 방' : '초대로만 입장') + ' · 바꾸기'], ['room-export', CHATI, '카톡으로 내보내기']]) : '';
+    PAGE_FAB = '<button class="pf-pill" data-act="room-write"><i>' + PEN + '</i><span>기도 제목 올리기</span><em aria-hidden="true">›</em></button>';
     return '' +
       '<div class="rm-hero">' +
       '<div class="page-head"><h1 class="page-title">' + esc(r.name) + '</h1></div>' +
       ((r.notice || r.intro) ? (isLeader(r) ? '<button class="rh-intro" data-act="room-notice"><span>' + esc(r.notice || r.intro) + '</span>' + PEN + '</button>' : '<p class="rh-intro">' + esc(r.notice || r.intro) + '</p>') : isLeader(r) ? '<button class="rh-intro empty" data-act="room-notice">+ 모임 소개 한 줄 쓰기</button>' : '') +
-      '<div class="rh-meta"><button data-act="room-members">' + USERS + '멤버 ' + ppl.length + '명</button><span>' + USER1 + '방장 ' + esc(isLeader(r) ? '나' : r.leader) + '</span><button class="rh-inv" data-act="room-invite">' + LINKI + '초대하기</button></div>' +
+      '<div class="rh-meta"><button data-act="room-members">' + USERS + '멤버 ' + ppl.length + '명</button><span>' + USER1 + '방장 ' + esc(isLeader(r) ? '나' : r.leader) + '</span><button class="rh-inv" data-act="room-invite">' + LINKI + '초대하기</button>' + lead + '</div>' +
       '' +
       '<div class="rh-card"><div class="rh-title">오늘 함께 기도한 멤버</div><div class="rh-body">' + donut(on, ppl.length) +
         '<div class="ntags">' + ppl.map(function (x) { return x.me ? '<button class="ntag me' + (x.on ? ' on' : '') + '" data-act="room-pray"><i>' + CHECK + '</i>나' + (x.on ? '' : '<small>눌러서 체크</small>') + '</button>' : '<span class="ntag' + (x.on ? ' on' : '') + '"><i>' + CHECK + '</i>' + esc(x.n) + '</span>'; }).join('') + '</div>' +
@@ -3965,6 +3986,12 @@ body.has-pfab #view { padding-bottom: 150px; }
   function mnMark(saved) { var b = document.querySelector('.mn-save'); if (b) b.outerHTML = mnSaveBtn(saved); var c = document.querySelector('.mn-list b'); if (c) c.textContent = Object.keys(notesObj()).length + '개'; }
   var PAGE_FAB = null;
   var CHATI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5c-4.7 0-8.5 2.9-8.5 6.6 0 2.3 1.5 4.3 3.8 5.5l-.8 3.2 3.6-2.3c.6.1 1.2.2 1.9.2 4.7 0 8.5-3 8.5-6.6S16.7 4.5 12 4.5z"/><path d="M8.5 11.2h.01M12 11.2h.01M15.5 11.2h.01" stroke-width="2.4"/></svg>';
+  // 운영자·방장 메뉴: 버튼을 누르면 바로 아래에 말풍선 메뉴가 펼쳐져요
+  var DOTS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>';
+  function amMenu(label, items, cid) {
+    return '<span class="am-wrap"><button class="am-btn" data-act="am-toggle" aria-expanded="false">' + DOTS + '<span>' + label + '</span></button><span class="am-pop" role="menu">' + items.map(function (x) {
+      return '<button class="pf-it am-it" role="menuitem" data-act="' + x[0] + '"' + (cid ? ' data-cid="' + cid + '"' : '') + '><i>' + x[1] + '</i><span>' + x[2] + '</span></button>'; }).join('') + '</span></span>';
+  }
   // 화면 오른쪽 아래 + 버튼: 누르면 말풍선 메뉴가 위로 펼쳐져요 (운영자·방장 메뉴)
   function pfMenu(items, cid) {
     return '<div class="pfab" id="pfab"><div class="pf-menu">' + items.map(function (x, i) { return '<button class="pf-it" data-act="' + x[0] + '"' + (cid ? ' data-cid="' + cid + '"' : '') + ' style="--i:' + (items.length - 1 - i) + '"><i>' + x[1] + '</i><span>' + x[2] + '</span></button>'; }).join('') + '</div>' +
@@ -4712,6 +4739,7 @@ body.has-pfab #view { padding-bottom: 150px; }
     if (mo) { e.stopPropagation(); var pc = mo.closest('.post'); var on = pc.classList.toggle('open'); mo.setAttribute('aria-label', on ? '접기' : '더보기'); return; }
     if (e.target.classList && e.target.classList.contains('drawer-back')) return closeDrawer();
     var pfx = el('pfab'); if (pfx && pfx.classList.contains('open') && !(e.target.closest && e.target.closest('.pf-plus'))) pfx.classList.remove('open');
+    if (!(e.target.closest && e.target.closest('.am-btn'))) document.querySelectorAll('.am-wrap.open').forEach(function (x) { x.classList.remove('open'); });
     var b = e.target.closest('button, .sheet-back, [data-chinfo]');
     if (!b) return;
     if (b.dataset.close && (e.target === b || b.classList.contains('x'))) return userClose();
@@ -4988,6 +5016,7 @@ body.has-pfab #view { padding-bottom: 150px; }
         if (chOn()) { cloud('church_request', { p_name: val('chName'), p_place: val('chPlace'), p_pastor: val('chPastor'), p_role: val('chRole'), p_logo: chLogo, p_links: nl }); closeSheet(); toast('개설을 신청했어요. 운영자가 확인하면 채널이 열려요'); return; }
         S.churchReqs = (S.churchReqs || []).concat([{ id: 'q' + uid(), name: val('chName'), place: val('chPlace'), pastor: val('chPastor'), role: val('chRole'), logo: chLogo, links: nl }]);
         save(); closeSheet(); render(); toast('개설을 신청했어요. 운영자가 확인하면 채널이 열려요'); return;
+      case 'am-toggle': var amw = b.closest('.am-wrap'), amo = !amw.classList.contains('open'); document.querySelectorAll('.am-wrap.open').forEach(function (x) { x.classList.remove('open'); }); amw.classList.toggle('open', amo); b.setAttribute('aria-expanded', amo); return;
       case 'pf-toggle': var pfo = el('pfab').classList.toggle('open'); b.setAttribute('aria-expanded', pfo); return;
       case 'church-edit': return churchEdit(d.cid);
       case 'ch-grants': return chGrants(d.cid);
