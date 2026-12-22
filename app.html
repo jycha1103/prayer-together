@@ -1598,7 +1598,7 @@ body.is-room .sec-head h2{color:#22284A}
 .rh-top { position: relative; margin: 0 -16px; padding: 4px 16px 6px; }
 .rh-top::after { content: none; }
 .rh-top .page-title { position: relative; display: inline-flex; }
-.rh-top .page-title::after { display: none; content: ""; position: absolute; left: 2px; bottom: -4px; width: 68px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #D9A863, rgba(217, 168, 99, .2)); }
+.rh-top .page-title::after { content: ""; position: absolute; left: 2px; bottom: -4px; width: 68px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #D9A863, rgba(217, 168, 99, .2)); }
 .rh-top p { margin: 12px 0 0; font-size: 14.5px; line-height: 1.6; color: #4A4560; }
 .rh-seg button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
 .rh-seg button svg { width: 20px; height: 20px; }
@@ -1831,6 +1831,8 @@ body.has-pfab #view { padding-bottom: 150px; }
 #view.has-art:has(.help-once) .pseg-art { margin-top: 14px !important; }
 #view.art-B .rh .pseg-art { margin-top: 40px !important; } #view.has-art:has(.help-once) .rh .pseg-art { margin-top: 20px !important; }
 #view.art-A .help-once { margin-right: 100px; }
+#view.has-art .page-title { position: relative; }
+#view.has-art .page-title::after { content: ""; position: absolute; left: 2px; bottom: -4px; width: 68px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #D9A863, rgba(217, 168, 99, .2)); }
 /*AM2*/.ch2-ban { position: relative; }
 .ch2-ban > .am-wrap { position: absolute; top: 10px; right: 10px; }
 .ch2-ban:has(> .am-wrap) .ch2-name { padding-right: 78px; }
