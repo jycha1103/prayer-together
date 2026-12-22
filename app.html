@@ -1753,6 +1753,32 @@ body.is-room .sec-head h2{color:#22284A}
 body:not(.is-home) #view > .page-head { height: 29px; margin-bottom: 6px; align-items: center; overflow: visible; }
 .rh-top { padding-top: 0 !important; }
 .rh-top .help-once { margin-top: 10px; }
+
+/* 피드백 1: 교회 박스 흰색, 모서리 덜 둥글게, + 메뉴, 공지 알약 */
+.ch2-ban { background: #fff; border-color: #EDE5D8; border-radius: 12px; box-shadow: 0 4px 14px rgba(90, 70, 40, .07); }
+.ch2-room { border-radius: 12px; }
+.cf-row { border-radius: 12px; }
+.ch2-rooms { padding-bottom: 8px; }
+.rmc3 { border-radius: 12px !important; }
+.rm-tick { border-radius: 999px !important; background: #F8E4E2 !important; padding: 10px 16px !important; }
+.rm-tick.empty { background: #FBEFEE !important; }
+body.has-pfab #view { padding-bottom: 150px; }
+.pfab { position: fixed; z-index: 12; right: max(16px, calc((100vw - 560px) / 2 + 16px)); bottom: calc(92px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; align-items: flex-end; gap: 10px; pointer-events: none; }
+.pf-plus { pointer-events: auto; width: 54px; height: 54px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(160deg, #34436F, #1F2D57); color: #fff; box-shadow: 0 8px 20px rgba(31, 45, 87, .32); transition: transform .2s; }
+.pf-plus svg { width: 26px; height: 26px; }
+.pfab.open .pf-plus { transform: rotate(45deg); }
+.pf-menu { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.pf-it { pointer-events: none; opacity: 0; transform: translateY(10px) scale(.96); transition: opacity .18s, transform .18s; transition-delay: calc(var(--i) * 30ms); display: inline-flex; align-items: center; gap: 8px; max-width: calc(100vw - 32px); padding: 10px 16px 10px 12px; border: 0; border-radius: 999px; background: #fff; color: #222; font: inherit; font-size: 14px; font-weight: 600; box-shadow: 0 4px 16px rgba(60, 50, 90, .16); white-space: nowrap; }
+.pf-it i { display: grid; place-items: center; width: 22px; height: 22px; color: #E3962F; }
+.pf-it i svg { width: 21px; height: 21px; }
+.pfab.open .pf-it { pointer-events: auto; opacity: 1; transform: none; }
+.pfab.open::before { content: ""; position: fixed; inset: 0; z-index: -1; background: rgba(250, 246, 240, .55); pointer-events: auto; }
+.pf-pill { position: fixed; z-index: 12; right: max(16px, calc((100vw - 560px) / 2 + 16px)); bottom: calc(92px + env(safe-area-inset-bottom, 0px)); display: inline-flex; align-items: center; gap: 10px; padding: 6px 16px 6px 6px; border: 0; border-radius: 999px; background: linear-gradient(160deg, #34436F, #1F2D57); color: #fff; font: inherit; font-size: 14.5px; font-weight: 600; box-shadow: 0 8px 20px rgba(31, 45, 87, .3); }
+.pf-pill i { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #fff; color: #1F2D57; }
+.pf-pill i svg { width: 19px; height: 19px; }
+.pf-pill em { font-style: normal; font-size: 18px; opacity: .8; margin-left: 2px; }
+/* 탭 아래 첫 묶음(오늘의 중보 등)이 너무 내려오지 않게 */
+#view > .pseg + .sec { margin-top: 0 !important; }
 </style>
 
 <div class="app">
@@ -2569,9 +2595,10 @@ body:not(.is-home) #view > .page-head { height: 29px; margin-bottom: 6px; align-
     var feed = S.posts.filter(function (p) { return p.church === c.name && !p.chDemo; }).sort(function (a, b) { return b.created - a.created; });
     var rs = (S.relays || []).filter(function (x) { return x.roomId === 'ch:' + c.id && relayEnd(x) >= today(); });
     var sub = [c.place, c.members ? '성도 ' + c.members + '명' : ''].filter(Boolean).join(' · ');
+    if (c.owner || c.canRelay) PAGE_FAB = pfMenu((c.owner ? [['church-edit', PEN, '수정']] : []).concat([['ch-relay', CLOCKI, '릴레이 기도 열기']], c.owner ? [['church-export', CHATI, '교회 전체 기도 제목 카톡으로 내보내기']] : []), c.id);
     return '<div class="ch2">' +
       '<div class="ch2-ban" role="button" tabindex="0" data-chinfo="' + c.id + '">' + churchLogo(c, 0) + '<span class="ch2-name"><b>' + esc(c.name) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + linkPills(c) + '</span>' +
-        (c.owner ? '<span class="ch2-edit">' + PEN + '수정</span>' : '<i class="ch2-go" aria-hidden="true">›</i>') + '</div>' +
+        '<i class="ch2-go" aria-hidden="true">›</i></div>' +
       '<button class="ch2-list" data-church="">' + BACKS + '다른 교회 보기</button>' +
       chReqs(c) +
       '<div class="rh-sec ch2-sec"><h3>' + BOOKM + '내 모임방</h3>' + '</div>' +
@@ -2582,8 +2609,7 @@ body:not(.is-home) #view > .page-head { height: 29px; margin-bottom: 6px; align-
       (rs.length ? '<div class="rh-sec ch2-sec"><h3>' + CLOCKI + '교회 릴레이 기도</h3></div><div class="ch-rl">' + rs.map(relayMini).join('') + '</div>' : '') +
       '<div class="rh-sec ch2-sec"><h3>' + RICONS[4] + '성도들의 중보 기도 제목</h3>' + (feed.length > 3 ? '<button class="ch2-more" data-act="ch-feed-all">' + (chFeedAll ? '접기' : '더보기') + '</button>' : '') + '</div>' +
       (feed.length ? '<div class="cf-list">' + (chFeedAll ? feed : feed.slice(0, 3)).map(chFeedRow).join('') + '</div>' : '<div class="rh-none"><p>아직 교회에 나눈 기도 제목이 없어요.</p></div>') +
-      '<div class="ch2-acts' + (c.canRelay ? '' : ' one') + '">' + (c.canRelay ? '<button class="btn line" data-act="ch-relay" data-cid="' + c.id + '">' + CLOCKI + '릴레이 기도 열기</button>' : '') +
-        '<button class="btn rx-send" data-act="church-export" data-cid="' + c.id + '">' + KAKAO + '<span>교회 전체 기도 제목<br>카톡으로 보내기</span></button></div>' +
+
       '</div>';
   }
   document.addEventListener('input', function (e) {
@@ -2811,11 +2837,16 @@ body:not(.is-home) #view > .page-head { height: 29px; margin-bottom: 6px; align-
     lines.push('함께 기도해 주세요. 🤍');
     return lines.join('\n');
   }
-  function churchWeekText(c) {
-    var rooms = S.rooms.filter(function (r) { return r.id !== 'ex_room' && roomChurch(r) === c.id; }).map(function (r) { return r.id; });
-    var list = exLive(S.posts.filter(function (p) { return !p.chDemo && !p.example && (p.church === c.name || (p.roomId && rooms.indexOf(p.roomId) >= 0)); }));
-    var by = {}, order = [];
-    list.forEach(function (p) { var rm = p.roomId && roomById(p.roomId); var g = rm ? rm.name : (p.cat || '기타'); if (!by[g]) { by[g] = []; order.push(g); } by[g].push(p); });
+  function churchWeekText(c, rows) {
+    var by = {}, order = [], list;
+    if (rows) {
+      list = rows.map(function (x) { return { author: x.author, title: x.title, urgent: x.urgent, created: Date.parse(x.at) || 0, g: x.room }; });
+    } else {
+      var rooms = S.rooms.filter(function (r) { return roomChurch(r) === c.id && (!r.example || !SB); }).map(function (r) { return r.id; });
+      list = exLive(S.posts.filter(function (p) { return !p.chDemo && (!p.example || !SB) && p.roomId && rooms.indexOf(p.roomId) >= 0; }));
+      list.forEach(function (p) { var rm = roomById(p.roomId); p.g = rm ? rm.name : '기타'; });
+    }
+    list.forEach(function (p) { var g = p.g; if (!by[g]) { by[g] = []; order.push(g); } by[g].push(p); });
     var lines = ['[' + c.name + '] ' + exDate(), ''];
     order.forEach(function (g) { lines.push('■ ' + g); lines = lines.concat(exMembers(by[g])); });
     if (!list.length) lines.push('아직 함께 기도할 제목이 없어요.', '');
@@ -2840,19 +2871,22 @@ body:not(.is-home) #view > .page-head { height: 29px; margin-bottom: 6px; align-
     var r = roomById(roomId); if (!r) { tab = 'pray'; ptab = 'rooms'; return vPray(); }
     var ppl = roomPeople(r), on = ppl.filter(function (x) { return x.on; }).length, wk = ppl.reduce(function (a, x) { return a + x.w; }, 0);
     var list = roomPosts(r);
+    var asked = r.ask && Date.now() - r.ask < 7 * 864e5;
+    PAGE_FAB = isLeader(r) ? pfMenu([[ 'room-ask', BELL, asked ? '이번 주 요청함 · ' + askDone(r, ppl, list) + '/' + ppl.length + '명 확인' : '이번 주 기도 제목 요청'], ['room-open-edit', LOCK, (r.isOpen ? '오픈 방' : '초대로만 입장') + ' · 바꾸기'], ['room-export', CHATI, '카톡으로 내보내기'], ['room-write', PRAYI, '기도 제목 올리기']])
+      : '<button class="pf-pill" data-act="room-write"><i>' + PEN + '</i><span>기도 제목 올리기</span><em aria-hidden="true">›</em></button>';
     return '' +
       '<div class="rm-hero">' +
       '<div class="page-head"><h1 class="page-title">' + esc(r.name) + '</h1></div>' +
       ((r.notice || r.intro) ? (isLeader(r) ? '<button class="rh-intro" data-act="room-notice"><span>' + esc(r.notice || r.intro) + '</span>' + PEN + '</button>' : '<p class="rh-intro">' + esc(r.notice || r.intro) + '</p>') : isLeader(r) ? '<button class="rh-intro empty" data-act="room-notice">+ 모임 소개 한 줄 쓰기</button>' : '') +
       '<div class="rh-meta"><button data-act="room-members">' + USERS + '멤버 ' + ppl.length + '명</button><span>' + USER1 + '방장 ' + esc(isLeader(r) ? '나' : r.leader) + '</span><button class="rh-inv" data-act="room-invite">' + LINKI + '초대하기</button></div>' +
-      (isLeader(r) ? '<div class="lead-tools">' + (r.ask && Date.now() - r.ask < 7 * 864e5 ? '<button data-act="room-ask" class="sent">' + BELL + '이번 주 요청함 · ' + askDone(r, ppl, list) + '/' + ppl.length + '명 확인</button>' : '<button data-act="room-ask">' + BELL + '이번 주 기도 제목 요청</button>') + '<button data-act="room-open-edit">' + (r.isOpen ? '오픈 방' : '초대로만 입장') + ' · 바꾸기</button></div>' : '') +
+      '' +
       '<div class="rh-card"><div class="rh-title">오늘 함께 기도한 멤버</div><div class="rh-body">' + donut(on, ppl.length) +
         '<div class="ntags">' + ppl.map(function (x) { return x.me ? '<button class="ntag me' + (x.on ? ' on' : '') + '" data-act="room-pray"><i>' + CHECK + '</i>나' + (x.on ? '' : '<small>눌러서 체크</small>') + '</button>' : '<span class="ntag' + (x.on ? ' on' : '') + '"><i>' + CHECK + '</i>' + esc(x.n) + '</span>'; }).join('') + '</div>' +
       '</div><div class="rh-wk">' + CLOCKI + '이번 주 소그룹 총 기도 시간 <b>' + fmtMin(wk) + '</b></div></div></div>' + roomRequests(r) +
       roomTicker(r) +
       '<section class="sec"><div class="sec-head"><h2>멤버별 기도 제목</h2></div>' +
         (list.length ? roomByMember(list) : '<div class="empty">모임 식구들과 나눌 기도 제목을 올려 보세요.</div>') +
-        '<div class="rm-acts' + (isLeader(r) ? '' : ' one') + '"><button class="btn block" data-act="room-write">' + PLUS + '기도 제목 올리기</button>' + (isLeader(r) ? '<button class="btn block rx-send" data-act="room-export">' + KAKAO + '카톡으로 내보내기</button>' : '') + '</div></section>' +
+        '</section>' +
       '<div class="row" style="justify-content:center;gap:14px">' + (isLeader(r) && !r.example ? '<button class="linkbtn blue" data-act="room-move">' + (roomChurch(r) ? '연합 모임방으로 옮기기' : '우리 교회 모임방으로 옮기기') + '</button>' : '') + '<button class="linkbtn" data-act="room-leave">' + (isLeader(r) ? '모임방 없애기' : '모임방 나가기') + '</button></div>';
   }
   // 오픈 기도 모임방: 누구나 신청하고, 방장이 수락하면 들어가요
@@ -3923,6 +3957,13 @@ body:not(.is-home) #view > .page-head { height: 29px; margin-bottom: 6px; align-
     return '<button class="mn-save' + (saved ? ' done' : '') + '" data-act="note-save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>' + (saved ? '저장됨' : '저장') + '</button>';
   }
   function mnMark(saved) { var b = document.querySelector('.mn-save'); if (b) b.outerHTML = mnSaveBtn(saved); var c = document.querySelector('.mn-list b'); if (c) c.textContent = Object.keys(notesObj()).length + '개'; }
+  var PAGE_FAB = null;
+  var CHATI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5c-4.7 0-8.5 2.9-8.5 6.6 0 2.3 1.5 4.3 3.8 5.5l-.8 3.2 3.6-2.3c.6.1 1.2.2 1.9.2 4.7 0 8.5-3 8.5-6.6S16.7 4.5 12 4.5z"/><path d="M8.5 11.2h.01M12 11.2h.01M15.5 11.2h.01" stroke-width="2.4"/></svg>';
+  // 화면 오른쪽 아래 + 버튼: 누르면 말풍선 메뉴가 위로 펼쳐져요 (운영자·방장 메뉴)
+  function pfMenu(items, cid) {
+    return '<div class="pfab" id="pfab"><div class="pf-menu">' + items.map(function (x, i) { return '<button class="pf-it" data-act="' + x[0] + '"' + (cid ? ' data-cid="' + cid + '"' : '') + ' style="--i:' + (items.length - 1 - i) + '"><i>' + x[1] + '</i><span>' + x[2] + '</span></button>'; }).join('') + '</div>' +
+      '<button class="pf-plus" data-act="pf-toggle" aria-label="메뉴 열기" aria-expanded="false">' + PLUS + '</button></div>';
+  }
   var FAB_REQ = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>기도 요청</span>';
   var FAB_CLOSET = '<span class="cl-t">골방 기도</span>';
   function swRefresh() { if (el('sw')) el('sw').innerHTML = swInner(); }
@@ -4051,9 +4092,12 @@ body:not(.is-home) #view > .page-head { height: 29px; margin-bottom: 6px; align-
 
     document.body.classList.toggle('wvh', tab === 'home' && window.WAVE === true);
     renderTabs();
+    PAGE_FAB = null;
     el('view').innerHTML = (BIG && BIG_VIEWS[tab] ? BIG_VIEWS[tab] : VIEWS[tab])();
     el('topWrite').hidden = tab === 'home' || tab === 'join' || tab === 'admin' || tab === 'closet' || tab === 'howto' || (BIG && tab !== 'home' && tab !== 'diary');
     el('topWrite').innerHTML = tab === 'diary' ? FAB_CLOSET : FAB_REQ;
+    if (!el('pageFab')) document.body.insertAdjacentHTML('beforeend', '<div id="pageFab"></div>');
+    el('pageFab').innerHTML = PAGE_FAB || ''; if (PAGE_FAB) el('topWrite').hidden = true; document.body.classList.toggle('has-pfab', !!PAGE_FAB);
     el('topWrite').classList.toggle('closet', tab === 'diary');
     addHelpBtn();
     if (tab === 'pray' || tab === 'home') htkStart();
@@ -4661,6 +4705,7 @@ body:not(.is-home) #view > .page-head { height: 29px; margin-bottom: 6px; align-
     var mo = e.target.closest && e.target.closest('[data-more]');
     if (mo) { e.stopPropagation(); var pc = mo.closest('.post'); var on = pc.classList.toggle('open'); mo.setAttribute('aria-label', on ? '접기' : '더보기'); return; }
     if (e.target.classList && e.target.classList.contains('drawer-back')) return closeDrawer();
+    var pfx = el('pfab'); if (pfx && pfx.classList.contains('open') && !(e.target.closest && e.target.closest('.pf-plus'))) pfx.classList.remove('open');
     var b = e.target.closest('button, .sheet-back, [data-chinfo]');
     if (!b) return;
     if (b.dataset.close && (e.target === b || b.classList.contains('x'))) return userClose();
@@ -4937,6 +4982,8 @@ body:not(.is-home) #view > .page-head { height: 29px; margin-bottom: 6px; align-
         if (chOn()) { cloud('church_request', { p_name: val('chName'), p_place: val('chPlace'), p_pastor: val('chPastor'), p_role: val('chRole'), p_logo: chLogo, p_links: nl }); closeSheet(); toast('개설을 신청했어요. 운영자가 확인하면 채널이 열려요'); return; }
         S.churchReqs = (S.churchReqs || []).concat([{ id: 'q' + uid(), name: val('chName'), place: val('chPlace'), pastor: val('chPastor'), role: val('chRole'), logo: chLogo, links: nl }]);
         save(); closeSheet(); render(); toast('개설을 신청했어요. 운영자가 확인하면 채널이 열려요'); return;
+      case 'pf-toggle': var pfo = el('pfab').classList.toggle('open'); b.setAttribute('aria-expanded', pfo); return;
+      case 'church-edit': return churchEdit(d.cid);
       case 'ch-grants': return chGrants(d.cid);
       case 'ch-grant':
         var gc = allChurches().find(function (x) { return x.id === d.cid; }), gon = d.on === '1';
@@ -4965,7 +5012,10 @@ body:not(.is-home) #view > .page-head { height: 29px; margin-bottom: 6px; align-
       case 'room-export': return roomExport();
       case 'ch2-next': var cr = el('ch2Rooms'); if (cr) cr.scrollBy({ left: 244, behavior: 'smooth' }); return;
       case 'ch-feed-all': chFeedAll = !chFeedAll; return render();
-      case 'church-export': var cex = allChurches().find(function (x) { return x.id === d.cid; }); if (cex) exportSheet(churchWeekText(cex), '교회 모임방과 교회에 나눈 기도 제목을 모임방별, 사람별로 모았어요.'); return;
+      case 'church-export': var cex = allChurches().find(function (x) { return x.id === d.cid; }); if (!cex) return;
+        var exDesc = '교회에 속한 모든 소그룹방의 지금 기도 제목을 모임방별, 사람별로 모았어요.';
+        if (chOn() && cex.owner) { SB.rpc('church_export', { p_church: cex.id }).then(function (res) { if (res.error) throw res.error; exportSheet(churchWeekText(cex, res.data), exDesc); }).catch(function () { exportSheet(churchWeekText(cex), exDesc); }); return; }
+        exportSheet(churchWeekText(cex), exDesc); return;
       case 'room-share':
         var rxt = val('rxText');
         if (navigator.share) { navigator.share({ text: rxt }).catch(function () {}); return; }

@@ -1511,3 +1511,17 @@ revoke all on function public.church_relay_grant(text, uuid, boolean) from publi
 grant execute on function public.church_relay_grant(text, uuid, boolean) to authenticated;
 revoke all on function public.pt_church_relay(text) from public, anon;
 grant execute on function public.pt_church_relay(text) to authenticated;
+
+-- 교회 전체 기도 제목 카톡으로 내보내기: 교회 관리자는 교회에 속한 모든 소그룹방의 지금 기도 제목을 모아 받아요
+-- (응답받은 제목, 숨김 기간이 지난 제목, 신고로 가려진 제목은 빠져요)
+create or replace function public.church_export(p_church text) returns json
+language plpgsql stable security definer set search_path = public as $$
+begin
+  if not pt_church_admin(p_church) then raise exception '교회 관리자만 내보낼 수 있어요'; end if;
+  return coalesce((select json_agg(json_build_object('room', r.name, 'author', p.author_name, 'title', p.title, 'urgent', p.urgent, 'at', p.created_at) order by r.name, p.created_at desc)
+    from posts p join rooms r on r.id = p.room_id
+    where r.church_id = p_church and p.board = 'pray' and not p.answered and p.reports < 3
+      and (p.hide_after is null or p.created_at + make_interval(days => p.hide_after) > now())), '[]'::json);
+end $$;
+revoke all on function public.church_export(text) from public, anon;
+grant execute on function public.church_export(text) to authenticated;
