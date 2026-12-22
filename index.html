@@ -1874,7 +1874,7 @@ body.is-room .sec-head h2{color:#22284A}
   }
   // 우리 교회 모임방 예시: 멤버 입장에서 보이는 화면 (서버에는 안 올라가요)
   function exRoomEnsure() {
-    if (S.exRoomGone || (S.rooms || []).some(function (r) { return r.id === 'ex_room'; })) return;
+    if (S.exRoomGone2 || (S.rooms || []).some(function (r) { return r.id === 'ex_room'; })) return;
     var t = today(), now = Date.now(), H = 3600000;
     S.rooms = (S.rooms || []).concat([{ id: 'ex_room', example: true, name: '사랑 소그룹', intro: '', notice: '서로의 짐을 지고 함께 기도하는 사랑 소그룹이에요', leader: '박사랑', code: 'LOVE77', mine: false,
       members: [{ n: '박사랑', last: t, w: 95 }, { n: '이소망', last: t, w: 60 }, { n: '최믿음', last: addDays(t, -1), w: 25 }, { n: '정기쁨', last: t, w: 40 }],
@@ -5025,7 +5025,7 @@ body.is-room .sec-head h2{color:#22284A}
       case 'room-leave':
         var rl = roomById(roomId); if (!arm(b, isLeader(rl) ? '모임방과 글이 모두 지워져요. 한 번 더 누르세요' : '한 번 더 누르면 나가요')) return;
         cloud('room_leave', { p_id: rl.id });
-        if (rl.id === 'ex_room') S.exRoomGone = 1;
+        if (rl.id === 'ex_room') S.exRoomGone2 = 1;
         S.rooms = S.rooms.filter(function (x) { return x.id !== rl.id; });
         S.posts = S.posts.filter(function (x) { return x.roomId !== rl.id; }); S.relays = S.relays.filter(function (x) { return x.roomId !== rl.id; });
         save(); ptab = 'rooms'; go('pray'); toast(isLeader(rl) ? '모임방을 없앴어요' : '모임방에서 나왔어요'); return;
