@@ -2207,6 +2207,11 @@ body.has-pfab #view { padding-bottom: 150px; }
   var TAGS = ['건강', '가정', '자녀', '직장', '진로', '결혼', '경제', '관계', '학업', '신앙', '마음', '비전'];
   function tagHtml(p) { return p.tag ? '<span class="ptag">' + esc(p.tag) + '</span>' : ''; }
   // 글에 남기는 마음 표현 (기도했어요와 따로)
+  // 마음 표현 창 바깥을 누르면 닫혀요
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('.rpick, [data-act=react-open]')) return;
+    document.querySelectorAll('.rpick:not([hidden])').forEach(function (x) { x.hidden = true; });
+  }, true);
   var REACTS = [['comfort', '🤗', '위로해요'], ['cheer', '💪', '힘내요'], ['like', '👍', '좋아요'], ['moved', '🥹', '감동이에요'], ['praise', '🙌', '할렐루야']];
   function reactSum(p) {
     var r = p.reacts || {}, n = 0, icons = REACTS.filter(function (x) { n += r[x[0]] || 0; return r[x[0]]; }).map(function (x) { return x[1]; });
@@ -5014,7 +5019,11 @@ body.has-pfab #view { padding-bottom: 150px; }
       rp.reacts = rp.reacts || {}; rp.myReacts = rp.myReacts || [];
       var ri = rp.myReacts.indexOf(d.react);
       if (ri >= 0) { rp.myReacts.splice(ri, 1); rp.reacts[d.react] = Math.max(0, (rp.reacts[d.react] || 1) - 1); if (!rp.reacts[d.react]) delete rp.reacts[d.react]; }
-      else { rp.myReacts.push(d.react); rp.reacts[d.react] = (rp.reacts[d.react] || 0) + 1; }
+      else {
+        // 한 글에 마음 표현은 하나만: 전에 고른 것은 지워요
+        rp.myReacts.slice().forEach(function (k) { rp.reacts[k] = Math.max(0, (rp.reacts[k] || 1) - 1); if (!rp.reacts[k]) delete rp.reacts[k]; cloud('toggle_react', { p_id: rp.id, p_kind: k }); });
+        rp.myReacts = [d.react]; rp.reacts[d.react] = (rp.reacts[d.react] || 0) + 1;
+      }
       cloud('toggle_react', { p_id: rp.id, p_kind: d.react }); save(); openPost(rp.id); render(); return;
     }
     if (d.qm) {
@@ -5324,7 +5333,7 @@ body.has-pfab #view { padding-bottom: 150px; }
       case 'hero-go': dtab = 'time'; return go('diary');
       case 'tpick-go': var tpm = parseInt(val('tpMin'), 10); if (!(tpm > 0)) return toast('분을 숫자로 적어 주세요'); closeSheet(); return addTime(today(), Math.min(tpm, 1440));
       case 'nav-back': if (navPushed > 0 && NAV.length) { history.back(); return; } return navGoBack();
-      case 'react-open': var rpk = el('rpick-' + d.pid); if (rpk) rpk.hidden = !rpk.hidden; return;
+      case 'react-open': var rpk = el('rpick-' + d.pid); if (rpk) { var rpo = rpk.hidden; document.querySelectorAll('.rpick').forEach(function (x) { x.hidden = true; }); rpk.hidden = !rpo; } return;
       case 'notices': closeDrawer(); return go('notice');
       case 'room-move':
         var rmv = roomById(roomId); if (!rmv) return;
