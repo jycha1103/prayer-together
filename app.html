@@ -604,6 +604,12 @@ button.cal-row b { color: var(--gold); }
 .progress.thin { display: block; height: 4px; margin-top: 2px; }
 .ans-fold { display: flex; justify-content: space-between; align-items: center; width: 100%; border: 0; background: none; padding: 6px 4px; font-size: 13.5px; color: var(--ink-2); font-weight: 700; }
 .ans-fold b { font-size: 12.5px; color: var(--gold); }
+.ans-fold { position: relative; z-index: 2; margin-top: 26px; padding: 10px 4px; border-top: 1px solid rgba(180, 150, 100, .25); }
+#view .igrid.ans-grid { padding-bottom: 150px; }
+.icard.sq.ans { opacity: .78; filter: grayscale(.35) drop-shadow(0 4px 6px rgba(90, 60, 40, .10)); }
+.icard.sq.ans .icard-main b { text-decoration: none; padding-right: 0; }
+.icard.sq.ans .ans-memo { font-size: 12px; line-height: 1.45; color: rgba(47, 42, 54, .72); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.icard.sq.ans .ans-stamp { position: absolute; right: 9%; bottom: 15%; font-style: normal; font-size: 12px; font-weight: 800; color: #B5832A; border: 2px solid #C9973A; border-radius: 8px; padding: 2px 7px; transform: rotate(-8deg); background: rgba(255,255,255,.55); }
 .seg-n { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--gold); color: #FFFFFF; font-size: 11px; font-weight: 700; margin-left: 3px; vertical-align: 1px; }
 .room-card h3 { margin-top: 6px; }
 .room-faces { display: flex; align-items: center; margin-top: 10px; }
@@ -3188,11 +3194,11 @@ body.has-pfab #view { padding-bottom: 150px; }
     h += '<div class="igrid"><button class="icard-new" data-act="add-item"><i class="an-plus" aria-hidden="true"></i><span>새 기도 제목<br>붙이기</span></button>' + open.map(itemCard).join('') + '</div>';
     if (done.length) {
       h += '<button class="ans-fold" data-act="fold-answered"><span>응답받은 기도 ' + done.length + '개</span><b>' + (showAnswered ? '접기 ‹' : '펼치기 ›') + '</b></button>';
-      if (showAnswered) h += '<div class="group">' + done.map(function (i) { return '<button class="row-item" data-item-open="' + i.id + '"><h3>' + esc(i.title) + '</h3><p>' + esc(i.memo || '응답 받았어요') + '</p></button>'; }).join('') + '</div>';
+      if (showAnswered) h += '<div class="igrid ans-grid">' + done.map(function (i) { var th = noteOf(i); return '<div class="icard sq ans nb' + th + '" style="background-image:url(' + noteImg(th) + ')"><button class="icard-main" data-item-open="' + i.id + '"><b>' + esc(i.title) + '</b><span class="ans-memo">' + esc(i.memo || '응답 받았어요') + '</span></button><i class="ans-stamp">응답</i></div>'; }).join('') + '</div>';
     }
     return h;
   }
-  var showAnswered = false, ITH = 24, nStyle = 1;
+  var showAnswered = true, ITH = 24, nStyle = 1;
   function noteOf(i) { return i.theme != null ? i.theme % ITH : (S.items.indexOf(i) % 12); }
   function noteImg(k) { return k < 12 ? 'notes/n' + k + '.webp' : 'notes/m' + (k - 12) + '.webp'; }
   function noteRnd(st, not) { var k; do { k = st * 12 + Math.floor(Math.random() * 12); } while (k === not); return k; }
