@@ -1687,6 +1687,9 @@ body.is-room .sec-head h2{color:#22284A}
 .chs-skip { align-self: center; margin-top: 2px; }
 .chs-sent { background: #F4F6FB; border-color: rgba(31, 45, 87, .15); }
 .chs-sent .chs-k { color: #4A5A8A; }
+.ch-none { line-height: 1.7; }
+.ch-none b { color: #1F2D57; }
+#chMineW[hidden], #chSug[hidden], #chListH[hidden] { display: none; }
 .req { font-style: normal; font-size: 11px; font-weight: 700; color: #C2412B; margin-left: 4px; }
 .ch-req-h { margin: -4px 0 4px; }
 .rh-church { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -2750,11 +2753,12 @@ body.has-pfab #view { padding-bottom: 150px; }
   }
   function chSuggestBody(g, pop) {
     var sc = g.sc, L = g.list;
-    if (L.length === 1) return '<div class="chs' + (pop ? ' pop' : '') + '"><p class="chs-k">' + RICONS[0] + '가입할 때 적은 교회가 앱에 있어요</p>' + chPickRow(L[0], 0, sc, true) + '<h3>이 교회 모임방에 등록할까요?</h3><p class="chs-s">교회 관리자가 확인하면 교회 모임방과 성도들 기도제목을 볼 수 있어요.</p>' +
+    var idA = pop ? '' : ' id="chSug"';
+    if (L.length === 1) return '<div class="chs' + (pop ? ' pop' : '') + '"' + idA + '><p class="chs-k">' + RICONS[0] + '가입할 때 적은 교회가 앱에 있어요</p>' + chPickRow(L[0], 0, sc, true) + '<h3>이 교회 모임방에 등록할까요?</h3><p class="chs-s">교회 관리자가 확인하면 교회 모임방과 성도들 기도제목을 볼 수 있어요.</p>' +
       (L[0].asked ? '' : '<div class="two"><button class="btn line" data-act="chs-no">내 교회가 아니에요</button><button class="btn" data-act="church-join" data-cid="' + L[0].id + '">등록 신청하기</button></div>') + '</div>';
-    if (L.length > 1) return '<div class="chs' + (pop ? ' pop' : '') + '"><p class="chs-k">' + RICONS[0] + '이름이 같은 교회가 ' + L.length + '곳 있어요</p><h3>내 교회를 골라 주세요</h3><p class="chs-s">가입할 때 적은 주소는 <b>' + esc(sc[1] || '없음') + '</b>이에요. 소재지와 담임목사를 보고 골라 주세요.</p>' +
+    if (L.length > 1) return '<div class="chs' + (pop ? ' pop' : '') + '"' + idA + '><p class="chs-k">' + RICONS[0] + '이름이 같은 교회가 ' + L.length + '곳 있어요</p><h3>내 교회를 골라 주세요</h3><p class="chs-s">가입할 때 적은 주소는 <b>' + esc(sc[1] || '없음') + '</b>이에요. 소재지와 담임목사를 보고 골라 주세요.</p>' +
       L.map(function (c, i) { return chPickRow(c, i, sc); }).join('') + '<button class="linkbtn blue chs-skip" data-act="chs-no">여기에 내 교회가 없어요</button></div>';
-    return '<div class="chs"><p class="chs-k">' + RICONS[0] + '가입할 때 적은 교회</p><h3>' + esc(sc[0]) + '는 아직 앱에 없어요</h3><p class="chs-s">교회를 개설하면 운영자가 확인한 뒤 교회 모임방이 열려요. 다른 이름으로 등록됐을 수도 있으니 아래에서 검색해 보세요.</p><button class="btn block" data-act="church-new">' + PLUS + esc(sc[0]) + ' 개설하기</button></div>';
+    return '<div class="chs"' + idA + '><p class="chs-k">' + RICONS[0] + '가입할 때 적은 교회</p><h3>' + esc(sc[0]) + '는 아직 앱에 없어요</h3><p class="chs-s">아래 "교회 개설하기"로 신청하면 운영자가 확인한 뒤 교회 모임방이 열려요. 다른 이름으로 등록됐을 수도 있으니 아래에서 검색해 보세요.</p></div>';
   }
   function chSuggestPop() {
     var g = chSuggest(); if (!g || !g.list.length || g.list.some(function (c) { return c.asked; })) return;
@@ -2772,15 +2776,15 @@ body.has-pfab #view { padding-bottom: 150px; }
     var asked = list.filter(function (x) { return x.asked && !x.mine; });
     var first = !S.seenChurchInfo; if (first) { S.seenChurchInfo = 1; save(); }
     return (first ? '<div class="rh-info">' + RICONS[0] + '<p>교회에 등록된 성도끼리만 보고 기도하는 공간이에요. 내 교회를 찾아 들어가거나 새로 개설해 보세요.</p></div>' : '') +
-      (asked.length ? '<div class="chs chs-sent"><p class="chs-k">' + CLOCKI + '등록 신청을 보냈어요</p><h3>' + esc(asked[0].name) + ' 관리자가 확인하고 있어요</h3><p class="chs-s">수락되면 이 화면에서 바로 교회 모임방에 들어갈 수 있어요.</p></div>' : sug) +
+      (asked.length ? '<div class="chs chs-sent" id="chSug"><p class="chs-k">' + CLOCKI + '등록 신청을 보냈어요</p><h3>' + esc(asked[0].name) + ' 관리자가 확인하고 있어요</h3><p class="chs-s">수락되면 이 화면에서 바로 교회 모임방에 들어갈 수 있어요.</p></div>' : sug) +
       '<div class="ch-bar"><button class="rh-add" data-act="church-new">' + PLUS + '교회 개설하기</button><label class="ch-q">' + SRCH + '<input type="search" id="chQ" placeholder="교회를 검색해 보세요" aria-label="교회 검색"></label></div>' +
-      '<div class="rh-sec"><h3>내 교회</h3></div>' +
+      '<div id="chMineW"><div class="rh-sec"><h3>내 교회</h3></div>' +
       (mine.length ? '<div class="ch-mine" data-noswipe>' + mine.map(function (x, i) { return '<button class="ch-big" data-church="' + x.id + '">' + churchLogo(x, i) + '<b>' + esc(x.name) + '</b>' + (x.pending || (x.asked && !x.mine) ? '<small>확인 중</small>' : '') + '</button>'; }).join('') + '</div>'
-        : '<div class="rh-none"><p>아직 등록한 교회가 없어요.<br>아래에서 내 교회를 찾아 보세요.</p></div>') +
-      (other.length ? '<div class="rh-sec"><h3>최근 등록된 교회</h3></div>' : '') + '<div class="ch-list' + (other.length ? '' : ' empty-list') + '" id="chList">' + mine.map(function (x, i) {
+        : '<div class="rh-none"><p>아직 등록한 교회가 없어요.<br>아래에서 내 교회를 찾아 보세요.</p></div>') + '</div>' +
+      '<div class="rh-sec" id="chListH"' + (other.length ? '' : ' hidden') + '><h3>최근 등록된 교회</h3></div>' + '<div class="ch-list' + (other.length ? '' : ' empty-list') + '" id="chList">' + mine.map(function (x, i) {
         return '<button class="ch-row ch-mine-r" hidden data-church="' + x.id + '" data-q="' + esc(normCh(x.name + x.place + (x.pastor || ''))) + '">' + churchLogo(x, i) + '<span><b>' + esc(x.name) + '<em class="chs-near">내 교회</em></b><small>소재지 · ' + esc(x.place || '-') + '</small><small>담임목사 · ' + esc(x.pastor || '-') + '</small></span></button>'; }).join('') + other.map(function (x, i) {
         return '<button class="ch-row" data-church="' + x.id + '" data-q="' + esc(normCh(x.name + x.place + (x.pastor || ''))) + '">' + churchLogo(x, i + mine.length) + '<span><b>' + esc(x.name) + '</b><small>소재지 · ' + esc(x.place) + '</small><small>담임목사 · ' + esc(x.pastor || '-') + '</small></span></button>'; }).join('') +
-      '<div class="empty" id="chNone" hidden>찾는 교회가 없어요. 교회를 개설해 보세요.</div></div>';
+      '<div class="empty ch-none" id="chNone" hidden></div></div>';
   }
   function ensureChFeed(c) {
     if (S.posts.some(function (p) { return p.chDemo; })) return;
@@ -2849,7 +2853,10 @@ body.has-pfab #view { padding-bottom: 150px; }
     if (e.target.id !== 'chQ') return;
     var q = normCh(e.target.value), any = false;
     document.querySelectorAll('#chList .ch-row').forEach(function (r) { var ok = r.classList.contains('ch-mine-r') ? !!q && r.dataset.q.indexOf(q) >= 0 : !q || r.dataset.q.indexOf(q) >= 0; r.hidden = !ok; if (ok) any = true; });
-    var n = el('chNone'); if (n) n.hidden = any;
+    var n = el('chNone'); if (n) { n.hidden = any; n.innerHTML = '<b>"' + esc(e.target.value.trim()) + '"(으)로 찾은 교회가 없어요</b><br>띄어쓰기 없이 이름 일부만 넣어 보거나,<br>위의 "교회 개설하기"로 신청해 보세요.'; }
+    var mw = el('chMineW'); if (mw) mw.hidden = !!q;
+    var sg = el('chSug'); if (sg) sg.hidden = !!q;
+    var lh = el('chListH'); if (lh) { lh.hidden = !q && !document.querySelector('#chList .ch-row:not(.ch-mine-r)'); lh.querySelector('h3').textContent = q ? '검색 결과' : '최근 등록된 교회'; }
   });
   var LINKS = [['home', '홈페이지', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.2 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.2-3.5-8.5S9.6 5.9 12 3.5z"/></svg>'],
     ['insta', '인스타그램', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor"/></svg>'],
