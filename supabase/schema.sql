@@ -956,7 +956,7 @@ begin
   return new;
 end $$;
 drop trigger if exists pt_join_default_church on public.profiles;
-create trigger pt_join_default_church after insert on public.profiles for each row execute function public.pt_join_default_church();
+-- (update-14) 자동 등록은 멈췄어요. 앱에서 등록을 묻고 교회 관리자가 수락해요.
 
 create or replace function public.pt_in_church(c text) returns boolean language sql stable security definer set search_path = public as $$
   select c is not null and exists (select 1 from church_members where church_id = c and user_id = auth.uid() and status = 'ok')
