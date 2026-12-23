@@ -2766,13 +2766,13 @@ body.has-pfab #view { padding-bottom: 150px; }
     var c = churchSel && list.find(function (x) { return x.id === churchSel; });
     if (c && c.mine) return vChurchHome(c);
     var mine = list.filter(function (x) { return x.mine || x.pending || x.asked; }), other = list.filter(function (x) { return !x.mine && !x.pending && !x.asked; });
-    var g = !list.some(function (x) { return x.mine && !x.pending; }) && !S.chsNo && chSuggest(), sug = g ? chSuggestBody(g) : '';
+    var g = !list.some(function (x) { return x.mine && !x.pending; }) && !S.chsNo && chSuggest(), sug = g && !g.list.length ? chSuggestBody(g) : '';
     var asked = list.filter(function (x) { return x.asked && !x.mine; });
     var first = !S.seenChurchInfo; if (first) { S.seenChurchInfo = 1; save(); }
     return (first ? '<div class="rh-info">' + RICONS[0] + '<p>교회에 등록된 성도끼리만 보고 기도하는 공간이에요. 내 교회를 찾아 들어가거나 새로 개설해 보세요.</p></div>' : '') +
       (asked.length ? '<div class="chs chs-sent" id="chSug"><p class="chs-k">' + CLOCKI + '등록 신청을 보냈어요</p><h3>' + esc(asked[0].name) + ' 관리자가 확인하고 있어요</h3><p class="chs-s">수락되면 이 화면에서 바로 교회 모임방에 들어갈 수 있어요.</p></div>' : sug) +
       '<div class="ch-bar"><button class="rh-add" data-act="church-new">' + PLUS + '교회 개설하기</button><label class="ch-q">' + SRCH + '<input type="search" id="chQ" placeholder="교회를 검색해 보세요" aria-label="교회 검색"></label></div>' +
-      '<div id="chMineW"><div class="rh-sec"><h3>내 교회</h3></div>' +
+      '<div id="chMineW"' + (mine.length ? '' : ' hidden') + '><div class="rh-sec"><h3>내 교회</h3></div>' +
       (mine.length ? '<div class="ch-mine" data-noswipe>' + mine.map(function (x, i) { return '<button class="ch-big" data-church="' + x.id + '">' + churchLogo(x, i) + '<b>' + esc(x.name) + '</b>' + (x.pending || (x.asked && !x.mine) ? '<small>확인 중</small>' : '') + '</button>'; }).join('') + '</div>'
         : '<div class="rh-none"><p>아직 등록한 교회가 없어요.<br>아래에서 내 교회를 찾아 보세요.</p></div>') + '</div>' +
       '<div class="rh-sec" id="chListH"' + (other.length ? '' : ' hidden') + '><h3>최근 등록된 교회</h3></div>' + '<div class="ch-list' + (other.length ? '' : ' empty-list') + '" id="chList">' + mine.map(function (x, i) {
@@ -2848,7 +2848,7 @@ body.has-pfab #view { padding-bottom: 150px; }
     var q = normCh(e.target.value), any = false;
     document.querySelectorAll('#chList .ch-row').forEach(function (r) { var ok = r.classList.contains('ch-mine-r') ? !!q && r.dataset.q.indexOf(q) >= 0 : !q || r.dataset.q.indexOf(q) >= 0; r.hidden = !ok; if (ok) any = true; });
     var n = el('chNone'); if (n) { n.hidden = any; n.innerHTML = '<b>"' + esc(e.target.value.trim()) + '"(으)로 찾은 교회가 없어요</b><br>띄어쓰기 없이 이름 일부만 넣어 보거나,<br>위의 "교회 개설하기"로 신청해 보세요.'; }
-    var mw = el('chMineW'); if (mw) mw.hidden = !!q;
+    var mw = el('chMineW'); if (mw) mw.hidden = !!q || !mw.querySelector('.ch-big');
     var sg = el('chSug'); if (sg) sg.hidden = !!q;
     var lh = el('chListH'); if (lh) { lh.hidden = !q && !document.querySelector('#chList .ch-row:not(.ch-mine-r)'); lh.querySelector('h3').textContent = q ? '검색 결과' : '최근 등록된 교회'; }
   });
